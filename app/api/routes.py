@@ -294,7 +294,10 @@ def build_router(ctx: AppContext) -> APIRouter:
         p = recorded_mod.recorded_file(ctx.root, run_id, f"memo.{lang}.html")
         if p is None:
             raise NotFoundError("回放文件不存在（请先运行 scripts/make_recorded.py）", code="recorded_not_found")
-        return Response(content=p.read_bytes(), media_type="text/html; charset=utf-8")
+        from ..tools import report as report_tool
+
+        html_text = report_tool.display_evidence_labels_html(p.read_bytes().decode("utf-8"))
+        return Response(content=html_text.encode("utf-8"), media_type="text/html; charset=utf-8")
 
     def _recorded_json(run_id: str, rel: str) -> Response:
         from ..core.errors import NotFoundError

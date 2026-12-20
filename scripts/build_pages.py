@@ -12,8 +12,8 @@ Output layout (all links are relative so the site works under ``https://<user>.g
     _site/404.html
     _site/recorded/index.html
     _site/recorded/<run_id>/index.html
-    _site/recorded/<run_id>/memo/zh.html  (byte-identical copy of memo.zh.html)
-    _site/recorded/<run_id>/memo/en.html  (byte-identical copy of memo.en.html)
+    _site/recorded/<run_id>/memo/zh.html  (frozen memo.zh.html; visible [EV-000001] labels compacted to [EV-001])
+    _site/recorded/<run_id>/memo/en.html  (frozen memo.en.html; display labels compacted; anchors/data IDs unchanged)
     _site/recorded/<run_id>/manifest.json, manifest.sha256, evidence.json, model.json, review.json,
                                recorded.json, candidate.json, tables/*.csv
     _site/assets/style.css, static_pages.css, replay.js
@@ -53,6 +53,16 @@ def _read_json(path: Path) -> dict:
 def _copy_exact(src: Path, dst: Path) -> None:
     dst.parent.mkdir(parents=True, exist_ok=True)
     shutil.copyfile(src, dst)
+
+
+def _copy_memo_display(src: Path, dst: Path) -> None:
+    """Copy a frozen memo for static display, shortening only visible [EV-000001] labels."""
+
+    from app.tools.report import display_evidence_labels_html
+
+    dst.parent.mkdir(parents=True, exist_ok=True)
+    raw = src.read_bytes().decode("utf-8")
+    dst.write_bytes(display_evidence_labels_html(raw).encode("utf-8"))
 
 
 def _prepare_out_dir(root: Path, out: Path) -> Path:
@@ -165,8 +175,8 @@ def _load_snapshot(root: Path, run_id: str) -> dict:
 
 def _copy_snapshot_artifacts(item: dict, snap_out: Path) -> None:
     src = item["source_dir"]
-    _copy_exact(src / "memo.zh.html", snap_out / "memo" / "zh.html")
-    _copy_exact(src / "memo.en.html", snap_out / "memo" / "en.html")
+    _copy_memo_display(src / "memo.zh.html", snap_out / "memo" / "zh.html")
+    _copy_memo_display(src / "memo.en.html", snap_out / "memo" / "en.html")
     _copy_exact(src / "delivery-manifest.json", snap_out / "manifest.json")
     _copy_exact(src / "delivery-manifest.sha256", snap_out / "manifest.sha256")
     _copy_exact(src / "evidence" / "index.json", snap_out / "evidence.json")

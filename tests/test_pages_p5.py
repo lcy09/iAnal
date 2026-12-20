@@ -90,6 +90,19 @@ class TestRecordedSnapshotsP5(PagesTestBase):
 
 class TestBuildPagesP5(PagesTestBase):
     def test_build_pages_copies_snapshots_byte_exact_and_emits_assets(self):
+        # Simulate a legacy frozen memo with six-digit visible citation labels; the static
+        # build must shorten only the visible labels while keeping anchors/data IDs intact.
+        from app.tools.report import display_evidence_labels_html
+
+        legacy_snap = self.root / "data" / "recorded" / self.init_id / "memo.zh.html"
+        legacy_text = legacy_snap.read_text(encoding="utf-8")
+        legacy_text = legacy_text.replace(
+            'data-evidence-id="EV-000001">[EV-001]<',
+            'data-evidence-id="EV-000001">[EV-000001]<',
+        )
+        legacy_snap.write_text(legacy_text, encoding="utf-8", newline="")
+        self.assertIn("[EV-000001]", legacy_text)
+
         result = self.build()
         self.assertEqual(result["mode"], "STATIC")
         self.assertIn("非实时", result["label"])
@@ -115,10 +128,24 @@ class TestBuildPagesP5(PagesTestBase):
             ("recorded.json", "recorded.json"),
             ("candidate.json", "candidate.json"),
         ):
-            self.assertEqual((dst_snap / dst_rel).read_bytes(), (src_snap / src_rel).read_bytes(), dst_rel)
+            if dst_rel.startswith("memo/"):
+                src_text = (src_snap / src_rel).read_bytes().decode("utf-8")
+                expected = display_evidence_labels_html(src_text).encode("utf-8")
+                self.assertEqual((dst_snap / dst_rel).read_bytes(), expected, dst_rel)
+            else:
+                self.assertEqual((dst_snap / dst_rel).read_bytes(), (src_snap / src_rel).read_bytes(), dst_rel)
+        # Visible labels are compact; anchors/data IDs remain canonical six-digit evidence IDs.
+        built_zh = (dst_snap / "memo/zh.html").read_text(encoding="utf-8")
+        self.assertIn('href="#ev-000001"', built_zh)
+        self.assertIn('data-evidence-id="EV-000001"', built_zh)
+        self.assertIn(">[EV-001]</a>", built_zh)
+        self.assertNotIn(">[EV-000001]</a>", built_zh)
+        self.assertNotIn("<strong>[EV-000001]</strong>", built_zh)
         self.assertTrue((dst_snap / "review.json").is_file())
         self.assertEqual(len(list((dst_snap / "tables").glob("*.csv"))), 6)
-        # byte-identical to the real delivered export (not just to the snapshot)
+        # Other frozen artifacts stay byte-identical to the real delivered export; the built
+        # memo equals the delivered export's compact-label form.
+        self.assertEqual((dst_snap / "manifest.json").read_bytes(), (self.root / "output" / self.init_id / "delivery-manifest.json").read_bytes())
         self.assertEqual((dst_snap / "memo/zh.html").read_bytes(), (self.root / "output" / self.init_id / "memo.zh.html").read_bytes())
 
     def test_static_pages_are_relative_non_realtime_and_have_no_live_surface(self):

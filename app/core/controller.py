@@ -1337,7 +1337,7 @@ class Controller:
             if state.get("state") == "DELIVERED":
                 p = self.root / "output" / run_id / f"memo.{lang}.html"
                 if p.is_file():
-                    return p.read_text(encoding="utf-8")
+                    return report_tool.display_evidence_labels_html(p.read_text(encoding="utf-8"))
             cand = state.get("candidate")
             if not isinstance(cand, dict) or not cand.get("candidate_id"):
                 raise NotFoundError("尚无候选报告（等待生成）", code="preview_not_available")

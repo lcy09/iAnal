@@ -33,6 +33,15 @@
   var ACTION_LABELS = { pause: '暂停', resume: '恢复', cancel: '取消', approve: '批准交付', reject: '要求修改' };
   var POLL_MS = 1500;
 
+  function displayEvidenceId(id) {
+    var s = String(id || '').trim();
+    var m = /^EV-(\d+)$/i.exec(s);
+    if (!m) return s;
+    var n = parseInt(m[1], 10);
+    if (!isFinite(n)) return s;
+    return 'EV-' + (n <= 999 ? ('000' + String(n)).slice(-3) : String(n));
+  }
+
   /* ------------------------------------------------------------------ */
   /* Small generic helpers                                              */
   /* ------------------------------------------------------------------ */
@@ -980,7 +989,7 @@
         p.appliedSig = null;
         p.error = null;
         clearReportFrame();
-        setReportPlaceholder(true, '当候选冻结进入评审（REVIEWING）后，可在此预览中英文报告；点击文中 [EV-xxxxxx] 引用可查看证据详情。');
+        setReportPlaceholder(true, '当候选冻结进入评审（REVIEWING）后，可在此预览中英文报告；点击文中 [EV-001] 引用可查看证据详情。');
         setReportStatus('尚无候选报告（等待生成）', '');
         return;
       }
@@ -1003,7 +1012,7 @@
         if (frame) {
           frame.src = url + '?v=' + encodeURIComponent(sig) + '&_=' + Date.now();
         }
-        setReportStatus('已加载 ' + langLabel + ' 预览 · 点击 [EV-xxxxxx] 查看证据', 'ok');
+        setReportStatus('已加载 ' + langLabel + ' 预览 · 点击 [EV-001] 查看证据', 'ok');
       }).catch(function (err) {
         if (seq !== p.seq) return;
         p.loading = false;
@@ -1102,7 +1111,7 @@
 
     function renderPopoverMissing(id) {
       hidePopoverDetails();
-      setPopoverStatus('未在证据库中找到 ' + (id || '该引用') + '（证据可能尚未入库或引用 ID 不匹配）。', 'error');
+      setPopoverStatus('未在证据库中找到 ' + (displayEvidenceId(id) || '该引用') + '（证据可能尚未入库或引用 ID 不匹配）。', 'error');
       var pop = getPopover();
       if (pop && popoverAnchor) positionPopover(pop, popoverAnchor);
     }
@@ -1115,7 +1124,7 @@
     }
 
     function renderPopoverItem(id, item) {
-      setText('cp-evidence-id', item.evidence_id || id || 'EV-?');
+      setText('cp-evidence-id', displayEvidenceId(item.evidence_id || id) || 'EV-?');
       setText('cp-source-id', item.source_id || '—');
       var docBits = [];
       if (item.doc_type) docBits.push(String(item.doc_type));
@@ -1163,8 +1172,8 @@
       };
       var token = ++popoverToken;
       hidePopoverDetails();
-      setText('cp-evidence-id', id || 'EV-?');
-      setPopoverStatus('正在加载证据 ' + (id || '') + ' …', '');
+      setText('cp-evidence-id', displayEvidenceId(id) || 'EV-?');
+      setPopoverStatus('正在加载证据 ' + displayEvidenceId(id) + ' …', '');
       pop.hidden = false;
       positionPopover(pop, popoverAnchor);
       loadEvidence(false, false).then(function () {
@@ -1276,7 +1285,7 @@
           quoteNode.appendChild(h('div', {}, h('span', { className: 'badge badge-est', text: '估算 / 假设 is_estimate=true' })));
         }
         return [
-          h('code', { text: it.evidence_id || '—' }),
+          h('code', { text: displayEvidenceId(it.evidence_id) || '—' }),
           h('code', { text: it.source_id || '—' }),
           h('span', { text: (it.fiscal_period || '—') + ' / ' + (it.doc_type || '—') }),
           { content: quoteNode, className: 'cell-quote' },

@@ -13,7 +13,12 @@ import html
 import unittest
 
 from app.tools.docparse import SECTION_KEYS, title_for
-from app.tools.report import render_markdown_body, render_memo_html
+from app.tools.report import (
+    display_evidence_labels_html,
+    format_evidence_display,
+    render_markdown_body,
+    render_memo_html,
+)
 
 # ---------------------------------------------------------------------------
 # Synthetic fixtures
@@ -34,8 +39,8 @@ FIGURES = {
     },
 }
 
-CIT1 = '<a class="citation" href="#ev-000001" data-evidence-id="EV-000001">[EV-000001]</a>'
-CIT2 = '<a class="citation" href="#ev-000002" data-evidence-id="EV-000002">[EV-000002]</a>'
+CIT1 = '<a class="citation" href="#ev-000001" data-evidence-id="EV-000001">[EV-001]</a>'
+CIT2 = '<a class="citation" href="#ev-000002" data-evidence-id="EV-000002">[EV-002]</a>'
 REV_SPAN = '<span class="figure" data-figure-id="FIG-REV">1,234.5 万元（演示）</span>'
 TP_SPAN = (
     '<span class="figure" data-figure-id="FIG-TARGET-PRICE">88.00 元（演示性）</span>'
@@ -420,7 +425,7 @@ class TestRenderMarkdownBody(unittest.TestCase):
             "## summary\n\nText [ev-000009].\n", lang="en", figures_by_id={}
         )
         self.assertIn(
-            '<a class="citation" href="#ev-000009" data-evidence-id="EV-000009">[EV-000009]</a>',
+            '<a class="citation" href="#ev-000009" data-evidence-id="EV-000009">[EV-009]</a>',
             body_lower,
         )
 
@@ -597,7 +602,7 @@ class TestRenderMarkdownBody(unittest.TestCase):
             self.assertIn(f'<li id="{ev_id.lower()}">', body)
 
         ev1 = _evidence_item(body, "EV-000001")
-        self.assertIn("<strong>[EV-000001]</strong>", ev1)
+        self.assertIn("<strong>[EV-001]</strong>", ev1)
         self.assertIn(
             '<span class="evidence-quote">收入 &lt;b&gt;增长&lt;/b&gt; &amp; 毛利改善</span>',
             ev1,
@@ -636,13 +641,26 @@ class TestRenderMarkdownBody(unittest.TestCase):
         )
         self.assertIn("<h2>Evidence Index (auto-generated)</h2>", body_en)
         self.assertIn(">Source link</a>", body_en)
-        self.assertIn('<li id="ev-000001"><strong>[EV-000001]</strong>', body_en)
+        self.assertIn('<li id="ev-000001"><strong>[EV-001]</strong>', body_en)
 
         # None -> no index section at all.
         body_none = render_markdown_body(
             "## appendix\n\nNotes.\n", lang="en", figures_by_id={}, evidence_index=None
         )
         self.assertNotIn("evidence-index", body_none)
+
+        # Visible evidence labels use compact IDs; anchors/data attributes stay canonical.
+        self.assertEqual(format_evidence_display("EV-000001"), "EV-001")
+        self.assertEqual(format_evidence_display("EV-000123"), "EV-123")
+        self.assertEqual(format_evidence_display("EV-123456"), "EV-123456")
+        legacy = (
+            '<a class="citation" href="#ev-000001" data-evidence-id="EV-000001">[EV-000001]</a>'
+            '<li id="ev-000002"><strong>[EV-000002]</strong>'
+        )
+        fixed = display_evidence_labels_html(legacy)
+        self.assertIn('href="#ev-000001" data-evidence-id="EV-000001">[EV-001]</a>', fixed)
+        self.assertIn('<li id="ev-000002"><strong>[EV-002]</strong>', fixed)
+        self.assertNotIn("[EV-000001]", fixed)
 
 
 # ---------------------------------------------------------------------------
@@ -724,14 +742,14 @@ class TestRenderMemoHtml(unittest.TestCase):
         self.assertIn(REV_SPAN, doc)
         self.assertIn(TP_SPAN, doc)
         self.assertIn(
-            '<a class="citation" href="#ev-000001" data-evidence-id="EV-000001">[EV-000001]</a>',
+            '<a class="citation" href="#ev-000001" data-evidence-id="EV-000001">[EV-001]</a>',
             doc,
         )
         self.assertIn(
             '<section class="evidence-index" id="evidence-index"><h2>证据索引（自动生成）</h2><ol>',
             doc,
         )
-        self.assertIn('<li id="ev-000001"><strong>[EV-000001]</strong>', doc)
+        self.assertIn('<li id="ev-000001"><strong>[EV-001]</strong>', doc)
         self.assertIn("&lt;script&gt;alert(\"zh\")&lt;/script&gt;", doc)
 
         # Ordering and closure.
@@ -801,7 +819,7 @@ class TestRenderMemoHtml(unittest.TestCase):
             doc,
         )
         self.assertIn(">Source link</a>", doc)
-        self.assertIn('<li id="ev-000001"><strong>[EV-000001]</strong>', doc)
+        self.assertIn('<li id="ev-000001"><strong>[EV-001]</strong>', doc)
         self.assertIn("@media print", doc)
         self.assertNotIn("{{FIG:", doc)
         self.assertNotIn("<script", doc)

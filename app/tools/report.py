@@ -86,6 +86,36 @@ _BOLD_RE = re.compile(r"\*\*(.+?)\*\*", re.DOTALL)
 #: Leftover / malformed template tokens that must never reach the output.
 _LEFTOVER_FIG_RE = re.compile(r"\{\{\s*FIG(?![A-Za-z0-9])", re.IGNORECASE)
 _LEFTOVER_CIT_RE = re.compile(r"\[EV-", re.IGNORECASE)
+_EV_DISPLAY_RE = re.compile(r"^EV-(\d+)$", re.IGNORECASE)
+_BRACKET_EV_RE = re.compile(r"\[(EV-\d+)\]", re.IGNORECASE)
+
+
+def format_evidence_display(ev_id: Any) -> str:
+    """Return the compact human-readable evidence label (``EV-000001`` -> ``EV-001``).
+
+    Internal identifiers, anchors and ``data-evidence-id`` attributes keep the canonical
+    ``EV-000001`` form so citations, evidence matching and schemas stay unchanged; only the
+    visible label uses at most three digits (no redundant leading zeros).
+    """
+
+    text = str(ev_id or "").strip()
+    match = _EV_DISPLAY_RE.match(text)
+    if not match:
+        return text
+    number = int(match.group(1))
+    return f"EV-{number:03d}" if number <= 999 else f"EV-{number}"
+
+
+def display_evidence_labels_html(html_text: str) -> str:
+    """Shorten visible ``[EV-000001]`` citation labels in already-rendered memo HTML.
+
+    Only bracketed display text is changed (e.g. citation anchors and the evidence index);
+    anchors, ``data-evidence-id`` attributes, JSON data and delivered files are untouched.
+    """
+
+    if not isinstance(html_text, str):
+        return ""
+    return _BRACKET_EV_RE.sub(lambda m: "[" + format_evidence_display(m.group(1)) + "]", html_text)
 
 # ---------------------------------------------------------------------------
 # Block markup patterns
@@ -281,13 +311,14 @@ def _render_inline(
         else:
             cit_norm = cit.upper()
             anchor = cit_norm.lower()
+            display_ev = format_evidence_display(cit_norm)
             tokens.append(
                 '<a class="citation" href="#'
                 + html.escape(anchor, quote=True)
                 + '" data-evidence-id="'
                 + html.escape(cit_norm, quote=True)
                 + '">['
-                + html.escape(cit_norm, quote=False)
+                + html.escape(display_ev, quote=False)
                 + "]</a>"
             )
 
@@ -456,10 +487,11 @@ def _render_evidence_index(evidence_index: Any, *, lang: str) -> str:
         ev_id = str(ev_raw).strip() if ev_raw is not None else ""
         anchor = ev_id.lower() if ev_id else f"ev-item-{idx}"
         ev_text = ev_id if ev_id else f"missing-evidence-id-{idx}"
+        ev_display = format_evidence_display(ev_text)
 
         li: list[str] = [
             f'<li id="{html.escape(anchor, quote=True)}">',
-            "<strong>[" + html.escape(ev_text, quote=False) + "]</strong>",
+            "<strong>[" + html.escape(ev_display, quote=False) + "]</strong>",
         ]
 
         quote_raw = item.get("quote")

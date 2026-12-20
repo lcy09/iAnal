@@ -73,7 +73,7 @@
           <td><strong>Researcher</strong><br><small>3 个固定子步骤</small></td>
           <td><span class="badge badge-type">LLM Agent</span></td>
           <td>当前轮派发包（brief 切片、冻结公开摘录、findings / repair、工具清单）</td>
-          <td>① <code>evidence</code> 取证：从冻结摘录抽取证据项（<code>EV-xxxxxx</code>）<br>② <code>model</code> 建模：输出显式假设 <code>ASM-xx</code>，调用 <code>tools/finance.py</code> 计算 figure registry 与目标价<br>③ <code>draft</code> 中英文撰写：同一证据库与 figure registry，事实句挂 <code>[EV-xxxxxx]</code>，数字写 <code>{{ '{{FIG:xxxx}}' }}</code> 占位符</td>
+          <td>① <code>evidence</code> 取证：从冻结摘录抽取证据项（显示为 <code>EV-001</code>，内部六位 ID）<br>② <code>model</code> 建模：输出显式假设 <code>ASM-xx</code>，调用 <code>tools/finance.py</code> 计算 figure registry 与目标价<br>③ <code>draft</code> 中英文撰写：同一证据库与 figure registry，事实句挂 <code>[EV-001]</code>，数字写 <code>{{ '{{FIG:xxxx}}' }}</code> 占位符</td>
           <td>只写 <code>runs/&lt;run_id&gt;/work/round-XX/</code>；<code>data/</code> 只读；数字只能由 Python 工具产生，不得手写；不生成买卖评级 / 催化剂章节</td>
         </tr>
         <tr>
