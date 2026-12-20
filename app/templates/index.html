@@ -1,0 +1,185 @@
+{% extends "base.html" %}
+{% block title %}iAnal · 证据锚定公司研究台 — 首页{% endblock %}
+{% block content %}
+{% set runs_raw = runs|default([], true) %}
+{% set runs_list = (runs_raw.values()|list) if runs_raw is mapping else runs_raw %}
+{% set llm_ok = llm_configured|default(false, true) %}
+{% set latest = latest_delivered_initiation|default(none, true) %}
+{% set latest_id = latest.get('run_id') if (latest and latest is mapping) else none %}
+{% set repo = repo_url|default('https://github.com/lcy09/iAnal', true) or 'https://github.com/lcy09/iAnal' %}
+{% set state_labels = {'READY': '就绪', 'GENERATING': '生成中', 'REVIEWING': '评审中', 'AWAITING_APPROVAL': '待批准', 'DELIVERED': '已交付', 'PAUSED': '已暂停', 'EXHAUSTED': '预算耗尽', 'CANCELLED': '已取消'} %}
+{% set type_labels = {'initiation': '首次覆盖', 'update': '季报更新'} %}
+
+<section class="hero" aria-labelledby="hero-title">
+  <div class="hero-badges">
+    <span class="badge badge-live" id="mode-badge-live">LIVE 本地演示</span>
+    <span class="badge badge-recorded">RECORDED-REFERENCE 回放</span>
+    <span class="badge badge-static">STATIC 静态回放</span>
+  </div>
+  <h1 id="hero-title">iAnal</h1>
+  <p class="hero-tagline">证据锚定公司研究备忘录</p>
+  <p class="hero-desc">
+    3 个 LLM Agent（Orchestrator / Researcher / Reviewer）与纯 Python Controller 协作，
+    在冻结的公开披露摘录上产出<strong>中英文各一份</strong>、可回查证据、可复算数字、经独立评审的公司研究备忘录
+    （含估值区间与演示性目标价，不含催化剂章节、不提供买卖评级）。
+  </p>
+  <div class="hero-meta">
+    <span class="hero-chip">标的：摩尔线程（688795.SH）</span>
+    <span class="hero-chip">初始 as_of：2026-09-30</span>
+    <span class="hero-chip">更新事件：2026Q3 季报（linked update）</span>
+  </div>
+  <p class="hero-disclaimer">
+    仅用于课程/研究演示，不构成投资建议、买卖要约或任何保证；与摩尔线程（688795.SH）无关联、未受其委托；基于截至 as_of 的公开信息，请以官方披露为准。
+    <a href="{{ repo }}" target="_blank" rel="noopener">GitHub 仓库 / README</a>
+  </p>
+</section>
+
+{% if not llm_ok %}
+<div class="alert alert-warning" id="llm-warning" role="status">
+  <div class="alert-head">
+    <strong>LIVE 运行暂不可用：未检测到本地 LLM 配置</strong>
+  </div>
+  <p class="alert-message">未检测到有效本地 .env LLM 配置，LIVE 运行将被服务端拒绝（409）；请按 README 配置后重试。</p>
+  <p class="alert-sub">配置步骤见 README §4.2（复制 <code>.env.example</code> 为 <code>.env</code> 并填写 Opencode Go key；不要把 key 发到聊天、截图或提交到仓库）。</p>
+</div>
+{% else %}
+<p class="llm-ok-note" id="llm-ok-note" role="status">
+  <span class="badge badge-ok">LLM 已配置</span>
+  已检测到有效本地 <code>.env</code> LLM 配置，可发起 LIVE 运行。
+</p>
+{% endif %}
+
+<div id="index-error" class="alert alert-error" role="alert" hidden>
+  <div class="alert-head">
+    <strong id="index-error-title">创建运行失败</strong>
+    <button type="button" id="index-error-dismiss" class="alert-close" aria-label="关闭错误提示">×</button>
+  </div>
+  <p id="index-error-message" class="alert-message"></p>
+  <p id="index-error-code" class="error-code" hidden></p>
+  <ul id="index-error-findings" class="error-findings" hidden></ul>
+</div>
+
+<section aria-labelledby="tasks-title">
+  <div class="section-head">
+    <h2 id="tasks-title" class="section-title">预设研究任务</h2>
+    <p class="section-desc">显式触发（点击按钮 / CLI），无后台 watcher 自唤醒；更新事件幂等，重复触发返回同一个 linked update run。</p>
+  </div>
+  <div class="task-grid">
+    <article class="card task-card" aria-labelledby="task-initiation-title">
+      <div class="task-head">
+        <span class="badge badge-live">LIVE</span>
+        <span class="badge badge-type">initiation · 首次覆盖</span>
+      </div>
+      <h3 id="task-initiation-title">摩尔线程（688795.SH）首次覆盖</h3>
+      <p class="task-sub">证据锚定公司研究备忘录 · 中英文各一份（<code>memo.zh.html</code> / <code>memo.en.html</code>）</p>
+      <dl class="task-meta">
+        <div><dt>as_of</dt><dd>2026-09-30</dd></div>
+        <div><dt>语言</dt><dd>中文 + English 各一份</dd></div>
+        <div><dt>固定章节</dt><dd>摘要 / 商业模式 / 行业与竞争 / 财务分析 / 估值与目标价 / 风险与反方观点 / 附录</dd></div>
+        <div><dt>排除项</dt><dd>无催化剂章节、无买卖评级；目标价为演示性模型输出</dd></div>
+      </dl>
+      <p class="task-flow">工作流：Controller 校验输入与哈希 → Orchestrator 计划 → Researcher 取证 / 建模 / 中英文撰写 → 10 组确定性门禁 → Reviewer 全新上下文评审 → Owner 页面批准 → G-MAN-01 → <code>DELIVERED</code>。</p>
+      <div class="task-actions">
+        <button type="button" id="start-initiation" class="btn btn-primary" data-request-type="initiation">开始研究</button>
+        <span class="task-status" id="start-initiation-status" role="status"></span>
+      </div>
+    </article>
+
+    <article class="card task-card task-card-update" aria-labelledby="task-update-title">
+      <div class="task-head">
+        <span class="badge badge-live">LIVE</span>
+        <span class="badge badge-type badge-type-update">update · linked update run</span>
+      </div>
+      <h3 id="task-update-title">2026Q3 季报更新</h3>
+      <p class="task-sub">仅 linked update run：关联一次已交付的首次覆盖运行，新 <code>as_of</code> 取事件实际披露日 <strong>2026-10-29</strong></p>
+      <dl class="task-meta">
+        <div><dt>触发事件</dt><dd>摩尔线程 2026Q3 季报（公开披露摘录）</dd></div>
+        <div><dt>新 as_of</dt><dd>2026-10-29（available_at）</dd></div>
+        <div><dt>失效章节</dt><dd><code>financials</code>、<code>valuation</code>、<code>summary</code> 必须重生成并重审</dd></div>
+        <div><dt>幂等</dt><dd>同一 <code>trigger_key</code> 重复触发返回既有 run</dd></div>
+      </dl>
+      {% if latest_id %}
+      <p class="hint hint-ok" id="update-parent-hint">已找到可关联的已交付首次覆盖运行：<a href="/runs/{{ latest_id|urlencode }}"><code>{{ latest_id }}</code></a>。点击按钮将创建（或幂等返回）该事件的 linked update run。</p>
+      {% else %}
+      <p class="hint hint-warn" id="update-parent-hint">需要先有一次已交付（<code>DELIVERED</code>）的首次覆盖运行，才能触发 linked update run。请先完成左侧「开始研究」，并由 Owner 在运行页点击「批准交付」。</p>
+      {% endif %}
+      <div class="task-actions">
+        <button type="button" id="start-update" class="btn btn-secondary" data-request-type="update" data-parent-run-id="{{ latest_id or '' }}"{% if not latest_id %} disabled aria-disabled="true"{% endif %}>模拟 2026Q3 季报更新</button>
+        <span class="task-status" id="start-update-status" role="status"></span>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section class="card modes-card" aria-labelledby="modes-title">
+  <h2 id="modes-title" class="card-title">模式徽标说明</h2>
+  <ul class="mode-list">
+    <li><span class="badge badge-live">LIVE</span> 本地实时运行：真实调用 LLM Agent 流水线、门禁、评审与 Owner 签核（需要本地 <code>.env</code> 配置；运行态在 <code>runs/</code>，交付导出到 <code>output/&lt;run_id&gt;/</code>）。</li>
+    <li><span class="badge badge-recorded">RECORDED-REFERENCE</span> 只读回放：真实已交付 Live run 的静态快照，<strong>非实时</strong>；不提供批准、拒绝、暂停或反馈等写操作。</li>
+    <li><span class="badge badge-static">STATIC</span> 静态回放（GitHub Pages 等静态托管）：同样为只读快照，页面醒目标注「STATIC 回放，非实时」。</li>
+  </ul>
+  <p class="muted modes-note">回放快照请前往 <a href="/recorded">回放</a> 页面查看（RECORDED-REFERENCE）。</p>
+</section>
+
+<section class="card" aria-labelledby="runs-title" id="runs-section">
+  <div class="card-head">
+    <h2 id="runs-title" class="card-title">历史运行 <small>runs · 全部模式</small></h2>
+    <span class="muted" id="runs-count">共 {{ runs_list|length }} 条</span>
+  </div>
+  {% if runs_list %}
+  <div class="table-wrap" id="runs-list">
+    <table class="data-table runs-table">
+      <thead>
+        <tr>
+          <th scope="col">运行 ID</th>
+          <th scope="col">类型</th>
+          <th scope="col">状态</th>
+          <th scope="col">轮次</th>
+          <th scope="col">as_of</th>
+          <th scope="col">模式</th>
+          <th scope="col">创建时间</th>
+          <th scope="col">父运行</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for r in runs_list %}
+        {% set rid = r.get('run_id') or '' %}
+        {% set st = (r.get('state') or r.get('status') or 'UNKNOWN')|upper %}
+        {% set mode_raw = r.get('mode') or 'LIVE' %}
+        {% set mode_up = mode_raw|upper %}
+        {% set rtype = r.get('run_type') or r.get('request_type') or '' %}
+        {% set parent = r.get('parent_run_id') %}
+        <tr>
+          <td><a class="run-link" href="/runs/{{ rid|urlencode }}"><code>{{ rid }}</code></a></td>
+          <td><span class="badge badge-type{% if rtype == 'update' %} badge-type-update{% endif %}">{{ type_labels.get(rtype, rtype or '—') }}</span></td>
+          <td><span class="badge badge-state badge-{{ st|lower|replace('_', '-') }}">{{ state_labels.get(st, st) }} · {{ st }}</span></td>
+          <td>{{ r.get('round') if r.get('round') is not none else '—' }}</td>
+          <td>{{ r.get('as_of') or '—' }}</td>
+          <td><span class="badge {% if mode_up == 'LIVE' %}badge-mode-live{% elif mode_up == 'STATIC' %}badge-mode-static{% else %}badge-mode-recorded{% endif %}">{{ mode_raw }}</span></td>
+          <td class="nowrap">{{ r.get('created_at') or '—' }}</td>
+          <td>{% if parent %}<a href="/runs/{{ parent|urlencode }}"><code>{{ parent }}</code></a>{% else %}<span class="muted">—</span>{% endif %}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% else %}
+  <div id="runs-list" class="empty-state-wrap">
+    <p class="empty-state">尚无运行记录。点击上方「开始研究」创建第一次 LIVE 首次覆盖运行；或前往 <a href="/recorded">回放</a> 查看只读快照。</p>
+  </div>
+  {% endif %}
+  <p class="card-footnote muted">运行列表按创建时间倒序；点击运行 ID 进入研究工作台。仅用于课程/研究演示，不构成投资建议。</p>
+</section>
+
+<section class="demo-steps" aria-label="演示路径">
+  <h2 class="section-title">推荐演示路径</h2>
+  <ol class="steps-guide">
+    <li><strong>开始研究</strong>：点击「开始研究」创建 <code>LIVE</code> 首次覆盖 run（as_of 2026-09-30），自动跳转到工作台。</li>
+    <li><strong>观察工作台</strong>：状态步骤条（就绪 → 生成中 → 评审中 → 待批准 → 已交付）、预算面板、中英文报告预览与引用弹窗、证据库、模型与目标价、findings 与门禁。</li>
+    <li><strong>Owner 签核</strong>：在 <code>AWAITING_APPROVAL</code> 点击「批准交付」（触发 G-MAN-01 并导出 manifest）；或填写意见后「要求修改」；也可暂停 / 恢复 / 取消。</li>
+    <li><strong>2026Q3 更新</strong>：首次覆盖交付后，点击「模拟 2026Q3 季报更新」创建 linked update run（新 as_of 2026-10-29）；重复点击幂等返回同一 run。</li>
+  </ol>
+</section>
+
+<p class="page-disclaimer">仅用于课程/研究演示，不构成投资建议。本 Demo 未实现完整 Evo（反馈仅记录，不注入）。</p>
+{% endblock %}

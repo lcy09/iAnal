@@ -1,0 +1,263 @@
+{% extends "base.html" %}
+{% block title %}{{ run_id }} · 研究工作台 — iAnal{% endblock %}
+{% block content %}
+{% set r = (run|default({}, true)) or {} %}
+{% set init_state = (r.get('state') or r.get('status') or '')|upper %}
+{% set state_labels = {'READY': '就绪', 'GENERATING': '生成中', 'REVIEWING': '评审中', 'AWAITING_APPROVAL': '待批准', 'DELIVERED': '已交付', 'PAUSED': '已暂停', 'EXHAUSTED': '预算耗尽', 'CANCELLED': '已取消'} %}
+{% set state_zh = state_labels.get(init_state, init_state or '未知') %}
+{% set init_rt = r.get('request_type') or r.get('run_type') or '' %}
+{% set rt_labels = {'initiation': '首次覆盖（initiation）', 'update': '季报更新（update）'} %}
+{% set main_states = ['READY', 'GENERATING', 'REVIEWING', 'AWAITING_APPROVAL', 'DELIVERED'] %}
+{% set init_idx = main_states.index(init_state) if init_state in main_states else -1 %}
+{% set steps = [('READY', '就绪', 'READY'), ('GENERATING', '生成中', 'GENERATING'), ('REVIEWING', '评审中', 'REVIEWING'), ('AWAITING_APPROVAL', '待批准', 'AWAITING_APPROVAL'), ('DELIVERED', '已交付', 'DELIVERED')] %}
+{% set b = r.get('budgets') or {} %}
+{% set lim = b.get('limits') or {} %}
+{% set fs = r.get('findings_summary') or {} %}
+{% set special = init_state in ['PAUSED', 'EXHAUSTED', 'CANCELLED'] %}
+{% set init_mode = r.get('mode') or 'LIVE' %}
+{% macro val(v) %}{% if v is none %}&mdash;{% else %}{{ v }}{% endif %}{% endmacro %}
+
+<div id="run-app" data-run-id="{{ run_id }}" data-initial-state="{{ init_state }}">
+
+  <section class="card run-header" aria-labelledby="run-title">
+    <div class="run-header-top">
+      <div>
+        <p class="eyebrow">研究工作台 · RUN WORKSPACE</p>
+        <h1 id="run-title" class="run-title">运行 <code id="run-id-label">{{ run_id }}</code></h1>
+      </div>
+      <div class="run-badges">
+        <span id="run-mode-badge" class="badge {% if init_mode|upper == 'LIVE' %}badge-mode-live{% elif init_mode|upper == 'STATIC' %}badge-mode-static{% else %}badge-mode-recorded{% endif %}">{{ init_mode }}</span>
+        <span id="run-state" class="badge badge-state badge-{{ (init_state or 'unknown')|lower|replace('_', '-') }}">{{ state_zh }} · {{ init_state or '未知' }}</span>
+      </div>
+    </div>
+    <dl class="meta-grid">
+      <div><dt>请求类型</dt><dd id="run-request-type">{{ rt_labels.get(init_rt, init_rt or '—') }}</dd></div>
+      <div><dt>as_of</dt><dd id="run-as-of">{{ r.get('as_of') or '—' }}</dd></div>
+      <div><dt>轮次 round</dt><dd id="run-round">{{ val(r.get('round')) }}</dd></div>
+      <div><dt>当前步骤</dt><dd id="run-current-step">{{ r.get('current_step') or '—' }}{% if r.get('substep') %} / {{ r.get('substep') }}{% endif %}</dd></div>
+      <div><dt>父运行 parent_run_id</dt><dd id="run-parent">{% if r.get('parent_run_id') %}<a href="/runs/{{ r.get('parent_run_id')|urlencode }}"><code>{{ r.get('parent_run_id') }}</code></a>{% else %}—（初始运行）{% endif %}</dd></div>
+    </dl>
+    {% if r.get('update') is mapping and r.get('update').get('event_title') %}
+    <p id="run-update-info" class="run-update-info">更新事件：<strong>{{ r.get('update').get('event_title') }}</strong>{% if r.get('update').get('available_at') %} · available_at {{ r.get('update').get('available_at') }}{% endif %}{% if r.get('update').get('parent_run_id') %} · 母运行 <code>{{ r.get('update').get('parent_run_id') }}</code>{% endif %}</p>
+    {% else %}
+    <p id="run-update-info" class="run-update-info" hidden></p>
+    {% endif %}
+  </section>
+
+  <section class="card stepper-card" aria-label="状态流程">
+    <div class="stepper-head">
+      <h2 class="card-title">工作流状态 <small>State Machine</small></h2>
+      <div id="run-special-state" class="run-special-state"{% if not special %} hidden{% endif %}>
+        {% if special %}
+        <span class="badge badge-state badge-{{ init_state|lower }}">{{ state_zh }} · {{ init_state }}{% if init_state == 'PAUSED' and r.get('resume_state') %}（恢复后回到 {{ r.get('resume_state') }}）{% elif init_state == 'EXHAUSTED' %}（非完成）{% elif init_state == 'CANCELLED' %}（终态）{% endif %}</span>
+        {% endif %}
+      </div>
+    </div>
+    <ol id="stepper" class="stepper">
+      {% for key, zh, en in steps %}
+      <li class="step{% if init_idx > loop.index0 %} is-done{% elif init_idx == loop.index0 %} is-active{% endif %}" data-step="{{ key }}" id="step-{{ key|lower|replace('_', '-') }}">
+        <span class="step-dot" aria-hidden="true">{{ loop.index }}</span>
+        <span class="step-label">
+          <span class="step-zh">{{ zh }}</span>
+          <span class="step-en">{{ en }}</span>
+        </span>
+      </li>
+      {% endfor %}
+    </ol>
+    <p class="stepper-note muted">正常路径：就绪 READY → 生成中 GENERATING（Researcher 取证 / 建模 / 中英文撰写）→ 评审中 REVIEWING（门禁 + Reviewer）→ 待批准 AWAITING_APPROVAL（Owner 签核）→ 已交付 DELIVERED。预算耗尽（EXHAUSTED）不是完成；PAUSED 可在安全边界恢复。</p>
+  </section>
+
+  <section class="card" aria-labelledby="budgets-title">
+    <div class="card-head">
+      <h2 id="budgets-title" class="card-title">预算与用量 <small>Budget（D-08=A 锁定上限）</small></h2>
+      <p id="budget-pause-requested" class="inline-note note-warn" role="status" hidden>已请求暂停：将在安全边界（当前步骤完成并提交检查点后）生效</p>
+    </div>
+    <div id="run-budgets" class="budget-grid">
+      <div class="budget-item">
+        <span class="budget-label">轮次 rounds</span>
+        <span class="budget-value" id="budget-rounds">{{ val(b.get('rounds_started')) }} / {{ val(lim.get('max_rounds')) }}</span>
+        <div class="bar" role="progressbar" aria-label="轮次预算" aria-valuemin="0" aria-valuemax="100"><span id="bar-rounds" class="bar-fill"></span></div>
+      </div>
+      <div class="budget-item">
+        <span class="budget-label">LLM 调用 llm_calls</span>
+        <span class="budget-value" id="budget-llm-calls">{{ val(b.get('llm_calls')) }}</span>
+        <span class="budget-sub">LLM 耗时 <span id="budget-llm-seconds">{{ val(b.get('llm_seconds')) }}</span> 秒</span>
+      </div>
+      <div class="budget-item">
+        <span class="budget-label">本轮工具调用 tool calls</span>
+        <span class="budget-value" id="budget-tool-calls">{{ val(b.get('tool_calls_current_round')) }} / {{ val(lim.get('max_tool_calls_per_round')) }}</span>
+        <div class="bar" role="progressbar" aria-label="本轮工具调用预算" aria-valuemin="0" aria-valuemax="100"><span id="bar-tools" class="bar-fill"></span></div>
+      </div>
+      <div class="budget-item">
+        <span class="budget-label">Active 秒数 active_seconds</span>
+        <span class="budget-value" id="budget-active-seconds">{{ val(b.get('active_seconds')) }} / {{ val(lim.get('max_total_active_seconds')) }} 秒</span>
+        <div class="bar" role="progressbar" aria-label="Active 时间预算" aria-valuemin="0" aria-valuemax="100"><span id="bar-active" class="bar-fill"></span></div>
+      </div>
+      <div class="budget-item">
+        <span class="budget-label">干净评审 clean_streak</span>
+        <span class="budget-value" id="budget-clean-streak">{{ val(r.get('clean_streak')) }}</span>
+        <span class="budget-sub">0 个 BLOCKER/MAJOR 的连续评审次数（需 1 次干净评审）</span>
+      </div>
+      <div class="budget-item">
+        <span class="budget-label">当前轮次 round</span>
+        <span class="budget-value" id="budget-round">{{ val(r.get('round')) }}</span>
+        <span class="budget-sub">最多 {{ val(lim.get('max_rounds')) }} 轮（1 次生成 + 最多 2 轮修复）；上限在步骤边界检查</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="card action-card" aria-labelledby="actions-title">
+    <div class="card-head">
+      <h2 id="actions-title" class="card-title">Owner 操作 <small>Actions</small></h2>
+      <span id="run-updated-at" class="updated-at" role="status">正在同步最新状态…</span>
+    </div>
+    <div id="run-error" class="alert alert-error" role="alert" hidden>
+      <div class="alert-head">
+        <strong id="run-error-title">操作失败</strong>
+        <button type="button" id="run-error-dismiss" class="alert-close" aria-label="关闭错误提示">×</button>
+      </div>
+      <p id="run-error-message" class="alert-message"></p>
+      <p id="run-error-code" class="error-code" hidden></p>
+      <ul id="run-error-findings" class="error-findings" hidden></ul>
+    </div>
+    <div id="run-actions" class="action-bar">
+      <button type="button" id="btn-pause" class="btn btn-secondary" hidden>暂停</button>
+      <button type="button" id="btn-resume" class="btn btn-secondary" hidden>恢复</button>
+      <button type="button" id="btn-approve" class="btn btn-primary" hidden>批准交付</button>
+      <div id="reject-group" class="reject-group" hidden>
+        <label for="reject-comments" class="field-label">要求修改意见（必填）</label>
+        <textarea id="reject-comments" class="textarea" rows="3" maxlength="4000" placeholder="请填写要求修改的意见（必填）"></textarea>
+        <button type="button" id="btn-reject" class="btn btn-warning">要求修改</button>
+      </div>
+      <button type="button" id="btn-cancel" class="btn btn-danger" hidden>取消</button>
+    </div>
+    <p id="run-actions-note" class="actions-note muted"></p>
+    <noscript><p class="alert alert-warning">需要启用 JavaScript 才能查看实时状态并执行操作。</p></noscript>
+  </section>
+
+  <section class="card findings-card" aria-labelledby="findings-title">
+    <h2 id="findings-title" class="card-title">Findings 摘要 <small>Open Findings &amp; Alerts</small></h2>
+    <div id="run-findings-summary" class="findings-summary">
+      <div class="finding-stat">
+        <span class="finding-num" id="findings-open-count">{{ fs.get('open_count', 0) if fs.get('open_count') is not none else 0 }}</span>
+        <span class="finding-cap">未解决 findings</span>
+      </div>
+      <div class="finding-stat finding-stat-blocking{% if (fs.get('blocking_open') or 0) > 0 %} has-blocking{% endif %}" id="findings-blocking-wrap">
+        <span class="finding-num" id="findings-blocking-count">{{ fs.get('blocking_open', 0) if fs.get('blocking_open') is not none else 0 }}</span>
+        <span class="finding-cap">阻塞（BLOCKER / MAJOR）</span>
+      </div>
+      <div class="finding-meta">
+        <div class="finding-row"><span class="finding-key">严重度分布</span><span id="findings-by-severity" class="chip-row"></span></div>
+        <div class="finding-row"><span class="finding-key">已知限制</span><span id="findings-known-limitations">—</span></div>
+        <div class="finding-row" id="findings-last-error-row"{% if not r.get('last_error') %} hidden{% endif %}><span class="finding-key">最近错误</span><span id="findings-last-error" class="text-danger">{% if r.get('last_error') %}{% set _le = r.get('last_error') %}{{ _le.get('message') if _le is mapping else _le }}{% endif %}</span></div>
+        <div class="finding-row" id="findings-pause-row"{% if not (r.get('pause_requested') or init_state == 'PAUSED') %} hidden{% endif %}><span class="finding-key">暂停</span><span id="findings-pause-info">{% if init_state == 'PAUSED' %}已暂停{% if r.get('resume_state') %}，恢复后回到 {{ r.get('resume_state') }}{% endif %}{% elif r.get('pause_requested') %}已请求暂停（等待安全边界生效）{% endif %}</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="card tabs-card" aria-label="运行详情">
+    <div class="tabs" role="tablist" aria-label="运行详情标签页">
+      <button type="button" class="tab-btn is-active" id="tab-report" role="tab" aria-selected="true" aria-controls="panel-report" data-tab="report">报告预览</button>
+      <button type="button" class="tab-btn" id="tab-evidence" role="tab" aria-selected="false" aria-controls="panel-evidence" data-tab="evidence" tabindex="-1">证据库</button>
+      <button type="button" class="tab-btn" id="tab-model" role="tab" aria-selected="false" aria-controls="panel-model" data-tab="model" tabindex="-1">模型与目标价</button>
+      <button type="button" class="tab-btn" id="tab-review" role="tab" aria-selected="false" aria-controls="panel-review" data-tab="review" tabindex="-1">评审与门禁 <span id="tab-review-count" class="tab-count" hidden></span></button>
+      <button type="button" class="tab-btn" id="tab-manifest" role="tab" aria-selected="false" aria-controls="panel-manifest" data-tab="manifest" tabindex="-1">交付清单</button>
+    </div>
+
+    <div id="panel-report" class="tab-panel" role="tabpanel" aria-labelledby="tab-report" data-panel="report">
+      <div class="report-toolbar">
+        <div class="segmented" role="group" aria-label="报告语言切换">
+          <button type="button" id="btn-lang-zh" class="seg-btn is-active" aria-pressed="true" data-lang="zh">中文</button>
+          <button type="button" id="btn-lang-en" class="seg-btn" aria-pressed="false" data-lang="en">English</button>
+        </div>
+        <button type="button" id="btn-report-refresh" class="btn btn-ghost btn-sm">刷新预览</button>
+        <span id="report-status" class="report-status" role="status">尚未加载预览</span>
+      </div>
+      <div id="report-placeholder" class="placeholder">
+        <p class="placeholder-title">尚无候选报告（等待生成）</p>
+        <p class="placeholder-note" id="report-placeholder-note">当候选冻结进入评审（REVIEWING）后，可在此预览中英文报告；点击文中 [EV-xxxxxx] 引用可查看证据详情。</p>
+      </div>
+      <div id="report-frame-wrap" class="report-frame-wrap" hidden>
+        <iframe id="report-frame" class="report-frame" title="报告预览" sandbox="allow-same-origin"></iframe>
+      </div>
+    </div>
+
+    <div id="panel-evidence" class="tab-panel" role="tabpanel" aria-labelledby="tab-evidence" data-panel="evidence" hidden>
+      <div class="panel-head">
+        <h3 class="panel-title">证据库 <small>evidence · 公开来源短摘录</small></h3>
+        <p class="panel-desc">每条证据记录来源、短引文、定位与可得到时点（<code>available_at &lt;= as_of</code> 才可用于本 run）；引文短摘录均可回查公开来源。</p>
+      </div>
+      <div id="evidence-table-wrap" class="table-container">
+        <p class="placeholder-note">切换到本标签后加载证据库…</p>
+      </div>
+    </div>
+
+    <div id="panel-model" class="tab-panel" role="tabpanel" aria-labelledby="tab-model" data-panel="model" hidden>
+      <div class="panel-head">
+        <h3 class="panel-title">模型与目标价 <small>figure registry · 可复算输出</small></h3>
+        <p class="panel-desc">所有数字由 Python 工具计算并登记为 figure；目标价为基于显式假设的演示性模型输出，不构成投资建议。</p>
+      </div>
+      <div id="model-view">
+        <p class="placeholder-note">切换到本标签后加载模型输出…</p>
+      </div>
+    </div>
+
+    <div id="panel-review" class="tab-panel" role="tabpanel" aria-labelledby="tab-review" data-panel="review" hidden>
+      <div class="panel-head">
+        <h3 class="panel-title">评审与门禁 <small>findings · gate results · Reviewer（每轮全新上下文）</small></h3>
+        <p class="panel-desc">确定性门禁与 Reviewer findings 合并为修复包；0 个未解决 BLOCKER/MAJOR 才可进入 AWAITING_APPROVAL。</p>
+      </div>
+      <div id="review-view">
+        <p class="placeholder-note">切换到本标签后加载评审信息…</p>
+      </div>
+    </div>
+
+    <div id="panel-manifest" class="tab-panel" role="tabpanel" aria-labelledby="tab-manifest" data-panel="manifest" hidden>
+      <div class="panel-head">
+        <h3 class="panel-title">交付清单 <small>delivery manifest · G-MAN-01</small></h3>
+        <p class="panel-desc">Owner 批准交付时触发 G-MAN-01 最终校验；通过后导出 <code>output/&lt;run_id&gt;/</code> 与哈希绑定的交付 manifest。</p>
+      </div>
+      <div id="manifest-view">
+        <p class="placeholder-note">切换到本标签后加载交付清单…</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="card feedback-card" aria-labelledby="feedback-title">
+    <h2 id="feedback-title" class="card-title">反馈 <small>仅记录，不注入</small></h2>
+    <p class="muted feedback-note">反馈仅写入本地记录（<code>enabled=false</code>、<code>injection=false</code>），不进入提示词、不改变门禁或运行状态；<strong>未实现完整 Evo（仅记录反馈）</strong>。</p>
+    <form id="feedback-form" class="feedback-form" novalidate>
+      <label for="feedback-text" class="field-label">对本次运行 / 报告的意见</label>
+      <textarea id="feedback-text" class="textarea" rows="3" maxlength="2000" placeholder="写下你的反馈（仅记录，不会改变本次运行的门禁或状态）"></textarea>
+      <div class="feedback-actions">
+        <button type="submit" id="btn-feedback" class="btn btn-secondary">提交反馈</button>
+        <span id="feedback-status" class="feedback-status" role="status" aria-live="polite"></span>
+      </div>
+    </form>
+  </section>
+
+  <div id="citation-popover" class="citation-popover" role="dialog" aria-label="证据引用详情" aria-live="polite" hidden>
+    <div class="cp-head">
+      <strong class="cp-title">证据详情</strong>
+      <span id="cp-evidence-id" class="badge badge-evidence"></span>
+      <button type="button" id="citation-popover-close" class="icon-btn" aria-label="关闭引用详情">×</button>
+    </div>
+    <div class="cp-body">
+      <p id="cp-status" class="cp-status" role="status">正在加载证据…</p>
+      <dl id="cp-details" class="cp-details" hidden>
+        <div><dt>来源 source_id</dt><dd id="cp-source-id">—</dd></div>
+        <div id="cp-doc-wrap"><dt>文档类型 / 期间</dt><dd id="cp-doc">—</dd></div>
+        <div><dt>引文 quote</dt><dd id="cp-quote" class="cp-quote">—</dd></div>
+        <div><dt>定位 locator</dt><dd id="cp-locator" class="mono">—</dd></div>
+        <div><dt>发布 published_at</dt><dd id="cp-published-at">—</dd></div>
+        <div><dt>可得 available_at</dt><dd id="cp-available-at">—</dd></div>
+      </dl>
+      <p id="cp-source-wrap" class="cp-source" hidden>
+        <a id="cp-source-link" href="#" target="_blank" rel="noopener noreferrer">打开公开来源</a>
+        <span id="cp-source-url" class="cp-url mono"></span>
+      </p>
+    </div>
+  </div>
+
+</div>
+{% endblock %}

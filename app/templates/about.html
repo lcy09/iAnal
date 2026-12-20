@@ -1,0 +1,162 @@
+{% extends "base.html" %}
+{% block title %}关于 — iAnal · 证据锚定公司研究台{% endblock %}
+{% block content %}
+<section class="page-hero" aria-labelledby="about-title">
+  <p class="eyebrow">ABOUT · 关于本项目</p>
+  <h1 id="about-title">关于 iAnal / evident-research</h1>
+  <p class="page-hero-desc">证据锚定公司研究台：一个课程作业级 Demo，用 3 个 LLM Agent 角色 + 纯 Python Controller 与确定性门禁，在冻结的公开披露摘录上产出中英文双语、可审计的公司研究备忘录。</p>
+  <div class="hero-badges">
+    <span class="badge badge-live">LIVE 本地演示</span>
+    <span class="badge badge-recorded">RECORDED-REFERENCE 只读回放</span>
+    <span class="badge badge-static">STATIC 静态回放</span>
+    <span class="badge badge-warn">未实现完整 Evo（仅记录反馈）</span>
+  </div>
+</section>
+
+<section class="card" id="about-positioning" aria-labelledby="positioning-title">
+  <h2 id="positioning-title" class="section-title">1. 产品定位</h2>
+  <p><strong>iAnal</strong>（项目名 <code>evident-research</code>）面向人手有限的小型资管 / 家办投研负责人：选定预设研究标的后，由 3 个 LLM Agent 协作、由 Python Controller 掌控状态与预算，产出一份证据可回查、数字可复算、经独立评审的研究备忘录。</p>
+  <div class="about-grid">
+    <div class="about-col">
+      <h3>交付物</h3>
+      <ul>
+        <li><strong>中英文各一份备忘录</strong>（<code>memo.zh.html</code> / <code>memo.en.html</code>）：摘要、商业模式、行业与竞争、财务分析、估值与目标价（区间 / 情景 / 敏感性）、风险与反方观点、附录。</li>
+        <li><strong>证据库</strong>（<code>evidence/index.json</code>）：公开来源 URL、定位、短引文、发布与可用时点（<code>published_at</code> / <code>available_at</code>）。</li>
+        <li><strong>可重算模型输出</strong>（<code>model/outputs.json</code>）：标准化财务、比率、DCF / 情景 / 敏感性，以及 figure registry 与演示性目标价 <code>FIG-TARGET-PRICE</code>。</li>
+        <li><strong>Reviewer 评审报告与 findings</strong>（<code>reviews/round-XX/review.json</code>）。</li>
+        <li><strong>交付 manifest</strong>（<code>delivery-manifest.json</code> + <code>delivery-manifest.sha256</code>）：哈希绑定产物，校验通过才算 <code>DELIVERED</code>。</li>
+      </ul>
+    </div>
+    <div class="about-col">
+      <h3>范围与不做的事</h3>
+      <ul>
+        <li><strong>唯一标的</strong>：摩尔线程（688795.SH，上交所科创板）。初始运行 <code>as_of=2026-09-30</code>；2026Q3 季报仅用于显式触发的 linked update run（新 run 取实际披露日 <code>2026-10-29</code> 为 <code>as_of</code>）。</li>
+        <li><strong>数据来源</strong>：只使用冻结的公开披露摘录（<code>origin=public</code>），并做时点检查（<code>available_at &lt;= as_of</code>）。</li>
+        <li><strong>不提供买卖评级</strong>（<code>rating=null</code>）、<strong>不含催化剂章节</strong>、不承诺收益、不做个性化投资建议、不连接交易或下单。</li>
+        <li><strong>目标价</strong>是绑定显式假设（<code>ASM-xx</code>）的演示性模型输出，不构成投资建议。</li>
+        <li><strong>不做公网 Live 托管</strong>：Live 仅在本地运行；公网只发布只读回放（GitHub Pages 静态回放，<code>STATIC</code>，非实时）。</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="card" id="about-roles" aria-labelledby="roles-title">
+  <h2 id="roles-title" class="section-title">2. 团队与角色</h2>
+  <p class="muted">3 个 LLM Agent + 纯 Python Controller / 门禁 + Owner（最终签核）。角色之间为<strong>单层派发</strong>：Orchestrator 不直接调用其他 Agent，由 Controller 负责派发、校验返回、冻结候选与推进状态。</p>
+  <div class="table-wrap">
+    <table class="data-table roles-table">
+      <thead>
+        <tr>
+          <th scope="col">角色</th>
+          <th scope="col">类型</th>
+          <th scope="col">输入</th>
+          <th scope="col">输出 / 职责</th>
+          <th scope="col">边界与约束</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Owner</strong>（你）</td>
+          <td><span class="badge badge-neutral">人类</span></td>
+          <td>报告、证据、findings、manifest、恢复报告</td>
+          <td>在页面点击「批准交付 / 要求修改 / 取消」；政策 / 预算 / 数据 / 措辞签核；最终研究判断与发布决定；保管本地 <code>.env</code> key</td>
+          <td>最终交付签核；不得绕过硬门禁放行未过门禁候选</td>
+        </tr>
+        <tr>
+          <td><strong>Orchestrator</strong></td>
+          <td><span class="badge badge-type">LLM Agent</span></td>
+          <td><code>brief.md</code>、配置摘要、历史 findings、预算状态</td>
+          <td>产出研究计划 <code>plan.json</code>（章节重点、取证问题、建模范围、情景数）或修复指令 <code>repair.json</code></td>
+          <td>不写正文 / 数字；不能改政策、预算或状态</td>
+        </tr>
+        <tr>
+          <td><strong>Researcher</strong><br><small>3 个固定子步骤</small></td>
+          <td><span class="badge badge-type">LLM Agent</span></td>
+          <td>当前轮派发包（brief 切片、冻结公开摘录、findings / repair、工具清单）</td>
+          <td>① <code>evidence</code> 取证：从冻结摘录抽取证据项（<code>EV-xxxxxx</code>）<br>② <code>model</code> 建模：输出显式假设 <code>ASM-xx</code>，调用 <code>tools/finance.py</code> 计算 figure registry 与目标价<br>③ <code>draft</code> 中英文撰写：同一证据库与 figure registry，事实句挂 <code>[EV-xxxxxx]</code>，数字写 <code>{{ '{{FIG:xxxx}}' }}</code> 占位符</td>
+          <td>只写 <code>runs/&lt;run_id&gt;/work/round-XX/</code>；<code>data/</code> 只读；数字只能由 Python 工具产生，不得手写；不生成买卖评级 / 催化剂章节</td>
+        </tr>
+        <tr>
+          <td><strong>Reviewer</strong></td>
+          <td><span class="badge badge-type">LLM Agent</span></td>
+          <td>只读冻结候选 <code>cand-&lt;hash8&gt;</code> + 证据快照 + 合并 rubric（<strong>每轮全新上下文</strong>）</td>
+          <td>结构化 <code>review.json</code>：<code>verdict</code>（<code>clean</code> / <code>findings</code>）与 findings（定位、严重度、语言、观察、<code>required_fix</code>、<code>acceptance_check</code>）</td>
+          <td>只读；不能编辑候选；不读 Researcher 工作目录；身份字段错配 / 过期 / 重复报告进入隔离（quarantine），不计 clean</td>
+        </tr>
+        <tr>
+          <td><strong>Python Controller / 门禁</strong></td>
+          <td><span class="badge badge-neutral">确定性代码</span></td>
+          <td>状态、Agent 返回、候选、输入哈希、配置、预算账本</td>
+          <td>唯一状态与导出写者：8 状态状态机、预算 / 时限、单写锁 + 原子写 + 哈希链 trace、冻结候选、10 组确定性门禁、评审隔离、检查点 / 恢复对账、manifest 校验与导出</td>
+          <td>不做主观研究判断；不接受 Agent 自报状态；门禁通过与否不可被文字绕过</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <h3 class="subhead">10 组确定性门禁（由 Controller 在转换点调用）</h3>
+  <div class="gate-grid">
+    <div class="gate-item"><code>G-IN-01</code><span>输入完整性：brief / config / manifest、来源文件 sha256、语言与必需章节（含估值与目标价、不含催化剂）</span></div>
+    <div class="gate-item"><code>G-EVD-01</code><span>证据：字段齐全、引文在冻结摘录中可匹配、来源白名单、重复合并、摘录长度受控</span></div>
+    <div class="gate-item"><code>G-PIT-01</code><span>时点：被引证据 <code>available_at &lt;= as_of</code>；初始 run 不得使用 2026-09-30 后资料；估算显式标注</span></div>
+    <div class="gate-item"><code>G-CIT-01</code><span>引用：两版事实 / 数字绑定有效 <code>EV-*</code> / <code>FIG-*</code>、必需段落覆盖 100%、无悬挂引用</span></div>
+    <div class="gate-item"><code>G-NUM-01</code><span>数字：两版每个数字都能在 figure registry 找到，值 / 单位 / 币种 / 期间 / 舍入一致</span></div>
+    <div class="gate-item"><code>G-NUM-02</code><span>独立重算：会计勾稽、比率、DCF、comps、敏感性、目标价公式 / 假设 / 舍入 / <code>rating=null</code></span></div>
+    <div class="gate-item"><code>G-CMP-01</code><span>结构 / 披露 / 措辞：必需章节齐全（无催化剂 / 无评级章节）、免责与 <code>as_of</code> 声明、禁用词 0 命中、目标价旁有演示性标注</span></div>
+    <div class="gate-item"><code>G-RPT-01</code><span>评审报告：schema、身份字段匹配当前 run / round / candidate_hash / input_version、覆盖中英文两版与目标价；有效报告才计入 clean</span></div>
+    <div class="gate-item"><code>G-MAN-01</code><span>交付 manifest：字段完整、两版产物哈希与磁盘一致、候选 / 输入 / 证据 / 模型 / 目标价 / 评审 / 签核绑定一致、无未解决 BLOCKER/MAJOR</span></div>
+    <div class="gate-item"><code>G-UPD-01</code><span>更新事件：<code>trigger_key</code> 幂等、事件字段完整、新 run <code>as_of=available_at</code>、未知事件全量失效</span></div>
+  </div>
+</section>
+
+<section class="card" id="about-honesty" aria-labelledby="honesty-title">
+  <h2 id="honesty-title" class="section-title">3. 诚实标注与裁剪说明</h2>
+  <ul class="honesty-list">
+    <li><strong>3 个 LLM Agent，单层派发：</strong>只有 Orchestrator、Researcher、Reviewer 三个 LLM 角色；无嵌套子 Agent、无并行 Agent 编排。Controller 按状态机依次派发，Researcher 的 3 个子步骤（<code>evidence → model → draft</code>）串行执行并各自落检查点。</li>
+    <li><strong>无完整 Evo：</strong>反馈仅记录到本地（<code>data/experiences.json</code>，<code>enabled=false</code>、<code>injection=false</code>），不注入提示词、不改变门禁 / 验收标准 / 状态，也不自动调参或改写提示词。<strong>未实现完整 Evo（仅记录反馈）</strong>。</li>
+    <li><strong>目标价为演示性模型输出：</strong>绑定 <code>FIG-TARGET-PRICE</code>、<code>is_illustrative=true</code>、<code>rating=null</code>（无评级），必须同时给出估值方法、关键假设 <code>ASM-xx</code> 与情景区间 / 敏感性说明；目标价旁始终带「课程演示性模型输出，不构成投资建议」标注。</li>
+    <li><strong>无评级、无催化剂章节：</strong>报告固定 7 个章节（摘要、商业模式、行业与竞争、财务分析、估值与目标价、风险与反方观点、附录），<code>sections.removed</code> 明确排除催化剂章节；<code>G-CMP-01</code> 检查中英文禁用词（评级 / 推荐类、保证性 / 绝对化、个性化指令）。</li>
+    <li><strong>数字全部来自工具：</strong>任何具体数字都必须写成 figure 占位符，由 <code>app/tools/finance.py</code> 使用 Decimal 计算并登记；Reviewer 与门禁可独立重算 <code>verify_registry</code>，两版数字不一致即失败。</li>
+    <li><strong>独立上下文的边界：</strong>Reviewer 每轮全新上下文、只读冻结候选，但独立上下文不等同于独立错误或文件系统隔离。补偿措施：冻结快照 + 内容哈希、只读证据、独立工作目录、结构化 findings（定位 + 验收条件）与 Owner 抽查。</li>
+    <li><strong>更新事件显式触发：</strong>2026Q3 季报更新由页面按钮 / CLI 显式调用，不做后台 watcher 自唤醒；同一 <code>trigger_key</code> 幂等返回既有 linked update run，不重复消耗预算。</li>
+    <li><strong>Live 需要本地 LLM 配置：</strong>未检测到有效本地 <code>.env</code>（<code>LLM_BASE_URL</code> / <code>LLM_API_KEY</code> / <code>LLM_MODEL</code>）时，创建 LIVE run 会被服务端以 HTTP 409（<code>llm_not_configured</code>）拒绝，首页与运行页会显示提示。</li>
+    <li><strong>回放不是实时：</strong>回放页（<code>RECORDED-REFERENCE</code> / <code>STATIC</code>）是真实已交付 Live run 的只读静态快照，页面醒目标注「只读回放，非实时」，不提供批准、拒绝、暂停、恢复、取消或反馈等写操作，也不会调用任何写接口。</li>
+    <li><strong>过程可审计：</strong>每次状态转换写入哈希链 <code>trace.jsonl</code>；暂停 / 恢复 / 崩溃恢复会对账 <code>state.json</code>、备份、trace 完整性、候选哈希与输入哈希，不一致时保持 <code>PAUSED</code> 并显示原因。</li>
+  </ul>
+</section>
+
+<section class="card" id="about-security" aria-labelledby="security-title">
+  <h2 id="security-title" class="section-title">4. 安全与隐私</h2>
+  <ul class="honesty-list">
+    <li><strong><code>.env</code> 仅保存在本地：</strong>真实 key 只存在本地 <code>.env</code>（被 <code>.gitignore</code> 忽略），不写入仓库、不进入页面、API 响应、日志或截图；仓库仅提供不含真实 key 的 <code>.env.example</code> 模板。</li>
+    <li><strong>无 key 泄露：</strong>服务端只回报「LLM 是否已配置」（布尔值），不返回 key 值或脱敏片段；错误信息与日志脱敏，不打印 <code>Authorization</code> 头；Agent 提示词不含 key。请勿把 key 发到聊天、截图或提交到仓库。</li>
+    <li><strong>公开资料短摘录：</strong><code>data/</code> 中只收录必要的公开来源短摘录（引文行长度受控）与来源链接；来源版权归原权利人。</li>
+    <li><strong>完整 PDF 不入库：</strong>完整第三方 PDF 原件仅保存在本地 <code>data/raw/</code>（gitignored），不提交、不在页面或 API 中分发。</li>
+    <li><strong>运行态与反馈不入库：</strong><code>runs/</code>、<code>data/experiences.json</code> 等运行态数据被 <code>.gitignore</code> 忽略；API 返回的公共摘要不含绝对路径、密钥或未导出的内容。</li>
+    <li><strong>产物访问受控：</strong>交付产物仅可通过白名单 <code>GET /api/runs/{run_id}/artifacts/{name}</code> 读取（防路径穿越），且仅 <code>DELIVERED</code> 后可读。</li>
+    <li><strong>只读回放无写入口：</strong>回放页面与静态回放不包含任何写操作控件，仅展示快照内容与只读链接。</li>
+  </ul>
+</section>
+
+<section class="card" id="about-disclaimer" aria-labelledby="disclaimer-title">
+  <h2 id="disclaimer-title" class="section-title">5. 免责声明（D-10）</h2>
+  <blockquote class="disclaimer-block" lang="zh-CN">
+    仅用于课程/研究演示，不构成投资建议、买卖要约或任何保证；与摩尔线程（688795.SH）无关联、未受其委托；基于截至 as_of 的公开信息，请以官方披露为准。目标价为基于显式假设的演示性模型输出，不构成投资建议。
+  </blockquote>
+  <blockquote class="disclaimer-block" lang="en">
+    For course/research demonstration only. Not investment advice or an offer. Not affiliated with or commissioned by Moore Threads (688795.SH). Based on public information available as of the stated as_of date; refer to official disclosures. The target price is an illustrative model output based on explicit assumptions, not investment advice.
+  </blockquote>
+  <p class="muted">初始运行的 <code>as_of=2026-09-30</code>；后续信息（如 2026Q3 季报）仅用于显式触发的 linked update run。本项目尚未实现完整 Evo（仅记录反馈）。</p>
+</section>
+
+<section class="card repo-card" id="about-repo" aria-labelledby="repo-title">
+  <h2 id="repo-title" class="section-title">6. 代码与文档</h2>
+  <p>仓库公开于 GitHub：<a href="https://github.com/lcy09/iAnal" target="_blank" rel="noopener"><strong>https://github.com/lcy09/iAnal</strong></a>。README 包含快速开始、<code>.env</code> 配置、测试与 API 一览；<code>task.md</code> 记录完整契约；<code>docs/</code> 记录架构、角色工作流、验证记录与 Owner 决策日志。</p>
+  <ul class="repo-links">
+    <li><a href="https://github.com/lcy09/iAnal" target="_blank" rel="noopener">GitHub 仓库（lcy09/iAnal）</a></li>
+    <li><a href="https://github.com/lcy09/iAnal/blob/main/README.md" target="_blank" rel="noopener">README.md（运行说明与 API 一览）</a></li>
+    <li><a href="/recorded">回放快照（RECORDED-REFERENCE，只读，非实时）</a></li>
+    <li><a href="/">返回首页</a></li>
+  </ul>
+  <p class="page-disclaimer">仅用于课程/研究演示，不构成投资建议。未实现完整 Evo（仅记录反馈）。</p>
+</section>
+{% endblock %}

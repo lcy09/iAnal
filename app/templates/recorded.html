@@ -1,0 +1,78 @@
+{% extends "base.html" %}
+{% block title %}回放快照 — iAnal · 证据锚定公司研究台{% endblock %}
+{% block content %}
+{% set recorded_raw = recorded|default([], true) %}
+{% set items = (recorded_raw.values()|list) if recorded_raw is mapping else recorded_raw %}
+
+<section class="page-hero" aria-labelledby="recorded-title">
+  <p class="eyebrow">RECORDED-REFERENCE · 只读回放</p>
+  <h1 id="recorded-title">回放快照</h1>
+  <p class="page-hero-desc">这里列出真实已交付 Live run 的静态只读快照。回放是已完成运行导出产物的冻结副本，<strong>不是实时运行</strong>：不能批准、拒绝、暂停、恢复、取消或提交反馈，也不会调用任何写接口。</p>
+  <div class="hero-badges">
+    <span class="badge badge-recorded">RECORDED-REFERENCE · 只读回放，非实时</span>
+    <span class="badge badge-static">STATIC 回放，非实时</span>
+  </div>
+</section>
+
+<section class="card" aria-labelledby="recorded-list-title">
+  <div class="card-head">
+    <h2 id="recorded-list-title" class="card-title">可用回放快照 <small>recorded snapshots</small></h2>
+    <span class="muted">共 {{ items|length }} 条</span>
+  </div>
+  {% if items %}
+  <div class="table-wrap" id="recorded-list">
+    <table class="data-table recorded-table">
+      <thead>
+        <tr>
+          <th scope="col">回放 / 标签</th>
+          <th scope="col">原始 run_id</th>
+          <th scope="col">as_of</th>
+          <th scope="col">记录时间 recorded_at</th>
+          <th scope="col">来源模式 source_mode</th>
+          <th scope="col">模式 mode</th>
+          <th scope="col">结果 outcome</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for rec in items %}
+        {% set rid = rec.get('run_id') or '' %}
+        {% set label = rec.get('label') or rec.get('title') or rid %}
+        {% set mode_raw = rec.get('mode') or 'RECORDED-REFERENCE' %}
+        {% set mode_up = mode_raw|upper %}
+        {% set outcome = rec.get('outcome') or rec.get('state') or '—' %}
+        <tr>
+          <td>
+            <a class="run-link" href="/recorded/{{ rid|urlencode }}"><strong>{{ label }}</strong></a>
+            <div class="muted small">只读回放，非实时</div>
+          </td>
+          <td><a href="/recorded/{{ rid|urlencode }}"><code>{{ rid }}</code></a></td>
+          <td>{{ rec.get('as_of') or '—' }}</td>
+          <td class="nowrap">{{ rec.get('recorded_at') or '—' }}</td>
+          <td>{{ rec.get('source_mode') or '—' }}</td>
+          <td><span class="badge {% if 'STATIC' in mode_up %}badge-static{% else %}badge-recorded{% endif %}">{{ mode_raw }}</span></td>
+          <td><span class="badge badge-neutral">{{ outcome }}</span></td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% else %}
+  <div id="recorded-list" class="empty-state-wrap">
+    <p class="empty-state">尚无回放快照（将在真实 Live 交付后由 scripts/make_recorded.py 生成）</p>
+  </div>
+  {% endif %}
+</section>
+
+<section class="card modes-card" aria-labelledby="recorded-explain-title">
+  <h2 id="recorded-explain-title" class="card-title">回放说明</h2>
+  <ul class="mode-list">
+    <li><strong>RECORDED-REFERENCE</strong>：真实已交付 Live run 的静态快照（由 <code>scripts/make_recorded.py</code> 从 <code>output/&lt;run_id&gt;/</code> 导出），保留原始 <code>run_id</code>、中英文报告、证据库、模型输出与交付 manifest，供离线 / 匿名审阅。</li>
+    <li><strong>STATIC</strong>：部署到 GitHub Pages 等静态托管时的回放形态，页面醒目标注「STATIC 回放，非实时」。</li>
+    <li><strong>非实时</strong>：回放不运行 Agent 流水线、不轮询后端状态、不读取本地 <code>runs/</code>；展示内容为快照生成时刻的冻结数据。</li>
+    <li><strong>只读</strong>：回放页不提供「批准交付」「要求修改」「暂停 / 恢复 / 取消」或反馈提交等任何写操作。</li>
+  </ul>
+  <p class="muted">想查看实时运行？请回到 <a href="/">首页</a> 发起 LIVE 研究任务（需要本地 <code>.env</code> 配置）。</p>
+</section>
+
+<p class="page-disclaimer">仅用于课程/研究演示，不构成投资建议。回放内容为真实已交付运行的只读副本（RECORDED-REFERENCE，非实时）。</p>
+{% endblock %}

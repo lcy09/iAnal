@@ -1,11 +1,12 @@
 """FastAPI application entry point for iAnal / evident-research.
 
-Run locally (P2 skeleton)::
+Run locally::
 
-    uvicorn app.main:app --host 127.0.0.1 --port 8000
+    python -m uvicorn app.main:app --host 127.0.0.1 --port 8000
 
-The P3 agent pipeline is injected via ``create_app(pipeline=...)``; P2 ships
-the controller, deterministic gates, API and a placeholder landing page.
+The module-level ``app`` wires the real P3 agent pipeline (Opencode Go LLM);
+``create_app(...)`` remains dependency-injectable for tests (mock pipeline,
+fake key guard, etc.).
 """
 
 from __future__ import annotations
@@ -16,8 +17,10 @@ from typing import Callable
 from fastapi import FastAPI, Request
 from fastapi.encoders import jsonable_encoder
 from fastapi.responses import JSONResponse
+from fastapi.staticfiles import StaticFiles
 
-from .api.routes import AppContext, build_router, default_launch
+from .agents.pipeline import run_pipeline
+from .api.routes import STATIC_DIR, AppContext, build_router, default_launch
 from .core.controller import Controller
 from .core.errors import IAnalError
 
@@ -38,10 +41,13 @@ def create_app(
 
     app = FastAPI(
         title="iAnal — evident-research",
-        version="0.2.0",
-        description="证据锚定公司研究台（课程 Demo）— P2 后端内核与 API",
+        version="0.3.0",
+        description="证据锚定公司研究台（课程 Demo）— P3 Agents + 中英文 Web 界面",
     )
     app.state.ctx = ctx
+
+    if STATIC_DIR.is_dir():
+        app.mount("/static", StaticFiles(directory=str(STATIC_DIR)), name="static")
 
     @app.exception_handler(IAnalError)
     async def _ianal_error_handler(request: Request, exc: IAnalError) -> JSONResponse:
@@ -56,4 +62,5 @@ def create_app(
     return app
 
 
-app = create_app()
+# Real local demo app: LIVE pipeline backed by Opencode Go (key read from local .env only)
+app = create_app(pipeline=run_pipeline)

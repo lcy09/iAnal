@@ -1,0 +1,84 @@
+{% extends "base.html" %}
+{% block title %}{{ run_id }} · 只读回放 — iAnal · 证据锚定公司研究台{% endblock %}
+{% block content %}
+{% set rec = (record|default({}, true)) or {} %}
+{% set rid = run_id or rec.get('run_id') or '' %}
+{% set base = '/recorded/' ~ (rid|urlencode) %}
+{% set mode_raw = rec.get('mode') or 'RECORDED-REFERENCE' %}
+{% set label = rec.get('label') or rec.get('title') or rid %}
+
+<div id="recorded-app" class="recorded-detail" data-recorded-run-id="{{ rid }}" data-memo-base="{{ base }}/memo">
+
+  <div class="recorded-banner" role="status" id="recorded-banner">
+    <span class="badge badge-recorded">RECORDED-REFERENCE</span>
+    <strong>RECORDED-REFERENCE · 只读回放，非实时（原始 run: {{ rid }}）</strong>
+    <span class="recorded-banner-sub">本页为真实已交付运行的静态快照，不连接实时状态、不轮询、不提供任何写操作。</span>
+  </div>
+
+  <section class="card" aria-labelledby="rec-title">
+    <div class="run-header-top">
+      <div>
+        <p class="eyebrow">只读回放 · RECORDED SNAPSHOT</p>
+        <h1 id="rec-title" class="run-title">{{ label }}</h1>
+        <p class="muted">原始运行 <code>{{ rid }}</code> · 快照记录于 {{ rec.get('recorded_at') or '—' }}</p>
+      </div>
+      <div class="run-badges">
+        <span class="badge badge-recorded">{{ mode_raw }}</span>
+        <span class="badge badge-neutral">只读 · 非实时</span>
+      </div>
+    </div>
+    <p class="hint hint-info">回放内容为真实 Live run 交付产物的冻结副本；不包含「批准交付 / 要求修改 / 暂停 / 恢复 / 取消 / 反馈」等写操作。如需实时运行，请回到 <a href="/">首页</a> 发起 LIVE 任务。</p>
+  </section>
+
+  <section class="card" aria-labelledby="rec-meta-title">
+    <h2 id="rec-meta-title" class="card-title">快照元数据 <small>metadata</small></h2>
+    <dl class="meta-grid recorded-meta-grid">
+      <div><dt>原始 run_id</dt><dd><code>{{ rid }}</code></dd></div>
+      <div><dt>标签 label</dt><dd>{{ label }}</dd></div>
+      <div><dt>as_of</dt><dd>{{ rec.get('as_of') or '—' }}</dd></div>
+      <div><dt>记录时间 recorded_at</dt><dd>{{ rec.get('recorded_at') or '—' }}</dd></div>
+      <div><dt>模式 mode</dt><dd><span class="badge {% if 'STATIC' in (mode_raw|upper) %}badge-static{% else %}badge-recorded{% endif %}">{{ mode_raw }}</span></dd></div>
+      <div><dt>结果 outcome</dt><dd><span class="badge badge-neutral">{{ rec.get('outcome') or rec.get('state') or '—' }}</span></dd></div>
+      <div><dt>来源模式 source_mode</dt><dd>{{ rec.get('source_mode') or rec.get('source_mode_label') or '—' }}</dd></div>
+      <div><dt>记录时间（UTC / 本地）</dt><dd>{{ rec.get('recorded_at_utc') or rec.get('recorded_at') or '—' }}</dd></div>
+    </dl>
+    {% if rec.get('notes') %}
+    <p class="recorded-notes"><strong>备注：</strong>{{ rec.get('notes') }}</p>
+    {% endif %}
+    <div class="recorded-links">
+      <span class="field-label">只读产物链接（新窗口打开）：</span>
+      <a class="btn btn-ghost btn-sm" href="{{ base }}/manifest" target="_blank" rel="noopener">交付 manifest（JSON）</a>
+      <a class="btn btn-ghost btn-sm" href="{{ base }}/evidence" target="_blank" rel="noopener">证据库（JSON）</a>
+      <a class="btn btn-ghost btn-sm" href="{{ base }}/model" target="_blank" rel="noopener">模型输出（JSON）</a>
+    </div>
+  </section>
+
+  <section class="card tabs-card" aria-labelledby="rec-report-title">
+    <div class="card-head">
+      <h2 id="rec-report-title" class="card-title">报告回放 <small>memo.zh.html / memo.en.html</small></h2>
+      <div class="report-toolbar report-toolbar-inline">
+        <div class="segmented" role="group" aria-label="回放报告语言切换">
+          <button type="button" id="rec-btn-zh" class="seg-btn is-active" aria-pressed="true" data-lang="zh">中文</button>
+          <button type="button" id="rec-btn-en" class="seg-btn" aria-pressed="false" data-lang="en">English</button>
+        </div>
+      </div>
+    </div>
+    <p class="panel-desc">报告正文为交付时冻结的 HTML 快照，不含脚本；引用 [EV-xxxxxx] 指向附录中自动生成的证据索引锚点，可在文档内跳转。</p>
+    <div id="recorded-frame-wrap" class="report-frame-wrap">
+      <iframe id="recorded-frame" class="report-frame" title="报告回放（只读快照）" src="{{ base }}/memo/zh" sandbox="allow-same-origin"></iframe>
+    </div>
+    <noscript>
+      <p class="alert alert-warning">需要启用 JavaScript 才能在中英文回放之间切换；也可直接打开只读链接：
+        <a href="{{ base }}/memo/zh" target="_blank" rel="noopener">中文回放</a> ·
+        <a href="{{ base }}/memo/en" target="_blank" rel="noopener">English 回放</a>。
+      </p>
+    </noscript>
+  </section>
+
+  <div class="readonly-footnote" role="note">
+    <strong>只读说明：</strong>本页不提供批准交付、要求修改、暂停、恢复、取消或反馈等写操作；所有数据来自冻结快照，回放不是实时运行，也不代表当前投资建议。
+  </div>
+
+  <p class="page-disclaimer">仅用于课程/研究演示，不构成投资建议。RECORDED-REFERENCE 回放为真实已交付运行的只读副本（非实时）。</p>
+</div>
+{% endblock %}

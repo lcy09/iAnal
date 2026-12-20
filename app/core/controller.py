@@ -1322,6 +1322,98 @@ class Controller:
             raise NotFoundError("artifact not found", code="artifact_not_found")
         return target, media
 
+    # ------------------------------------------------------ read-only previews
+    def _frozen_candidate_dir(self, run_id: str, state: dict) -> Path:
+        cand = state.get("candidate")
+        if not isinstance(cand, dict) or not cand.get("candidate_id"):
+            raise NotFoundError("尚无候选产物（等待生成）", code="not_available")
+        return artifacts.candidate_frozen_dir(self.store.run_dir(run_id), cand["candidate_id"])
+
+    def preview_html(self, run_id: str, lang: str = "zh") -> str:
+        if lang not in {"zh", "en"}:
+            raise ValidationError("lang must be zh or en")
+        with self.store.lock:
+            state = self.store.load_state(run_id)
+            if state.get("state") == "DELIVERED":
+                p = self.root / "output" / run_id / f"memo.{lang}.html"
+                if p.is_file():
+                    return p.read_text(encoding="utf-8")
+            cand = state.get("candidate")
+            if not isinstance(cand, dict) or not cand.get("candidate_id"):
+                raise NotFoundError("尚无候选报告（等待生成）", code="preview_not_available")
+            inputs = self._inputs_for_state(state)
+            cdir = self._frozen_candidate_dir(run_id, state)
+            evidence_doc = read_json(cdir / "evidence.json")
+            outputs = read_json(cdir / "model" / "outputs.json")
+            draft = (cdir / f"draft.{lang}.md").read_text(encoding="utf-8")
+            figures = outputs.get("figures") if isinstance(outputs, dict) else []
+            figures_by_id = {f.get("figure_id"): f for f in (figures or []) if isinstance(f, dict) and f.get("figure_id")}
+            tp = outputs.get("target_price") if isinstance(outputs, dict) else None
+            if isinstance(tp, dict) and tp.get("figure_id"):
+                figures_by_id.setdefault(tp["figure_id"], tp)
+            items = evidence_doc.get("evidence_items") if isinstance(evidence_doc, dict) else []
+            items = items if isinstance(items, list) else []
+            evidence_export = {
+                "schema_version": "1.0",
+                "run_id": run_id,
+                "as_of": state["as_of"],
+                "origin": "public",
+                "evidence_set_hash": cand.get("evidence_set_hash"),
+                "count": len(items),
+                "evidence_items": items,
+            }
+            subject = inputs.subject or {}
+            meta = {
+                "project": inputs.project_id,
+                "company_name": subject.get("name_zh" if lang == "zh" else "name_en", ""),
+                "ticker": subject.get("ticker", ""),
+                "as_of": state["as_of"],
+                "mode": state.get("mode", "LIVE"),
+                "round": state.get("round"),
+                "status": state.get("state"),
+                "disclaimer": ((inputs.config.get("disclaimers") or {}).get(lang) or ""),
+            }
+            return report_tool.render_memo_html(
+                draft, lang=lang, meta=meta, figures_by_id=figures_by_id, evidence_index=evidence_export, config=inputs.config
+            )
+
+    def _view_json(self, run_id: str, state: dict, out_rel: str, frozen_rel: str, missing_code: str):
+        if state.get("state") == "DELIVERED":
+            p = self.root / "output" / run_id / out_rel
+            if p.is_file():
+                return read_json(p)
+        cand = state.get("candidate")
+        if isinstance(cand, dict) and cand.get("candidate_id"):
+            p = artifacts.candidate_frozen_dir(self.store.run_dir(run_id), cand["candidate_id"]) / frozen_rel
+            if p.is_file():
+                return read_json(p)
+        raise NotFoundError("尚未生成可查看的内容（等待候选/交付）", code=missing_code)
+
+    def get_evidence_view(self, run_id: str) -> dict:
+        with self.store.lock:
+            state = self.store.load_state(run_id)
+            return self._view_json(run_id, state, "evidence/index.json", "evidence.json", "evidence_not_available")
+
+    def get_model_view(self, run_id: str) -> dict:
+        with self.store.lock:
+            state = self.store.load_state(run_id)
+            return self._view_json(run_id, state, "model/outputs.json", "model/outputs.json", "model_not_available")
+
+    def get_latest_review(self, run_id: str) -> dict:
+        with self.store.lock:
+            state = self.store.load_state(run_id)
+            reviews = state.get("reviews") or []
+            if not reviews:
+                raise NotFoundError("尚无有效评审报告", code="review_not_available")
+            latest = reviews[-1]
+            rel = latest.get("file") if isinstance(latest, dict) else None
+            if not isinstance(rel, str) or not manifest_mod.is_safe_relative_path(rel):
+                raise NotFoundError("review file missing", code="review_not_available")
+            p = self.store.run_dir(run_id) / rel
+            if not p.is_file():
+                raise NotFoundError("review file missing", code="review_not_available")
+            return {"summary": latest, "review": read_json(p)}
+
 
 def cached_hash(cand: dict | None) -> str | None:
     if isinstance(cand, dict):

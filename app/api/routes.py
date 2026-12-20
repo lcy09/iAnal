@@ -1,4 +1,4 @@
-"""FastAPI routes for iAnal (JSON API + minimal P2 landing page)."""
+"""FastAPI routes for iAnal: Jinja2 pages (P3 Web UI), JSON API and previews."""
 
 from __future__ import annotations
 
@@ -7,9 +7,15 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Callable, Literal
 
-from fastapi import APIRouter, Response
+from fastapi import APIRouter, Request, Response
 from fastapi.responses import HTMLResponse
+from fastapi.templating import Jinja2Templates
 from pydantic import BaseModel, ConfigDict
+
+APP_DIR = Path(__file__).resolve().parents[1]
+TEMPLATES_DIR = APP_DIR / "templates"
+STATIC_DIR = APP_DIR / "static"
+REPO_URL = "https://github.com/lcy09/iAnal"
 
 
 def _load_dotenv_values(root: Path) -> dict[str, str]:
@@ -23,7 +29,6 @@ def _load_dotenv_values(root: Path) -> dict[str, str]:
         raw = dotenv_values(env_path)
         values = {k: (v or "") for k, v in raw.items() if k}
     except Exception:
-        # minimal fallback parser (never logs values)
         for line in env_path.read_text(encoding="utf-8", errors="replace").splitlines():
             line = line.strip()
             if not line or line.startswith("#") or "=" not in line:
@@ -100,16 +105,6 @@ class FeedbackRequest(BaseModel):
     source: str = "owner"
 
 
-_INDEX_HTML = """<!doctype html>
-<html lang="zh-CN"><head><meta charset="utf-8"><title>iAnal — evident-research (P2)</title>
-<style>body{font-family:system-ui,'Microsoft YaHei',sans-serif;max-width:760px;margin:48px auto;padding:0 20px;line-height:1.7;color:#1f2937}h1{font-size:26px}code{background:#f3f4f6;padding:2px 6px;border-radius:4px}.muted{color:#6b7280}</style></head>
-<body><h1>iAnal — 证据锚定公司研究台</h1>
-<p>后端阶段 P2 已启动服务。完整 Web 界面（首页 / 工作台 / 中英文切换 / 引用弹窗）将在 P3 提供。</p>
-<ul><li><a href="/docs">OpenAPI /docs</a></li><li><a href="/api/health">/api/health</a></li><li><a href="/api/runs">/api/runs</a></li></ul>
-<p class="muted">仅用于课程/研究演示，不构成投资建议。与摩尔线程（688795.SH）无关联、未受其委托。</p>
-</body></html>"""
-
-
 def _pipeline_runner(ctx: AppContext, run_id: str) -> None:
     assert ctx.pipeline is not None
     try:
@@ -129,7 +124,16 @@ def _launch_pipeline(ctx: AppContext, run_id: str) -> None:
 
 
 def build_router(ctx: AppContext) -> APIRouter:
+    from ..core import recorded as recorded_mod
+
     router = APIRouter()
+    templates = Jinja2Templates(directory=str(TEMPLATES_DIR)) if TEMPLATES_DIR.is_dir() else None
+
+    def _render(request: Request, name: str, context: dict, status_code: int = 200) -> HTMLResponse:
+        if templates is None:
+            return HTMLResponse("<h1>iAnal</h1><p>templates are not installed yet.</p>", status_code=503)
+        ctx_data = {"request": request, "repo_url": REPO_URL, **context}
+        return templates.TemplateResponse(request=request, name=name, context=ctx_data, status_code=status_code)
 
     def _require_key() -> None:
         if ctx.require_key and not llm_configured(ctx.root):
@@ -141,9 +145,10 @@ def build_router(ctx: AppContext) -> APIRouter:
                 code="llm_not_configured",
             )
 
+    # ------------------------------------------------------------------ JSON API
     @router.get("/api/health")
     def api_health() -> dict:
-        return {"status": "ok", "service": "ianal-evident-research", "api_version": "p2", "package_version": "0.2.0"}
+        return {"status": "ok", "service": "ianal-evident-research", "api_version": "p3", "package_version": "0.3.0"}
 
     @router.post("/api/runs")
     def create_run(req: CreateRunRequest, response: Response) -> dict:
@@ -185,8 +190,6 @@ def build_router(ctx: AppContext) -> APIRouter:
     @router.post("/api/runs/{run_id}/resume")
     def resume_run(run_id: str) -> dict:
         summary = ctx.controller.resume(run_id)
-        # If a pipeline is attached and the run can continue, restart the worker
-        # (the P3 pipeline is expected to be re-entrant from the checkpoint).
         if ctx.pipeline is not None and summary.get("state") in {"READY", "GENERATING", "REVIEWING"}:
             _launch_pipeline(ctx, run_id)
             try:
@@ -208,7 +211,6 @@ def build_router(ctx: AppContext) -> APIRouter:
     def reject_run(run_id: str, req: RejectRequest) -> dict:
         comments = (req.comments or req.reason or req.feedback or "").strip()
         summary = ctx.controller.reject(run_id, comments)
-        # repair round was scheduled -> resume the pipeline worker if attached
         if ctx.pipeline is not None and summary.get("state") == "GENERATING":
             _launch_pipeline(ctx, run_id)
         return summary
@@ -224,8 +226,94 @@ def build_router(ctx: AppContext) -> APIRouter:
         path, media = ctx.controller.resolve_artifact(run_id, name)
         return Response(content=path.read_bytes(), media_type=media)
 
+    # ------------------------------------------------------- read-only previews
+    @router.get("/api/runs/{run_id}/preview/{lang}")
+    def preview_run(run_id: str, lang: str) -> Response:
+        html_doc = ctx.controller.preview_html(run_id, lang)
+        return Response(content=html_doc, media_type="text/html; charset=utf-8")
+
+    @router.get("/api/runs/{run_id}/evidence")
+    def get_run_evidence(run_id: str) -> dict:
+        return ctx.controller.get_evidence_view(run_id)
+
+    @router.get("/api/runs/{run_id}/model")
+    def get_run_model(run_id: str) -> dict:
+        return ctx.controller.get_model_view(run_id)
+
+    @router.get("/api/runs/{run_id}/reviews/latest")
+    def get_run_latest_review(run_id: str) -> dict:
+        return ctx.controller.get_latest_review(run_id)
+
+    # ------------------------------------------------------------------ Web pages
     @router.get("/", response_class=HTMLResponse)
-    def index() -> HTMLResponse:
-        return HTMLResponse(_INDEX_HTML)
+    def index(request: Request) -> HTMLResponse:
+        runs = ctx.controller.list_runs()
+        latest = next(
+            (r for r in runs if r.get("run_type") == "initiation" and r.get("state") == "DELIVERED"),
+            None,
+        )
+        return _render(
+            request,
+            "index.html",
+            {
+                "runs": runs,
+                "llm_configured": llm_configured(ctx.root),
+                "latest_delivered_initiation": latest,
+                "repo_url": REPO_URL,
+            },
+        )
+
+    @router.get("/runs/{run_id}", response_class=HTMLResponse)
+    def run_page(request: Request, run_id: str) -> HTMLResponse:
+        summary = ctx.controller.get_summary(run_id)
+        return _render(request, "run.html", {"run_id": run_id, "run": summary})
+
+    @router.get("/about", response_class=HTMLResponse)
+    def about_page(request: Request) -> HTMLResponse:
+        return _render(request, "about.html", {"llm_configured": llm_configured(ctx.root)})
+
+    @router.get("/recorded", response_class=HTMLResponse)
+    def recorded_page(request: Request) -> HTMLResponse:
+        return _render(request, "recorded.html", {"recorded": recorded_mod.load_recorded_index(ctx.root)})
+
+    @router.get("/recorded/{run_id}", response_class=HTMLResponse)
+    def recorded_detail_page(request: Request, run_id: str) -> HTMLResponse:
+        meta = recorded_mod.load_recorded(ctx.root, run_id)
+        if meta is None:
+            from ..core.errors import NotFoundError
+
+            raise NotFoundError("回放快照不存在", code="recorded_not_found")
+        return _render(request, "recorded_detail.html", {"run_id": run_id, "record": meta})
+
+    @router.get("/recorded/{run_id}/memo/{lang}")
+    def recorded_memo(run_id: str, lang: str) -> Response:
+        from ..core.errors import NotFoundError, ValidationError
+
+        if lang not in {"zh", "en"}:
+            raise ValidationError("lang must be zh or en")
+        p = recorded_mod.recorded_file(ctx.root, run_id, f"memo.{lang}.html")
+        if p is None:
+            raise NotFoundError("回放文件不存在（请先运行 scripts/make_recorded.py）", code="recorded_not_found")
+        return Response(content=p.read_bytes(), media_type="text/html; charset=utf-8")
+
+    def _recorded_json(run_id: str, rel: str) -> Response:
+        from ..core.errors import NotFoundError
+
+        p = recorded_mod.recorded_file(ctx.root, run_id, rel)
+        if p is None:
+            raise NotFoundError("回放文件不存在（请先运行 scripts/make_recorded.py）", code="recorded_not_found")
+        return Response(content=p.read_bytes(), media_type="application/json; charset=utf-8")
+
+    @router.get("/recorded/{run_id}/manifest")
+    def recorded_manifest(run_id: str) -> Response:
+        return _recorded_json(run_id, "delivery-manifest.json")
+
+    @router.get("/recorded/{run_id}/evidence")
+    def recorded_evidence(run_id: str) -> Response:
+        return _recorded_json(run_id, "evidence/index.json")
+
+    @router.get("/recorded/{run_id}/model")
+    def recorded_model(run_id: str) -> Response:
+        return _recorded_json(run_id, "model/outputs.json")
 
     return router

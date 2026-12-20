@@ -2,7 +2,7 @@
 
 > 项目：iAnal / evident-research｜维护：Owner（你）与 AI（授权执行时记录）
 > 说明：本文件是人工事项留痕；H1–H4 的签核均须 Owner 本人确认（H1/H2 已于 2026-12-20 确认通过；H3/H4 后续回填）。
-> 最近更新：2026-12-20（P0/P1 已 push 到 `origin/main`；**P2 后端内核/工具/API 与 280 项测试完成**，本地提交待 Owner `git push`；P3–P5 待执行）
+> 最近更新：2026-12-20（P0/P1/P2 均已 push 到 `origin/main`（P2 = `82889df`）；**P3 3 个 LLM Agent + 中英文 Web 界面 + 回放/审计脚本完成（370 项自动化测试通过；mock 干跑 + 真实小样冒烟）**，本地提交待 Owner `git push`；P4–P5 待执行）
 
 ## 1. 已确认决策（D-01–D-12，2026-12-19 / 2026-12-20）
 
@@ -25,7 +25,7 @@
 
 | ID | 日期 | 类型 | 记录 | 状态 |
 |---|---|---|---|---|
-| E-01 | 2026-12-20 | 执行确认 | 项目目录 `G:\G CodeWorkspace\iAnal\Evident Research`；Git 身份 `lcy09` / `61619408+lcy09@users.noreply.github.com`；**AI 负责本地配置 remote `git@github.com:lcy09/iAnal.git` + 写文件 + 本地 commit（不 push）**；**Owner 只负责手工 `git push` 并输入 passphrase**；不启用 `ssh-agent` | remote `origin` 已配置；P1 已由 Owner 手工 push 成功（`origin/main` @ `6d37799`，2026-12-20）；P2 本地提交待 Owner `git push` |
+| E-01 | 2026-12-20 | 执行确认 | 项目目录 `G:\G CodeWorkspace\iAnal\Evident Research`；Git 身份 `lcy09` / `61619408+lcy09@users.noreply.github.com`；**AI 负责本地配置 remote `git@github.com:lcy09/iAnal.git` + 写文件 + 本地 commit（不 push）**；**Owner 只负责手工 `git push` 并输入 passphrase**；不启用 `ssh-agent` | remote `origin` 已配置；P0/P1 已由 Owner 手工 push 成功（`origin/main` @ `6d37799`，2026-12-20）；P2 已 push（`82889df`）；P3 本地提交待 Owner `git push` |
 | E-02 | 2026-12-20 | 执行确认 | 本地项目目录同上；Windows PowerShell；Python **3.13.1**；浏览器 **Microsoft Edge**；不需要 Docker/公网托管 | ✅ 已确认 |
 | E-03 | 2026-12-20 | 执行确认 | D-01–D-12 与执行输入已确认；由 AI 起草 `docs/company-brief.md` 与公开资料摘录，交 Owner H1 审阅签核 | ✅ 已产出并完成（P1）；H1 于 2026-12-20 通过 |
 | E-04 | 2026-12-20 | 执行确认 | **由 AI 搜集并摘录摩尔线程公开资料**；只在仓库保存必要短摘录与来源链接/哈希；完整第三方 PDF 放 `data/raw/`（gitignored）不入库 | ✅ 已产出：初始 17 条来源 + 更新 4 条来源；4 份官方 PDF 仅存本地 `data/raw/`；H1 于 2026-12-20 通过 |
@@ -49,7 +49,7 @@
 - **2026Q3 更新事件（仅 linked update run）**：披露日 2026-10-28 晚/公告页 2026-10-29；前三季度营收 32.89 亿元（+319.15%）；归母净利润 0.3770 亿元；扣非归母 -1.3075 亿元；Q3 单季营收 15.52 亿元（+1773.92%）；Q3 单季扣非归母 0.2007 亿元（首次单季扣非转正）。初始 run 严禁使用该事件资料。
 - **免责声明**：D-10-v1 中英文文本已写入 `config.json` 与 `references/prohibited_wording.md`（含“无关联/未受委托/非投资建议/目标价演示性模型输出”）。
 
-## 4. P0–P2 执行记录（2026-12-20，AI 按授权本地执行；push 由 Owner 手工执行）
+## 4. P0–P3 执行记录（2026-12-20，AI 按授权本地执行；push 由 Owner 手工执行）
 
 | 事项 | 状态 | 记录 |
 |---|---|---|
@@ -65,13 +65,17 @@
 | 首次手工 push（E-01） | ✅ 完成 | Owner 于 2026-12-20 执行 `git push` 成功（回报“push成功”）；P1 提交 `b4c3c9d`、`6d37799` 已到达 `origin/main`（`6d37799`）；AI 未 push |
 | **P2 后端内核与工具** | ✅ 已完成 | `app/core/`（`state/budget/store/artifacts/inputs/gates/manifest/recovery/updates/controller/errors`，10 组门禁 + 导出/manifest + 恢复/更新幂等）、`app/tools/`（`finance` 含 CLI、`evidence`、`pit`、`citations`、`wording`、`report`、`docparse`）、`app/api/routes.py`、`app/main.py`；`.gitignore` 新增忽略 `data/experiences.json` |
 | **P2 测试** | ✅ 通过 | `python -X utf8 -m unittest discover -s tests -v` → **280 tests OK**；`python -X utf8 -m pytest -q` → **280 passed**（P1 契约 21 + tools 169 + 后端/流程/API 90）；全部合成 fixture/临时目录，**不调用真实 LLM、不读取真实 `.env`、不写真实 `runs/`/`output/`** |
-| **P2 本地提交** | ✅ 已提交（待 Owner push） | 本地 commit（hash 见 `git log --oneline`）；`main` 领先 `origin/main`，由 Owner 执行 `git push`（输入 passphrase） |
-| P3–P5 实现、真实 Live run、Pages 发布（E-13）、H3/H4 | ⏳ 下一步 | H1/H2、E-07、P2 已完成；P3 起为 3 个 LLM Agents + 中英文 Web 界面 + 真实 Live 交付；详见 §5 |
+| **P2 本地提交** | ✅ 已提交并经 Owner push | 本地 commit `82889df`；Owner 回报“已push成功”，`origin/main` 已指向该提交 |
+| **P3 Agents、LLM 客户端与中英文 Web 界面** | ✅ 已完成 | `app/agents/`（`llm_client.py`、`orchestrator.py`、`researcher.py`、`reviewer.py`、`pipeline.py`、`catalog.py`、`mock_llm.py`、`common.py`）、`app/templates/`（首页/工作台/about/回放）、`app/static/`（`style.css`、`app.js`，无 CDN，无 `innerHTML`）、`app/core/recorded.py`、`app/api/routes.py`（页面 + 预览/证据/模型/评审/回放只读端点）、`app/main.py`（`/static` 挂载、`app=create_app(pipeline=run_pipeline)`）；`scripts/make_recorded.py`、`scripts/export_evidence.py` |
+| **P3 测试** | ✅ 通过 | `python -X utf8 -m unittest discover -s tests` → **370 tests OK**；`python -X utf8 -m pytest -q` → **370 passed**（新增 P3 90 项：`test_llm_client` 49、`test_agents_pipeline` 12、`test_scripts_p3` 6、`test_web_ui_templates` 18、`test_web_p3` 5）；全部临时目录/`MockLLMClient`/`httpx.MockTransport`，不读真实 `.env`、不写真 `runs/`/`output/`/`data/recorded/`、不发真实 LLM 请求 |
+| LLM 客户端单次小样（临时根副本，不写真 `runs/`/`output/`） | ✅ 通过 | `LLMClient.from_env` 发送极简 JSON 提示：HTTP 200，1.89s，usage 65/29/94，`model=deepseek-v4.1-flash`、`billing_source=go`（仅脱敏记录） | `docs/verification.md` §2.8 |
+| 真实 Agent 流水线小样（临时根副本，最终代码） | ✅ 通过（非 P4 Live 交付） | `run_pipeline` + 真实 Opencode Go：**103.8s → `AWAITING_APPROVAL`**（round 2 clean；10 次调用；9 门禁 pass；43 证据/82 figures/6 表；目标价 `¥103.62`）；临时副本 `approve`→`DELIVERED`、快照与审计通过 | `docs/verification.md` §2.8 |
+| **P3 本地提交** | ✅ 已提交（待 Owner push） | 本地 commit（hash 见 `git log --oneline`）；`main` 领先 `origin/main`，由 Owner 执行 `git push`（输入 passphrase） |
+| P4–P5 真实 Live 交付、恢复/更新演练、Pages 发布（E-13）、H3/H4 | ⏳ 下一步 | P0–P3 已完成；详见 §5 |
 
 ## 5. 下一步操作顺序（Owner）
 
-1. **push P2 本地提交（现在只差这一步）**：`cd "G:\G CodeWorkspace\iAnal\Evident Research"` → `git push`（上游已设置；提示 `Enter passphrase for key '.../id_rsa':` 时输入 passphrase）。成功后 `git status -sb` 应为 `## main...origin/main`；若报错把原文发 AI，**不要**使用 `--force`。
-2. **P3（AI 开始）**：实现 3 个 LLM Agent（Orchestrator / Researcher / Reviewer）+ LLM client（`x-opencode-session` 头、90s 超时、脱敏、usage 记录）、中文/英文 Web 页面（首页/工作台/about/回放、引用弹窗、中英文切换、按钮）、mock LLM 干跑；AI 仅本地 commit，Owner 手工 `git push`。
-3. **P4 Live 交付时的 Owner 操作**：在浏览器打开本地 `http://127.0.0.1:8000`，运行预设任务，在 `AWAITING_APPROVAL` 页面点击「批准交付」；配合完成暂停/恢复（含重启）与 2026Q3 更新幂等演示并留存截图与 `output/<run_id>/`。
-4. **P5 静态回放**：在首次真实 Live run 交付后，按 AI 指引在 GitHub 仓库 `Settings → Pages` 选择 `GitHub Actions` 并配合匿名验证（E-13）；完善 `docs/` 与 `RECORDED-REFERENCE` 快照。
-5. **H3/H4 与课程收尾**：提供 README 所需姓名/学号（D-12），完成最终签核、ZIP（如需）与演示录屏/截图（D-11）。
+1. **push P3 本地提交（现在只差这一步）**：`cd "G:\G CodeWorkspace\iAnal\Evident Research"` → `git push`（上游已设置；提示 `Enter passphrase for key '.../id_rsa':` 时输入 passphrase）。成功后 `git status -sb` 应为 `## main...origin/main`；若报错把原文发 AI，**不要**使用 `--force`。
+2. **P4 真实 Live 交付（AI 先执行本地代码/验证，Owner 配合页面操作）**：在本地用真实 `.env` 启动 `python -m uvicorn app.main:app --host 127.0.0.1 --port 8000`；在浏览器 `http://127.0.0.1:8000` 发起首次覆盖 Live run，完成后由 **Owner 在 `AWAITING_APPROVAL` 页面点击「批准交付」**；随后演示暂停/恢复（含重启后端）、2026Q3 季报 linked update 幂等，并留存截图与 `output/<run_id>/`、更新 `docs/verification.md`。真实 Live 可能需多轮 Reviewer 修复或预算耗尽（`EXHAUSTED` 不是完成），需按实际结果如实记录。
+3. **P5 静态回放**：首次真实 Live run 交付后，按 AI 指引运行 `scripts/make_recorded.py` / `export_evidence.py` 生成 `data/recorded/<run_id>/`，在 GitHub 仓库 `Settings → Pages` 选择 `GitHub Actions` 并配合匿名验证（E-13，`STATIC 回放，非实时`）。
+4. **H3/H4 与课程收尾**：提供 README 所需姓名/学号（D-12），完成最终签核、ZIP（如需）与演示截图（D-11）。

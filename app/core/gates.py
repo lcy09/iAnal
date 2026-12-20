@@ -45,7 +45,17 @@ REVIEW_LANGUAGES = {"zh", "en", "both"}
 _RAW_NUMBER_RE = re.compile(r"(?<![A-Za-z0-9_.])[-+]?\d[\d,]*(?:\.\d+)?%?(?![A-Za-z0-9_])")
 _CAL_DATE_RE = re.compile(r"\b(?:19|20)\d{2}-\d{2}-\d{2}\b")
 _CAL_YEAR_RE = re.compile(r"(?<!\d)(?:19|20)\d{2}(?=\s*年|\b)")
-_CODE_WITH_DIGITS_RE = re.compile(r"\b[A-Z]{1,4}-\d+\b")
+_CODE_WITH_DIGITS_RE = re.compile(r"(?<![A-Za-z0-9])[A-Z]{1,4}-\d+(?![0-9])")
+_PERIOD_CODE_RE = re.compile(r"(?<![A-Za-z0-9])(?:(?:19|20)\d{2}\s*(?:Q[1-4]|H[12])(?![A-Za-z0-9])|FY\s*(?:19|20)\d{2}(?![0-9])|(?:19|20)\d{2}\s*[AFY](?![A-Za-z0-9]))", re.I)
+_CN_FULL_DATE_RE = re.compile(r"\d{4}\s*年\s*\d{1,2}\s*月\s*\d{1,2}\s*日")
+_CN_YEAR_MONTH_RE = re.compile(r"\d{4}\s*年\s*\d{1,2}\s*月")
+_CN_MONTH_DAY_RE = re.compile(r"\d{1,2}\s*月\s*\d{1,2}\s*日")
+_CN_MONTH_RE = re.compile(r"(?<!\d)\d{1,2}\s*月")
+_EN_MONTHS = r"(?:January|February|March|April|May|June|July|August|September|October|November|December|Jan|Feb|Mar|Apr|Jun|Jul|Aug|Sep|Sept|Oct|Nov|Dec)"
+_EN_FULL_DATE_RE = re.compile(rf"\b{_EN_MONTHS}\.?\s+\d{{1,2}}(?:st|nd|rd|th)?,?\s+\d{{4}}\b", re.I)
+_EN_FULL_DATE_DMY_RE = re.compile(rf"\b\d{{1,2}}(?:st|nd|rd|th)?\s+{_EN_MONTHS}\.?,?\s+\d{{4}}\b", re.I)
+_EN_MONTH_YEAR_RE = re.compile(rf"\b{_EN_MONTHS}\.?,?\s+\d{{4}}\b", re.I)
+_EN_MONTH_DAY_RE = re.compile(rf"\b{_EN_MONTHS}\.?\s+\d{{1,2}}(?:st|nd|rd|th)?\b", re.I)
 _MD_SEPARATOR_RE = re.compile(r"^\s*\|?[\s:\-|]+\|?\s*$")
 
 
@@ -369,6 +379,15 @@ def _strip_for_number_scan(text: str, config: dict, as_of: str, ticker: str) -> 
         digits = ticker.split(".")[0]
         s = s.replace(digits, " ")
     s = _CAL_DATE_RE.sub(" ", s)
+    s = _CN_FULL_DATE_RE.sub(" ", s)
+    s = _CN_YEAR_MONTH_RE.sub(" ", s)
+    s = _CN_MONTH_DAY_RE.sub(" ", s)
+    s = _CN_MONTH_RE.sub(" ", s)
+    s = _EN_FULL_DATE_RE.sub(" ", s)
+    s = _EN_FULL_DATE_DMY_RE.sub(" ", s)
+    s = _EN_MONTH_YEAR_RE.sub(" ", s)
+    s = _EN_MONTH_DAY_RE.sub(" ", s)
+    s = _PERIOD_CODE_RE.sub(" ", s)
     s = _CAL_YEAR_RE.sub(" ", s)
     s = _CODE_WITH_DIGITS_RE.sub(" ", s)
     return s

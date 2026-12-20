@@ -1,6 +1,6 @@
 # 架构与设计说明
 
-> 版本：v1.0｜日期：2026-12-20｜状态：P2 后端内核/工具/门禁/API 已实现（280 项合成 fixture 测试通过）；P3–P5（LLM Agents、Web 界面、真实 Live、Pages 回放）见 `task.md` 与 `docs/verification.md`
+> 版本：v1.0｜日期：2026-12-20｜状态：P2 后端内核/工具/门禁/API 与 **P3 3 个 LLM Agent + 中英文 Web 界面** 已实现（370 项自动化测试通过；P3 mock 干跑与真实小样冒烟见 `docs/verification.md` §2.8）；P4–P5（真实 Live 交付、恢复/更新演练、Pages 回放）待执行
 > 对应课程要求：Final Project Requirement §2 配套说明
 
 ## 1. 设计目标
@@ -52,13 +52,17 @@
 
 - 提供方/订阅/模型：Opencode Go 订阅；`deepseek-v4.1-flash`（DeepSeek V4.1 Flash 1214）。
 - `LLM_BASE_URL=https://opencode.ai/inference/go/openai/v1`；`LLM_API_KEY` 只放本地 `.env`；`LLM_TIMEOUT_SECONDS=90`。
-- 请求头：`User-Agent: iAnal-demo/0.1`、`x-opencode-session: <run_id>`（Go 路线必填，缺失 400 `MissingSessionID`）。
-- key 不进代码/前端/日志/截图/仓库；日志只记 configured/not configured；响应 `usage`（含 cost/allowance 若返回）写入 trace/manifest 摘要。
+- 请求头：`User-Agent: iAnal-demo/0.1`、`x-opencode-session: <run_id>`（Go 路线必填，缺失 400 `MissingSessionID`）；每次 run 的 pipeline 以 `session_id=run_id` 构造单一 `LLMClient`，调用记录耗时至预算/trace。
+- 请求体固定带 `thinking: {"type":"disabled"}`：Opencode Go 上的 `deepseek-v4.1-flash` 默认输出隐藏推理（`reasoning_content`），会把 `max_tokens` 耗尽而让 `choices[0].message.content` 为空或截断 JSON；关闭 thinking 后直接输出答案 JSON，各任务用 `TASK_MAX_TOKENS`（plan/repair/evidence/model/draft/reviewer）控制上限。
+- 内容解析：去除代码围栏/提取 JSON 对象；HTTP 错误、超时、非 JSON/缺 content 分别映射 `LLMHTTPError`/`LLMTimeoutError`/`LLMParseError`，由 pipeline 作为可重试失败消耗每步尝试预算（每步最多 2 次）。
+- key 不进代码/前端/日志/截图/仓库；日志只记 configured/not configured；响应 `usage`（含 cost/allowance 若返回）写入 trace/manifest 摘要；错误文本经 `sanitize_text` 脱敏。
 
 ## 5. Agent 团队与决策边界（详见 `docs/roles-and-workflow.md`）
 
 - **Agent 决策**：研究计划/修复指令（Orchestrator）；取证、建模假设、中英文撰写（Researcher）；独立评审与 findings（Reviewer）。
 - **Controller 硬规则**：状态推进、预算/超时、候选冻结与哈希、门禁、隔离、manifest 校验、更新幂等、恢复对账。
+- **P3 实现（`app/agents/`）**：`ResearchPipeline` 只通过 Controller 的 `begin_step / write_work_file / freeze_candidate / submit_review / checkpoint` 推进；`evidence → model → draft` 的数字全部由 `app.tools.finance` 计算登记，目标价 `FIG-TARGET-PRICE` 为 `is_illustrative=true`、`rating=null`；Reviewer findings 进入下一轮修复（最多 3 轮），无阻塞 findings 且 1 次干净评审后到达 `AWAITING_APPROVAL`，由 Owner 在页面点击「批准交付」才可 `DELIVERED`。
+- **Web 界面（`app/templates/`、`app/static/`）**：首页（预设任务/历史 runs/无 key 提示）、工作台（1.5s 轮询、步骤/预算、暂停/恢复/取消/批准/要求修改、反馈仅记录）、标签页（报告预览 + 中英文切换 + `[EV-…]` 引用弹窗、证据库、模型与目标价、评审与门禁、交付清单）、`/about`、`/recorded` 只读回放（RECORDED-REFERENCE，非实时，无写控件/轮询）。
 - **Owner 保留**：政策/阈值/预算（H2）、最终交付签核（E-08/E-11/H4）、Evo/Pages/提交决定。
 
 ## 6. 状态机与主循环

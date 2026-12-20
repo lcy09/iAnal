@@ -1,17 +1,18 @@
-# tests/ — P1 契约 + P2 后端/工具测试（共 280 项）
+# tests/ — P1 契约 + P2 后端/工具 + P3 Agents/Web 测试（共 370 项）
 
 运行方式（项目根目录）：
 
 ```powershell
 cd "G:\G CodeWorkspace\iAnal\Evident Research"
-python -X utf8 -m unittest discover -s tests -v   # 280 tests OK
-python -X utf8 -m pytest -q                        # 280 passed（可选）
+python -X utf8 -m unittest discover -s tests -v   # 370 tests OK
+python -X utf8 -m pytest -q                        # 370 passed（可选）
 ```
 
 约定：
-- P1 契约测试仅用标准库；P2 流程/API 测试需要 `requirements.txt` 依赖（`fastapi`、`httpx` 等）。
-- **全部测试不使用真实 LLM、不读取真实 `.env`、不写真实 `runs/`/`output/`**：`p2_fixtures.py` 将冻结数据复制到临时目录，使用合成数值与 `FakeClock`。
+- P1 契约测试仅用标准库；P2/P3 流程、API、脚本测试需要 `requirements.txt` 依赖（`fastapi`、`httpx`、`jinja2` 等）。
+- **全部自动化测试不使用真实 LLM、不读取真实 `.env`、不写真实 `runs/`/`output/`/`data/recorded/`**：`p2_fixtures.py` 将冻结数据复制到临时目录，使用合成数值与 `FakeClock`；P3 的 LLM 客户端测试用 `httpx.MockTransport`，Agents 测试用确定性 `MockLLMClient`，Web 测试用 FastAPI `TestClient` + 临时目录。
 - 测试中若出现 `oc_sk_unit_test_dummy_not_a_real_key` 等字符串，均为临时目录内的一次性假值，不会离开测试目录。
+- 真实 LLM 小样冒烟（不写入本目录自动测试）记录在 `docs/verification.md` §2.8。
 
 | 文件 | 数量 | 覆盖 |
 |---|---:|---|
@@ -30,5 +31,10 @@ python -X utf8 -m pytest -q                        # 280 passed（可选）
 | `test_updates.py` | 7 | 更新 manifest 校验、失效映射（含 risks 变化/未知事件全失效）、linked update run 新 `as_of=2026-10-29`、request_type 作用域、幂等与并发触发、初始 run 拒绝 Q3 资料 |
 | `test_recovery.py` | 9 | 安全边界暂停、暂停时间不计 active、READY/AWAITING 立即暂停、取消终态、备份回退（半写 state）、半写 trace/临时文件忽略、候选篡改/断链/输入变化/状态缺失拒绝恢复 |
 | `test_api.py` | 6 | 健康检查/占位页、无 key 409、`.env` 守卫、手动生命周期、延迟产物 409/路径穿越拦截、反馈只记录、同步 fake pipeline 全流程与 update 幂等、并发批准 200/409 |
+| `test_llm_client.py` | 49 | P3：Opencode Go 客户端（`LLMClient.from_env`/`complete_json`）：base_url/模型/90s 超时、`x-opencode-session` 与 `User-Agent` 头、`thinking={"type":"disabled"}`、JSON 提取/代码围栏/非 JSON 报错、HTTP 错误分类与提示、`LLMParseError`、usage（含 `opencode` 字段）归一化、API key 脱敏、配置校验与占位 key 拒绝（全部 `MockTransport`，无网络） |
+| `test_agents_pipeline.py` | 12 | P3：证据目录（初始 43 条 / 默认 30；更新 56 条 / 默认 40）、Orchestrator 计划/修复校验、Researcher 取证/模型/结构化草稿与图 ID 归一化（含缺失/重复 `FIG:`/`FIG-` 前缀）、显式输入/逐年 FCF/敏感性 9 格/估值下行提示 scaffold、日期/期间/ASM 代码容忍与裸数字拒绝、引用/禁用词校验、Reviewer 校验、mock LLM 初始+更新端到端 `DELIVERED`、重试/耗尽、暂停恢复、候选冻结 |
+| `test_scripts_p3.py` | 6 | P3：`scripts/make_recorded.py` 只读快照生成/幂等/未交付与篡改拒绝/路径穿越防护；`scripts/export_evidence.py` 审计 JSON/G-MAN-01/篡改失败 |
+| `test_web_ui_templates.py` | 18 | P3：Jinja2 模板渲染契约、上下文缺失容忍、HTML 转义（XSS）、只读回放页无写控件/轮询、静态 CSS/JS 关键 token（纯 Jinja2 渲染，无 FastAPI/浏览器） |
+| `test_web_p3.py` | 5 | P3：Web 页面与静态资源、无 key 提示/409、经 API 的 mock 流水线（initiation + update）、中英文预览与目标价渲染、证据/模型/最新评审只读端点、一次性反馈仅记录、Owner 批准交付、`/recorded` 只读回放页与快照产物、404/422 边界 |
 
-> P4 真实 Live 证据、暂停/恢复演练与更新幂等截图在 `docs/verification.md` 单独记录，不与本目录的确定性 fixture 测试混淆。
+> 说明：`test_web_p3.py` 与 `test_llm_client.py` 等 P3 测试仍全部使用临时目录、`MockLLMClient` 或 `httpx.MockTransport`，**不发起任何真实网络/LLM 请求、不读取真实 `.env`、不写真实 `runs/`/`output/`/`data/recorded/`**。真实 LLM 小样与 P4 真实 Live 证据在 `docs/verification.md` 单独记录，不与本目录的确定性测试混淆。
