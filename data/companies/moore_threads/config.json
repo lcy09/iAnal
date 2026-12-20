@@ -1,0 +1,104 @@
+{
+  "config_version": "1.0.0",
+  "project_id": "evident-research",
+  "company_id": "ianal",
+  "subject": {
+    "name_zh": "摩尔线程",
+    "name_en": "Moore Threads",
+    "ticker": "688795.SH",
+    "exchange": "上海证券交易所科创板"
+  },
+  "report_languages": ["zh-CN", "en"],
+  "template_version": "memo-zh-en-v1",
+  "sections": {
+    "required": ["summary", "business", "industry", "financials", "valuation", "risks", "appendix"],
+    "removed": ["catalysts"],
+    "rating": {
+      "allowed": false,
+      "words_prohibited": ["买入", "卖出", "增持", "减持", "强烈推荐", "买入评级", "卖出评级", "buy rating", "sell rating", "strong buy", "strong sell", "overweight", "underweight", "outperform", "underperform"]
+    },
+    "valuation": {
+      "valuation_range": true,
+      "scenarios": true,
+      "sensitivity": true,
+      "target_price": {
+        "allowed": true,
+        "figure_id": "FIG-TARGET-PRICE",
+        "is_illustrative": true,
+        "rating": null,
+        "label_zh": "课程演示性模型输出，不构成投资建议",
+        "label_en": "Illustrative model output for course demonstration only; not investment advice"
+      }
+    }
+  },
+  "policy": {
+    "required_clean_reviews": 1,
+    "blocking_severities": ["BLOCKER", "MAJOR"],
+    "clean_requires_zero_open": ["BLOCKER", "MAJOR"],
+    "minor_findings": "listed_as_known_limitations",
+    "citation_coverage_required": 1.0,
+    "numeric_tolerance_abs": 0.0,
+    "owner_signoff_required": true,
+    "allow_rating": false,
+    "allow_target_price": true,
+    "disclaimer_version": "D-10-v1"
+  },
+  "budgets": {
+    "max_rounds": 3,
+    "max_attempts_per_step": 2,
+    "llm_timeout_seconds": 90,
+    "max_tool_calls_per_round": 25,
+    "max_total_active_seconds": 900,
+    "limit_check": "step_boundary"
+  },
+  "checks": {
+    "required": ["G-IN-01", "G-EVD-01", "G-PIT-01", "G-CIT-01", "G-NUM-01", "G-NUM-02", "G-CMP-01", "G-RPT-01", "G-MAN-01", "G-UPD-01"]
+  },
+  "data_policy": {
+    "origin": "public",
+    "excerpts_only_in_repo": true,
+    "raw_pdf_dir": "data/raw",
+    "private_or_paid_data": false,
+    "max_quote_chars": 160
+  },
+  "disclaimers": {
+    "version": "D-10-v1",
+    "zh": "仅用于课程/研究演示，不构成投资建议、买卖要约或任何保证；与摩尔线程（688795.SH）无关联、未受其委托；基于截至 as_of 的公开信息，请以官方披露为准。目标价为基于显式假设的演示性模型输出，不构成投资建议。",
+    "en": "For course/research demonstration only. Not investment advice or an offer. Not affiliated with or commissioned by Moore Threads (688795.SH). Based on public information available as of the stated as_of date; refer to official disclosures. The target price is an illustrative model output based on explicit assumptions, not investment advice."
+  },
+  "model_policy": {
+    "provider": "opencode",
+    "subscription": "go",
+    "llm_base_url": "https://opencode.ai/inference/go/openai/v1",
+    "model_id": "deepseek-v4.1-flash",
+    "session_header": "x-opencode-session",
+    "user_agent": "iAnal-demo/0.1",
+    "timeout_seconds": 90
+  },
+  "updates": {
+    "demo_event": {
+      "event_type": "quarterly_report",
+      "event_natural_key": "moore_threads_2026q3_report",
+      "dir": "data/updates/moore_2026q3",
+      "as_of_rule": "event.available_at"
+    },
+    "invalidated_sections": ["financials", "valuation", "summary"],
+    "reusable_if_evidence_unchanged": ["business", "industry", "risks"],
+    "unknown_event": "invalidate_all"
+  },
+  "paths": {
+    "runs_dir": "runs",
+    "output_dir": "output",
+    "data_dir": "data/companies/moore_threads",
+    "update_dir": "data/updates/moore_2026q3",
+    "raw_dir": "data/raw",
+    "recorded_dir": "data/recorded"
+  },
+  "owner_policy": {
+    "policy_version": "2026-12-20",
+    "experience_injection_enabled": false,
+    "feedback_record_only": true,
+    "full_evo_implemented": false,
+    "github_pages_static_replay": "enabled_e13"
+  }
+}

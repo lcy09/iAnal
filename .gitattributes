@@ -1,0 +1,18 @@
+# iAnal / evident-research — Git line-ending & binary policy
+# Keep text files LF in the repo and working tree (Windows PowerShell + Python friendly;
+# frozen excerpt sha256 values recorded in manifests must survive checkout/clone).
+
+* text=auto eol=lf
+
+# Binary artifacts (never run EOL conversion)
+*.pdf binary
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.zip binary
+
+# Frozen excerpt files and manifests: byte-exact, no EOL conversion
+data/companies/moore_threads/sources/*.md -text
+data/updates/moore_2026q3/sources/*.md -text
+data/companies/moore_threads/manifest.json -text
+data/updates/moore_2026q3/manifest.json -text
