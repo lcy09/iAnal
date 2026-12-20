@@ -1,6 +1,6 @@
 # task.md — iAnal / evident-research 实施计划与契约（P1，H2 审阅稿）
 
-> 版本：v1.0｜日期：2026-12-20｜阶段：P1 完成，等待 H1/H2 签核后进入 P2–P5
+> 版本：v1.0｜日期：2026-12-20｜阶段：P1 完成；H1/H2 于 2026-12-20 通过，待首次手工 push 成功后进入 P2–P5
 > 配套：`docs/company-brief.md`、`docs/architecture.md`、`docs/roles-and-workflow.md`、`docs/owner-log.md`
 > 适用范围：课程作业级 Demo（3 个 LLM Agent + Python Controller + 确定性门禁；本地 Live + GitHub Pages 静态回放；不做公网 Live 托管）
 
@@ -218,7 +218,7 @@ state 字段：`schema_version`、`project_id`、`run_id`、`request_id`、`pare
 
 ---
 
-## 11. 构建顺序（H1/H2 签核后 P2 → P5）
+## 11. 构建顺序（H1/H2 已于 2026-12-20 通过；P2 → P5）
 
 - **P2 后端内核与工具（约 1.5–2 天）**：`app/core/*`（state/controller/budget/artifacts/gates/recovery/manifest/updates/store）、`app/tools/*`（evidence/pit/finance/report/wording/citations）、`app/api/routes.py`、`app/main.py` 骨架；测试 fixture 与单测（数值/门禁/状态/预算/恢复/隔离/并发/更新幂等/manifest）。退出：不依赖 LLM 的测试全绿；你审阅测试结果。
 - **P3 Agents 与中英文 Web 界面（约 2 天）**：`app/agents/*`（llm_client/orchestrator/researcher/reviewer）、task loop、Jinja2 页面（首页/工作台/about/回放）、静态 JS 轮询/按钮/中英文切换/引用弹窗、`scripts/make_recorded.py`/`export_evidence.py`；mock LLM 干跑 + 真实小样冒烟。退出：页面对接完整链路（mock/接口级），双语/目标价渲染正确，回放只读，无 key 提示正确。
@@ -239,8 +239,9 @@ state 字段：`schema_version`、`project_id`、`run_id`、`request_id`、`pare
 
 ---
 
-## 13. H1/H2 审阅提示（请 Owner 确认）
+## 13. H1/H2 审阅提示与签核结果
 
 - **H1**：`docs/company-brief.md`；`data/companies/moore_threads/brief.md`、`config.json`、`manifest.json`、`sources/*.md`；`data/updates/moore_2026q3/`。重点：标的与范围、`as_of=2026-09-30`、公开来源与短摘录（无整份 PDF 入库）、中英文双版、含目标价/无评级/无催化剂、免责声明。
 - **H2**：`task.md`（布局、状态机、门禁、测试、构建顺序）、`prompts/*.md`、`references/*.md`、`tests/` 骨架。重点：D-08=A 锁定值、D-09=A 不启用经验注入、D-10 已批准免责/禁用词、实现范围与验收。
 - 回复示例：`H1 通过；H2 通过` 或指出修改点（写入 `docs/owner-log.md` §3）。
+- **签核结果（2026-12-20）**：Owner 确认 **H1 通过、H2 通过**，并确认 E-07 冒烟结果 `OK`；记录见 `docs/owner-log.md` §2–§3。

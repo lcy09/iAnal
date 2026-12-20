@@ -10,4 +10,4 @@ This directory is intentionally a **placeholder in P1**. Per `task.md` (build or
 - `templates/` — Jinja2 pages + `memo.zh.html.j2`, `memo.en.html.j2`
 - `static/` — CSS/JS (polling, buttons, evidence popover, zh/en switch)
 
-Do not start implementation until H1/H2 sign-off is recorded in `docs/owner-log.md`.
+H1/H2 sign-off is recorded in `docs/owner-log.md` §3 (approved by the Owner on 2026-12-20), and the E-07 smoke test returned `OK`. P2+ implementation starts after the first manual `git push` succeeds; see `task.md` §11 build order.

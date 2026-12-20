@@ -2,16 +2,17 @@
 
 > **公司**：iAnal ｜ **项目名**：`evident-research` ｜ **仓库**：https://github.com/lcy09/iAnal （public）
 > **项目定位**：AI Coding in Finance 课程作业级 Demo —— 用一支 3 角色 Agent 团队，在公开披露信息上产出**中英文各一份**、可回查证据、可复算数字、经独立评审的公司研究备忘录（含估值区间与目标价，不含催化剂、不含评级）。
-> **当前进度**：**P0/P1 已完成，待你签核 H1/H2**（数据摘录、契约、计划、骨架、本地基线提交）；**P2–P5 待 H1/H2 签核后实现**。本 README 中标注“计划/待实现”的功能尚未可运行。
+> **当前进度**：**P0/P1 已完成；H1/H2 于 2026-12-20 通过；E-07 LLM 冒烟 OK**；Git 已迁移为 SHA-256 并完成本地提交，**等待 Owner 首次手工 push**；**P2–P5 待 push 成功后启动**。本 README 中标注“计划/待实现”的功能尚未可运行。
 
 ### P0/P1 验证快照（2026-12-20）
 
 - **冻结数据**：初始 manifest **17 条**来源摘录（`data/companies/moore_threads/`）+ 2026Q3 更新事件 **4 条**来源摘录（`data/updates/moore_2026q3/`）；全部为公开来源短摘录（引文行最长 128 字符，≤160 上限），完整 PDF 仅存本地 `data/raw/`（gitignored，不入库）。
-- **契约测试**：`python -m unittest discover -s tests` → **21 项通过**（标准库 unittest；数据/配置/提示词/复盘清单/`.gitignore`/无 LICENSE 等）。
+- **契约测试**：`python -m unittest discover -s tests` → **21 项通过**（标准库 unittest；数据/配置/提示词/评审清单/`.gitignore`/无 LICENSE 等）。
 - **官方原件核对**：2025 年报（230 页）、2026Q1（11 页）、2026H1（178 页）、2026Q3（12 页）完整 PDF 已本地存于 `data/raw/`，摘录中的关键数字与引文已按官方 PDF 页码核对。
 - **更新事件**：`trigger_key = 2328f3927ef2c5b856b66d728389d1beddbfa3e1740779bc889961c3c6ef73c4`（算法与输入见 `data/updates/moore_2026q3/manifest.json`）；重复触发将幂等返回同一 linked run。
-- **Git 基线**：本地提交 `02258a7`（55 files / 3620 insertions，2026-12-20）；remote `origin` 已配置；**尚未 push**。
-- **尚未执行（需你参与）**：`.env` 填写与 `smoke_llm.py` 真实冒烟、首次手工 `git push`、P2–P5 实现、真实 Live run、GitHub Pages 发布。
+- **签核与冒烟**：**H1/H2 于 2026-12-20 由 Owner 确认通过**；Owner 在本地创建并填写 `.env` 后运行 `python scripts/smoke_llm.py` → **OK**（只记录脱敏结果，未记录 key）。
+- **Git 基线（SHA-256）**：远端 `lcy09/iAnal` 为 SHA-256 仓库（GitHub `Initial commit` `93f26e4e…`，64 位）；因首次 push 报 hash algorithm 不兼容，本地已备份旧 `.git` 后重建为 SHA-256，并在远端 `Initial commit` 之上建立 P0/P1 基线 `b4c3c9d…`（55 files；本地 `README.md`/`.gitignore` 覆盖远端占位/模板）及签核/迁移记录提交；`main` 跟踪 `origin/main`，**领先 2 个提交、尚未 push**（不使用 force）。
+- **尚未执行**：由 Owner 执行首次手工 `git push -u origin main`；P2–P5 实现、真实 Live run、GitHub Pages 发布。
 
 ---
 
@@ -39,19 +40,20 @@
 
 | 内容 | 状态 | 位置 |
 |---|---|---|
-| 公司/产品简报 | ✅ P1 草稿（待 H1 签核） | `docs/company-brief.md` |
-| 实施计划与契约 | ✅ P1 草稿（待 H2 签核） | `task.md` |
-| 摩尔线程公开资料摘录与清单 | ✅ P1 已冻结（17 条初始来源 + 4 条更新来源；待 H1 签核） | `data/companies/moore_threads/`、`data/updates/moore_2026q3/` |
-| LLM / 数据 / 评审配置 | ✅ P1 草稿（待 H2 签核） | `data/companies/moore_threads/config.json`、`references/`、`prompts/` |
-| 角色提示词与评审规则 | ✅ P1 草稿 | `prompts/`、`references/` |
-| 契约测试 | ✅ P1（21 项通过；标准库 unittest） | `tests/` |
+| 公司/产品简报 | ✅ P1 完成（H1 通过 2026-12-20） | `docs/company-brief.md` |
+| 实施计划与契约 | ✅ P1 完成（H2 通过 2026-12-20） | `task.md` |
+| 摩尔线程公开资料摘录与清单 | ✅ P1 已冻结（17 条初始来源 + 4 条更新来源；H1 通过 2026-12-20） | `data/companies/moore_threads/`、`data/updates/moore_2026q3/` |
+| LLM / 数据 / 评审配置 | ✅ P1 完成（H2 通过 2026-12-20） | `data/companies/moore_threads/config.json`、`references/`、`prompts/` |
+| 角色提示词与评审规则 | ✅ P1（H2 通过 2026-12-20） | `prompts/`、`references/` |
+| 契约测试 | ✅ P1（21 项通过；标准库 unittest；签核回填后复跑通过） | `tests/` |
 | 清单重建脚本 | ✅ P1（重算 sha256/size 并写 manifest + trigger_key） | `scripts/build_manifests.py` |
-| LLM 冒烟脚本 | ✅ P1（仅用标准库；待你填 `.env` 后运行） | `scripts/smoke_llm.py` |
+| LLM 冒烟脚本 | ✅ P1（2026-12-20 真实冒烟 **OK**；仅记录脱敏结果） | `scripts/smoke_llm.py` |
 | 本地完整 PDF 原件 | ✅ 4 份已存本地（gitignored，不入库） | `data/raw/` |
-| FastAPI 后端、Agents、Web 页面、交付流水线 | ⏳ P2–P5 待实现 | `app/`（骨架） |
+| Git 远端推送 | ⏳ 待 Owner 首次手工 `git push -u origin main`（本地 SHA-256 已就绪，领先 2 个提交） | `main` → `origin/main` |
+| FastAPI 后端、Agents、Web 页面、交付流水线 | ⏳ P2–P5 待实现（push 成功后启动） | `app/`（骨架） |
 | 真实 Live run、GitHub Pages 静态回放 | ⏳ P4–P5 待执行 | `output/`、`data/recorded/` |
 
-## 4. 快速开始（计划命令；P2 实现后可用）
+## 4. 快速开始（P1 数据契约/冒烟已可运行；Web 应用 P2 后可用）
 
 ### 4.1 环境
 
@@ -86,7 +88,7 @@ python scripts/smoke_llm.py
 
 脚本读取 `.env`，向 Opencode Go 端点发一条最小 Chat Completions 请求（带 `User-Agent: iAnal-demo/0.1` 与 `x-opencode-session` 头），只打印状态/模型/耗时等脱敏信息，**不打印 key**。详细步骤见工作区手册 `..\Manual&Guideline\Manual\Opencode接入操作手册.md`。
 
-> 当前状态：`.env` **尚未创建/填写**（E-07 待 Owner 执行）；脚本已通过编译检查，但尚未发出任何真实 LLM 请求。把 `.env` 填好并运行后，只需告诉我脱敏结果（`OK` 或错误码），**不要发送 key**。
+> 当前状态（2026-12-20）：Owner 已在本地创建并填写 `.env`，运行 `python scripts/smoke_llm.py` 返回 **OK**（只记录脱敏结果；`.env` 被 `.gitignore` 忽略，未进入仓库）。以后更换 key 重复 §4.2–4.3 即可；**不要把 key 或 `.env` 内容发到聊天/截图/提交**。
 
 ### 4.3.1 契约测试与清单重建（P1 已可运行）
 

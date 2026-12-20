@@ -1,8 +1,8 @@
 # Owner Log（决策、执行确认与签核记录）
 
 > 项目：iAnal / evident-research｜维护：Owner（你）与 AI（授权执行时记录）
-> 说明：本文件是人工事项留痕；H1–H4 的正式签核仍需 Owner 本人确认（可直接在 §3 表填写「通过/修改」并注明时间，或回复 AI 后回填）。
-> 最近更新：2026-12-20（P0/P1 完成，待 H1/H2 签核）
+> 说明：本文件是人工事项留痕；H1–H4 的签核均须 Owner 本人确认（H1/H2 已于 2026-12-20 确认通过；H3/H4 后续回填）。
+> 最近更新：2026-12-20（P0/P1 完成；H1/H2 通过；E-07 冒烟 OK；Git 已迁移为 SHA-256，待 Owner 首次 push）
 
 ## 1. 已确认决策（D-01–D-12，2026-12-19 / 2026-12-20）
 
@@ -25,18 +25,20 @@
 
 | ID | 日期 | 类型 | 记录 | 状态 |
 |---|---|---|---|---|
-| E-01 | 2026-12-20 | 执行确认 | 项目目录 `G:\G CodeWorkspace\iAnal\Evident Research`（已有 `.git`，分支 `main`）；Git 身份已配置：`lcy09` / `61619408+lcy09@users.noreply.github.com`；**AI 负责本地配置 remote `git@github.com:lcy09/iAnal.git` + 写文件 + 本地 commit（不 push）**；**Owner 只负责手工 `git push` 并输入 passphrase**；不启用 `ssh-agent` | remote `origin` 已配置；本地基线提交 `02258a7`（未 push）；首次手工 push 待 Owner |
+| E-01 | 2026-12-20 | 执行确认 | 项目目录 `G:\G CodeWorkspace\iAnal\Evident Research`；Git 身份 `lcy09` / `61619408+lcy09@users.noreply.github.com`；**AI 负责本地配置 remote `git@github.com:lcy09/iAnal.git` + 写文件 + 本地 commit（不 push）**；**Owner 只负责手工 `git push` 并输入 passphrase**；不启用 `ssh-agent` | remote `origin` 已配置；本地 SHA-256 基线提交 `b4c3c9d`（以远端 `Initial commit` 为父；未 push）；首次手工 push 待 Owner |
 | E-02 | 2026-12-20 | 执行确认 | 本地项目目录同上；Windows PowerShell；Python **3.13.1**；浏览器 **Microsoft Edge**；不需要 Docker/公网托管 | ✅ 已确认 |
-| E-03 | 2026-12-20 | 执行确认 | D-01–D-12 与执行输入已确认；由 AI 起草 `docs/company-brief.md` 与公开资料摘录，待 Owner H1 审阅签核 | ✅ 草稿已产出（P1 完成） |
-| E-04 | 2026-12-20 | 执行确认 | **由 AI 搜集并摘录摩尔线程公开资料**；只在仓库保存必要短摘录与来源链接/哈希；完整第三方 PDF 放 `data/raw/`（gitignored）不入库 | ✅ 已产出：初始 17 条来源 + 更新 4 条来源；4 份官方 PDF 仅存本地 `data/raw/`；待 H1 审阅 |
-| E-07 | 2026-12-20 | 执行确认 | Opencode Go 订阅；Owner 已有 API key；Privacy Region 已设 Global；模型 ID `deepseek-v4.1-flash` 已确认；待项目骨架生成后由 Owner 将 key 写入 `G:\G CodeWorkspace\iAnal\Evident Research\.env` 并运行 `python scripts/smoke_llm.py` | 骨架已生成；`.env` **尚未创建**；冒烟待 Owner 执行 |
+| E-03 | 2026-12-20 | 执行确认 | D-01–D-12 与执行输入已确认；由 AI 起草 `docs/company-brief.md` 与公开资料摘录，交 Owner H1 审阅签核 | ✅ 已产出并完成（P1）；H1 于 2026-12-20 通过 |
+| E-04 | 2026-12-20 | 执行确认 | **由 AI 搜集并摘录摩尔线程公开资料**；只在仓库保存必要短摘录与来源链接/哈希；完整第三方 PDF 放 `data/raw/`（gitignored）不入库 | ✅ 已产出：初始 17 条来源 + 更新 4 条来源；4 份官方 PDF 仅存本地 `data/raw/`；H1 于 2026-12-20 通过 |
+| E-07 | 2026-12-20 | 执行确认 | Opencode Go 订阅；Owner 已有 API key；Privacy Region 已设 Global；模型 ID `deepseek-v4.1-flash` 已确认；Owner 将 key 写入本地 `.env` 并运行 `python scripts/smoke_llm.py` | ✅ **冒烟通过**：Owner 本地填 `.env` 后运行脚本返回 `OK`（仅记脱敏结果；未记录/上传 key；`.env` 被 gitignore） |
 
-## 3. 待 Owner 签核（P1 阶段）
+## 3. Owner 签核（P1 阶段）
 
 | 签核点 | 日期 | 签核结果 | 备注 |
 |---|---|---|---|
-| **H1 立项与数据签核** | （待填） | ⏳ 待签核 | 请审阅：`docs/company-brief.md`；`data/companies/moore_threads/brief.md`、`config.json`、`manifest.json`、`sources/*.md`（17 个）；`data/updates/moore_2026q3/`（更新事件 manifest + 4 个来源摘录）。重点确认：标的与 `as_of=2026-09-30`、中英文各一份、含目标价/无评级/无催化剂、公开来源清单与短摘录范围、完整 PDF 仅在本地 `data/raw/` 不入库。 |
-| **H2 计划、政策与措辞签核** | （待填） | ⏳ 待签核 | 请审阅：`task.md`、`data/companies/moore_threads/config.json`、`prompts/*.md`、`references/*.md`、`tests/`。重点确认：D-08 预算/门禁锁定值、D-09 不启用经验注入且必须 Owner 点「批准交付」、D-10 中英文免责声明与禁用词（含评级词）、P2–P5 构建顺序与验收标准。 |
+| **H1 立项与数据签核** | 2026-12-20 | ✅ 通过（Owner 确认） | Owner 审阅并确认：`docs/company-brief.md`；`data/companies/moore_threads/brief.md`、`config.json`、`manifest.json`、`sources/*.md`（17 个）；`data/updates/moore_2026q3/`（更新事件 manifest + 4 个来源摘录）。确认要点：标的与 `as_of=2026-09-30`、中英文各一份、含目标价/无评级/无催化剂、公开来源清单与短摘录范围、完整 PDF 仅在本地 `data/raw/` 不入库。 |
+| **H2 计划、政策与措辞签核** | 2026-12-20 | ✅ 通过（Owner 确认） | Owner 审阅并确认：`task.md`、`data/companies/moore_threads/config.json`、`prompts/*.md`、`references/*.md`、`tests/`。确认要点：D-08 预算/门禁锁定值、D-09 不启用经验注入且必须 Owner 点「批准交付」、D-10 中英文免责声明与禁用词（含评级词）、P2–P5 构建顺序与验收标准。 |
+
+> 签核凭据：Owner 于 2026-12-20 回复确认「H1和H2通过」，并确认冒烟结果 `OK`。H1/H2 通过后不再改动冻结的数据内容；后续文档仅回填签核状态与执行记录。
 
 ### 3.1 H1 审阅要点（数据速览，详情见摘录与 `docs/verification.md` §2.3）
 
@@ -47,24 +49,26 @@
 - **2026Q3 更新事件（仅 linked update run）**：披露日 2026-10-28 晚/公告页 2026-10-29；前三季度营收 32.89 亿元（+319.15%）；归母净利润 0.3770 亿元；扣非归母 -1.3075 亿元；Q3 单季营收 15.52 亿元（+1773.92%）；Q3 单季扣非归母 0.2007 亿元（首次单季扣非转正）。初始 run 严禁使用该事件资料。
 - **免责声明**：D-10-v1 中英文文本已写入 `config.json` 与 `references/prohibited_wording.md`（含“无关联/未受委托/非投资建议/目标价演示性模型输出”）。
 
-## 4. P0/P1 执行记录（2026-12-20，AI 按授权执行；未 push）
+## 4. P0/P1 执行记录（2026-12-20，AI 按授权执行；push 由 Owner 手工执行）
 
 | 事项 | 状态 | 记录 |
 |---|---|---|
 | remote 配置（E-01） | ✅ 已配置 | `origin git@github.com:lcy09/iAnal.git`（fetch/push，SSH） |
 | P0/P1 文件与数据（E-03/E-04） | ✅ 已完成 | 骨架、`README.md`、`task.md`、`docs/`、`prompts/`、`references/`、`data/`（初始 17 + 更新 4 来源摘录；manifest 由 `scripts/build_manifests.py` 生成）、`scripts/smoke_llm.py`、`tests/` |
-| 契约测试 | ✅ 通过 | `python -X utf8 -m unittest discover -s tests -v` → 21 tests OK（仅标准库；无真实 LLM 调用） |
+| 契约测试 | ✅ 通过 | `python -X utf8 -m unittest discover -s tests -v` → 21 tests OK（仅标准库；无真实 LLM 调用；签核回填后复跑仍 21 项通过） |
 | 本地完整 PDF | ✅ 仅本地 | `data/raw/` 4 份官方 PDF（gitignored，不进入 Git） |
-| 本地基线提交 | ✅ 已提交（未 push） | `02258a7`（2026-12-20 12:45:11 +0800；55 files / 3620 insertions）；文档回填提交紧随其后，hash 见 `git log --oneline` |
-| 填写 `.env` + 运行 `scripts/smoke_llm.py`（E-07） | ⏳ 待 Owner | `.env` 尚未创建；填写后只回报脱敏结果（`OK` 或错误码/状态），**不要发送 key** |
-| 首次手工 push（E-01） | ⏳ 待 Owner | 在项目目录执行 `git push -u origin main`，提示 `Enter passphrase for key '.../id_rsa':` 时输入 passphrase；AI 不 push |
-| H1 / H2 签核 | ⏳ 待 Owner | 见 §3；回复「H1 通过；H2 通过」或修改意见 |
-| P2–P5 实现、真实 Live run、Pages 发布（E-13）、H3/H4 | ⏳ 待 H1/H2 后启动 | 详见下方 §5 |
+| **Git 对象格式迁移（SHA-1 → SHA-256）** | ✅ 已处理 | 首次 push 报 `fatal: the receiving end does not support this repository's hash algorithm`；查明远端 `lcy09/iAnal` 是 **SHA-256 仓库**（GitHub `Initial commit` `93f26e4e…`，64 位），本地原为 SHA-1（`02258a7`/`0ac9ba0`，40 位，未推送）。按 Owner 确认：旧 `.git` 备份至 `C:\Users\11810\AppData\Local\Temp\opencode\EvidentResearch-git-sha1-backup-20261220`；本地以 `git init --object-format=sha256 -b main` 重建，取回远端 `Initial commit` 为父；以本项目 `README.md`/`.gitignore` 覆盖远端占位/模板（Owner 选择“保留本地版本”）；**未 force push**。 |
+| 本地基线提交（SHA-256） | ✅ 已提交（未 push） | `b4c3c9d`（全 hash `b4c3c9db5a26f5a01717ea7a2720dbc1607364d4749ce1e1989549e2b1071a1c`；2026-12-20 13:25:28 +0800；55 files changed；父提交 = 远端 `Initial commit` `93f26e4ebd600a834e6fff79a57360639aea64729bea2cbcc9299e7fe04c251c`） |
+| 签核/迁移记录提交 | ✅ 已提交（未 push） | 回填 H1/H2 通过、E-07 冒烟 OK、SHA-256 迁移说明并更新签核测试；hash 见 `git log --oneline` |
+| 填写 `.env` + 运行 `scripts/smoke_llm.py`（E-07） | ✅ 通过 | Owner 于 2026-12-20 本地填 `.env` 并运行，返回 `OK`（仅记录脱敏结果；未记录 key/`.env` 内容） |
+| H1 / H2 签核 | ✅ 通过（2026-12-20） | 见 §3；Owner 回复「H1和H2通过」 |
+| 首次手工 push（E-01） | ⏳ 待 Owner 执行 | SHA-256 修复后，在项目目录执行 `git push -u origin main`；提示 `Enter passphrase for key '.../id_rsa':` 时输入 passphrase；AI 不 push |
+| P2–P5 实现、真实 Live run、Pages 发布（E-13）、H3/H4 | ⏳ 待 push 成功后启动 | H1/H2 已通过、E-07 已通过；详见下方 §5 |
 
 ## 5. 下一步操作顺序（Owner）
 
-1. **审阅 H1/H2**：按 §3 的清单检查关键文件，确认或提修改；通过后回复 AI（会回填 §3 日期与结果）。
-2. **填写本地 `.env` 并冒烟**（不涉密回报）：在 `G:\G CodeWorkspace\iAnal\Evident Research` 执行 `Copy-Item .env.example .env` → `notepad .env`，填入你的 Opencode key（仅存本地 `.env`，已被 gitignore）；然后 `python scripts/smoke_llm.py`，把输出（`OK ...` 或错误码）发给 AI；**不要把 key 或 `.env` 内容发给 AI/截图/提交**。
-3. **首次手工 push**：`cd "G:\G CodeWorkspace\iAnal\Evident Research"` → `git push -u origin main`，按提示输入 `id_rsa` passphrase（见 `Manual&Guideline\Manual\Git手工Push操作指南.md`）。
-4. **授权进入 P2–P5**：H1/H2 通过后，AI 按 `task.md` §11 构建顺序实现后端内核与工具、Agents 与 Web 界面、本地 Live run 与恢复/更新演练、GitHub Pages 静态回放（E-13）与最终交付；每一步 AI 仅本地 commit，你手工 push。
+1. **首次手工 push（现在只差这一步）**：`cd "G:\G CodeWorkspace\iAnal\Evident Research"` → `git push -u origin main` → 提示 `Enter passphrase for key '.../id_rsa':` 时输入 passphrase。成功后应显示 `main -> main` 且 `git status -sb` 为 `## main...origin/main`；若再报其他错误，把输出原文发 AI（**不要**使用 `--force`）。
+2. **push 成功后启动 P2–P5**：AI 按 `task.md` §11 构建顺序实现后端内核与工具、Agents 与 Web 界面、本地 Live run 与恢复/更新演练、GitHub Pages 静态回放（E-13）与最终交付；每一步 AI 仅本地 commit，你手工 push（后续直接 `git push` 即可）。
+3. **P4 Live 交付时的 Owner 操作**：在浏览器打开本地 `http://127.0.0.1:8000`，运行预设任务，在 `AWAITING_APPROVAL` 页面点击「批准交付」；配合完成暂停/恢复（含重启）与 2026Q3 更新幂等演示并留存截图。
+4. **P5 静态回放**：在首次真实 Live run 交付后，按 AI 指引在 GitHub 仓库 `Settings → Pages` 选择 `GitHub Actions` 并配合匿名验证（E-13）。
 5. **H3/H4 与课程收尾**：提供 README 所需姓名/学号（D-12），完成最终签核、ZIP（如需）与演示录屏/截图（D-11）。

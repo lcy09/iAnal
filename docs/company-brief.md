@@ -1,6 +1,6 @@
 # 公司/产品简报（Company & Product Brief）
 
-> 版本：v1.0（P1 草稿，待 H1 签核）｜ 日期：2026-12-20
+> 版本：v1.0（P1 完成，H1 于 2026-12-20 通过）｜ 日期：2026-12-20
 > 对应课程要求：Final Project Requirement §1（公司、客户、产品）
 > 关联：`task.md`、`data/companies/moore_threads/brief.md`、`docs/owner-log.md`
 
@@ -72,4 +72,4 @@
 
 | 签核 | 状态 | 记录 |
 |---|---|---|
-| H1 立项与数据签核 | ⏳ 待 Owner 审阅签核 | `docs/owner-log.md` |
+| H1 立项与数据签核 | 2026-12-20 | ✅ 通过（Owner 确认），记录见 `docs/owner-log.md` §3 |

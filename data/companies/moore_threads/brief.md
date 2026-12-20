@@ -1,6 +1,6 @@
 # 研究 Mandate（brief）— 摩尔线程首次覆盖
 
-> 版本：v1.0（H1 待签核）｜ 日期：2026-12-20
+> 版本：v1.0（H1 于 2026-12-20 通过）｜ 日期：2026-12-20
 > 项目：`evident-research` ｜ 公司：`iAnal` ｜ 工作区：`G:\G CodeWorkspace\iAnal\Evident Research`
 
 ## 1. 研究标的与基本信息
@@ -57,4 +57,4 @@
 ## 7. 免责声明版本与 Owner 签核
 
 - 免责声明版本：`D-10-v1`（中英文文本见 `config.json` / `references/prohibited_wording.md`）。
-- Owner H1 签核：⏳ 待签核（记录见 `docs/owner-log.md`）。
+- Owner H1 签核：✅ 通过（2026-12-20，Owner 确认；记录见 `docs/owner-log.md` §3）。

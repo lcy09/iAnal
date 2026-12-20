@@ -73,13 +73,17 @@ class TestPromptsAndReferences(unittest.TestCase):
         for token in ["Orchestrator", "Researcher", "Reviewer", "Controller", "权限", "交接"]:
             self.assertIn(token, roles)
 
-    def test_owner_log_marks_h1_h2_pending(self):
+    def test_owner_log_records_h1_h2_signoff(self):
         log = (ROOT / "docs" / "owner-log.md").read_text(encoding="utf-8")
         self.assertIn("H1 立项与数据签核", log)
         self.assertIn("H2 计划、政策与措辞签核", log)
-        self.assertIn("⏳ 待签核", log)
+        self.assertIn("✅ 通过（Owner 确认）", log)
+        self.assertNotIn("⏳ 待签核", log)
+        self.assertIn("2026-12-20", log)
         self.assertIn("D-06", log)
         self.assertIn("deepseek-v4.1-flash", log)
+        brief = (ROOT / "data" / "companies" / "moore_threads" / "brief.md").read_text(encoding="utf-8")
+        self.assertIn("Owner H1 签核：✅ 通过", brief)
 
 
 if __name__ == "__main__":
