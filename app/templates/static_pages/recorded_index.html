@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+{% block title %}回放快照列表 · STATIC 回放，非实时 — iAnal{% endblock %}
+{% block content %}
+<section class="page-hero" aria-labelledby="rec-index-title">
+  <p class="eyebrow">STATIC 回放 · RECORDED-REFERENCE 列表</p>
+  <h1 id="rec-index-title">回放快照列表</h1>
+  <p class="page-hero-desc">以下均为真实已交付 Live run 的只读冻结快照，以 <strong>STATIC 回放，非实时</strong> 方式发布；不能批准、拒绝、暂停、恢复、取消或提交反馈，也不会调用任何写接口。</p>
+  <div class="hero-badges">
+    <span class="badge badge-static">STATIC 回放，非实时</span>
+    <span class="badge badge-recorded">RECORDED-REFERENCE</span>
+  </div>
+</section>
+
+<section class="card" aria-labelledby="rec-list-title">
+  <div class="card-head">
+    <h2 id="rec-list-title" class="card-title">可用回放快照 <small>recorded snapshots</small></h2>
+    <span class="muted">共 {{ snapshots|length }} 份</span>
+  </div>
+  {% if snapshots %}
+  <div class="table-wrap" id="recorded-list">
+    <table class="data-table recorded-table">
+      <thead>
+        <tr>
+          <th scope="col">回放 / 标签</th>
+          <th scope="col">原始 run_id</th>
+          <th scope="col">请求类型</th>
+          <th scope="col">as_of</th>
+          <th scope="col">结果 outcome</th>
+          <th scope="col">记录时间 recorded_at</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for s in snapshots %}
+        <tr>
+          <td><a class="run-link" href="{{ s.run_id }}/index.html"><strong>{{ s.request_type_zh }} · 只读回放</strong></a><div class="muted small">STATIC 回放，非实时</div></td>
+          <td><a href="{{ s.run_id }}/index.html"><code>{{ s.run_id }}</code></a></td>
+          <td>{{ s.request_type_zh }}</td>
+          <td>{{ s.as_of }}</td>
+          <td><span class="badge badge-neutral">{{ s.outcome }}</span></td>
+          <td class="nowrap">{{ s.recorded_at or '—' }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% else %}
+  <p class="empty-state">尚无回放快照（将在真实 Live 交付后由 scripts/make_recorded.py 生成）。</p>
+  {% endif %}
+</section>
+
+<p class="muted"><a href="../index.html">← 返回静态回放首页</a></p>
+{% endblock %}

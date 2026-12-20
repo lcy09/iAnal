@@ -1,0 +1,38 @@
+# CI：只运行确定性测试与静态回放构建（不读取真实 .env、不调用真实 LLM/网络）
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  deterministic-tests-and-static-build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.13
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+
+      - name: Install dependencies
+        run: python -m pip install --upgrade pip && python -m pip install -r requirements.txt
+
+      - name: Run deterministic tests (unittest)
+        run: python -X utf8 -m unittest discover -s tests
+
+      - name: Run deterministic tests (pytest)
+        run: python -X utf8 -m pytest -q
+
+      - name: Check browser script syntax
+        run: node --check app/static/app.js && node --check app/static/replay.js
+
+      - name: Build static replay site (STATIC 回放，非实时)
+        run: python -X utf8 scripts/build_pages.py --out _site

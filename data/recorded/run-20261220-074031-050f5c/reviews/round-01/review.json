@@ -1,0 +1,80 @@
+{
+  "report_id": "REV-R1-01",
+  "reviewer_role": "reviewer",
+  "run_id": "run-20261220-074031-050f5c",
+  "round": 1,
+  "candidate_id": "cand-c9a9ff62",
+  "candidate_hash": "sha256:c9a9ff62de27d8659538b41973f8ec3ff30112dd99b8aad1f9ba712314b32eda",
+  "evidence_set_hash": "sha256:a75464d3645b81b1b793648c8caadd0da3df70b64622369bf6db20bc51200f23",
+  "input_version": {
+    "data_manifest_hash": "734c2a448a803cbd87fb334cbd30805e5257f9e3ac4979f3ef92b2f9543eb5ba",
+    "config_hash": "34ed9ddc44d3e1b64c177496adde6ec81f99fd35a01ab03a66dda16d4f44a041",
+    "brief_hash": "f88d8bcbc059a21e6a59ca479d41821910ca8e3c7be691b9130bfb370df58d0a"
+  },
+  "verdict": "clean",
+  "findings": [
+    {
+      "finding_id": "F-R1-001",
+      "severity": "MINOR",
+      "category": "citation",
+      "language": "both",
+      "location": {
+        "artifact": "draft.zh.md",
+        "anchor": "§financials ¶8 (2026Q3单季)"
+      },
+      "observation": "2026Q3 单季句引用 [EV-000054]（新浪新闻，含“较此前提出的2027年盈利目标提前”等评论性表述）作为“单季实现扣非盈利”的支撑；该结论已由季报原文 EV-000046（扣非归母净利润 20,072,415.99）与 EV-000052（“本报告期内归属于上市公司股东的扣除非经常性损益的净利润扭亏为盈”）直接支持，新闻引用属冗余且含未在正文使用的评论性内容。",
+      "evidence_refs": [
+        "EV-000046",
+        "EV-000052",
+        "EV-000054"
+      ],
+      "required_fix": "将 [EV-000054] 替换为 [EV-000052]（或同时保留 EV-000046/EV-000052），避免以媒体评论性表述作为单季扣非盈利的支撑；英文版同步。",
+      "acceptance_check": "draft.zh.md 与 draft.en.md 的 2026Q3 单季句均引用 EV-000046 与 EV-000052，且不再单独依赖 EV-000054 支撑该结论。"
+    },
+    {
+      "finding_id": "F-R1-002",
+      "severity": "MINOR",
+      "category": "numeric",
+      "language": "both",
+      "location": {
+        "artifact": "draft.zh.md",
+        "anchor": "§financials ¶1 (FY2025 毛利率)"
+      },
+      "observation": "FY2025 整体毛利率 65.57%（EV-000005）与 2026H1 整体毛利率 56.95%（EV-000029）并列出现，但正文未提示毛利率同比下降约 8.6 个百分点；该变化与 DCF 假设中“毛利率改善”的方向相反，属对反方证据的轻度弱化。",
+      "evidence_refs": [
+        "EV-000005",
+        "EV-000029"
+      ],
+      "required_fix": "在 §financials 或 §risks 增加一句中性提示：2026H1 整体毛利率 56.95% 低于 FY2025 的 65.57%，并说明 DCF 假设中的毛利率改善为演示性设定而非历史趋势外推。",
+      "acceptance_check": "两版报告均出现 FY2025 与 2026H1 毛利率的对比表述，且明确该改善为演示性假设。"
+    },
+    {
+      "finding_id": "F-R1-003",
+      "severity": "NOTE",
+      "category": "valuation",
+      "language": "both",
+      "location": {
+        "artifact": "draft.zh.md",
+        "anchor": "§valuation ¶2 (情景输入)"
+      },
+      "observation": "情景输入段列出 WACC、永续增长率与 FCF 路径，但未说明预测期 FCF 路径与历史经营现金流（FY2025 -2,956.39 百万元、2026 前三季度 -3,309.20 百万元）之间的量级差异来源；虽已在“现金流衔接说明”中声明为显式假设，仍建议补充一句量级对照以增强可读性。",
+      "evidence_refs": [
+        "EV-000006",
+        "EV-000047"
+      ],
+      "required_fix": "可选：在现金流衔接说明中补充预测期 FCF 与历史经营现金流的量级对照（不改变假设）。",
+      "acceptance_check": "若采纳，两版报告均含该量级对照句且不引入新数字。"
+    }
+  ],
+  "checked_scope": [
+    "citation",
+    "pit",
+    "numeric",
+    "valuation",
+    "target_price",
+    "bilingual",
+    "wording",
+    "risks"
+  ],
+  "summary": "候选在 as_of=2026-10-29 下时点合规（最新证据 available_at 均为 2026-10-29，无 cutoff 后资料），引用可匹配且语义支持，数字与 figure registry 一致、两版一致，目标价 FIG-TARGET-PRICE 标注 is_illustrative=true、rating=null 并附演示性声明，章节齐全且无催化剂/评级词，风险与反方观点覆盖充分；仅存 2 项 MINOR 与 1 项 NOTE，无 BLOCKER/MAJOR。"
+}

@@ -1,0 +1,340 @@
+{
+  "manifest_version": "1.0",
+  "company": {
+    "id": "ianal",
+    "name": "iAnal"
+  },
+  "project": "evident-research",
+  "run": {
+    "run_id": "run-20261220-074031-050f5c",
+    "request_type": "update",
+    "parent_run_id": "run-20261220-073111-4d80ea",
+    "event_id": "UPD-MOORE-2026Q3-01",
+    "outcome": "DELIVERED",
+    "mode": "LIVE",
+    "as_of": "2026-10-29",
+    "round": 1,
+    "created_at": "2026-12-20T07:40:31+00:00",
+    "completed_at": "2026-12-20T07:42:50+00:00"
+  },
+  "versions": {
+    "prompt_version": "v1.0",
+    "config_hash": "34ed9ddc44d3e1b64c177496adde6ec81f99fd35a01ab03a66dda16d4f44a041",
+    "template_version": "memo-zh-en-v1",
+    "report_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "package_version": "0.2.0"
+  },
+  "inputs": {
+    "data_manifest_hash": "734c2a448a803cbd87fb334cbd30805e5257f9e3ac4979f3ef92b2f9543eb5ba",
+    "brief_hash": "f88d8bcbc059a21e6a59ca479d41821910ca8e3c7be691b9130bfb370df58d0a",
+    "update_manifest_hash": "f3ae96b00cfb4e24f4541410e05bfb00a12d78121b66bc122beebf2829ce9327"
+  },
+  "candidate": {
+    "candidate_id": "cand-c9a9ff62",
+    "candidate_hash": "sha256:c9a9ff62de27d8659538b41973f8ec3ff30112dd99b8aad1f9ba712314b32eda"
+  },
+  "evidence": {
+    "evidence_set_hash": "sha256:a75464d3645b81b1b793648c8caadd0da3df70b64622369bf6db20bc51200f23",
+    "count": 56,
+    "origin": "public"
+  },
+  "model": {
+    "outputs_hash": "e6095763d7f4216e32a7c0a0428b5ac91774f2416357dc177c0d90193392e353",
+    "tables": [
+      {
+        "table_id": "valuation_scenarios",
+        "file": "model/tables/valuation_scenarios.csv"
+      },
+      {
+        "table_id": "sensitivity_wacc_g",
+        "file": "model/tables/sensitivity_wacc_g.csv"
+      },
+      {
+        "table_id": "valuation_weights",
+        "file": "model/tables/valuation_weights.csv"
+      },
+      {
+        "table_id": "assumption_inputs",
+        "file": "model/tables/assumption_inputs.csv"
+      },
+      {
+        "table_id": "sensitivity_axes",
+        "file": "model/tables/sensitivity_axes.csv"
+      },
+      {
+        "table_id": "reported_figures",
+        "file": "model/tables/reported_figures.csv"
+      }
+    ],
+    "target_price_figure": "FIG-TARGET-PRICE",
+    "rating": null
+  },
+  "artifacts": [
+    {
+      "path": "candidate.json",
+      "role": "candidate",
+      "sha256": "2d0d25aefb9124cd9342409c2af0ae4f5bed97569f418d1351cc972259a590d1",
+      "bytes": 1092
+    },
+    {
+      "path": "evidence/index.json",
+      "role": "evidence_index",
+      "sha256": "d34e64dfd5ac5e5471b16fecdec344cfa2d0ffae1257d0c5eaa0e2b3328a3ff2",
+      "bytes": 48863
+    },
+    {
+      "path": "memo.en.html",
+      "role": "memo_en",
+      "sha256": "27763571f8b7bd295951b5c6d06a519d3e327836f422531d68af56afc31f0363",
+      "bytes": 62130
+    },
+    {
+      "path": "memo.zh.html",
+      "role": "memo_zh",
+      "sha256": "c2b7c6c87ebcfdf55e8ce6e3c6026f8e78f2ced957b8ef52d22997c02f89b7b1",
+      "bytes": 59720
+    },
+    {
+      "path": "model/outputs.json",
+      "role": "model_outputs",
+      "sha256": "e6095763d7f4216e32a7c0a0428b5ac91774f2416357dc177c0d90193392e353",
+      "bytes": 69417
+    },
+    {
+      "path": "model/tables/assumption_inputs.csv",
+      "role": "model_table",
+      "sha256": "0d0a2b45b885843835a3429ba93481bf9c2ef0f5b93d6dc651250150d0e25a87",
+      "bytes": 243
+    },
+    {
+      "path": "model/tables/reported_figures.csv",
+      "role": "model_table",
+      "sha256": "5313db689a14bd2c176807f440f5504a7d9d8bfa2e77e61aeacae4e3b5cf03b1",
+      "bytes": 2393
+    },
+    {
+      "path": "model/tables/sensitivity_axes.csv",
+      "role": "model_table",
+      "sha256": "c2fed6814a59fe7f306877745aa454739de2105df6546b84d5588837fcfdec93",
+      "bytes": 79
+    },
+    {
+      "path": "model/tables/sensitivity_wacc_g.csv",
+      "role": "model_table",
+      "sha256": "82b5973ed2db7e028cd6de98309c9d2508a9dd1d352cd9c57da3deafbc14ce0c",
+      "bytes": 163
+    },
+    {
+      "path": "model/tables/valuation_scenarios.csv",
+      "role": "model_table",
+      "sha256": "90e8796c7ce3d3fd8f0549cf2eea7de0897af090c01d2895f7d36ee1121161d1",
+      "bytes": 124
+    },
+    {
+      "path": "model/tables/valuation_weights.csv",
+      "role": "model_table",
+      "sha256": "bcd20bc30bb241c3863e5b066e53c14a0a918269a2ec592ede6cf19a59bc8c0e",
+      "bytes": 53
+    },
+    {
+      "path": "reviews/round-01/review.json",
+      "role": "review",
+      "sha256": "e3a242c3a0250d973a8f69d1d50838eb97f56eb284ecba2bb38c2e3f9a4a611c",
+      "bytes": 4342
+    }
+  ],
+  "checks": [
+    {
+      "gate_id": "G-IN-01",
+      "status": "pass",
+      "checked_at": "2026-12-20T07:40:31+00:00",
+      "finding_count": 0
+    },
+    {
+      "gate_id": "G-EVD-01",
+      "status": "pass",
+      "checked_at": "2026-12-20T07:41:34+00:00",
+      "finding_count": 0
+    },
+    {
+      "gate_id": "G-PIT-01",
+      "status": "pass",
+      "checked_at": "2026-12-20T07:41:34+00:00",
+      "finding_count": 0
+    },
+    {
+      "gate_id": "G-CIT-01",
+      "status": "pass",
+      "checked_at": "2026-12-20T07:41:34+00:00",
+      "finding_count": 0
+    },
+    {
+      "gate_id": "G-NUM-01",
+      "status": "pass",
+      "checked_at": "2026-12-20T07:41:34+00:00",
+      "finding_count": 0
+    },
+    {
+      "gate_id": "G-NUM-02",
+      "status": "pass",
+      "checked_at": "2026-12-20T07:41:34+00:00",
+      "finding_count": 0
+    },
+    {
+      "gate_id": "G-CMP-01",
+      "status": "pass",
+      "checked_at": "2026-12-20T07:41:34+00:00",
+      "finding_count": 0
+    },
+    {
+      "gate_id": "G-RPT-01",
+      "status": "pass",
+      "checked_at": "2026-12-20T07:41:44+00:00",
+      "finding_count": 0
+    },
+    {
+      "gate_id": "G-MAN-01",
+      "status": "pass",
+      "checked_at": "2026-12-20T07:42:50+00:00",
+      "finding_count": 0
+    },
+    {
+      "gate_id": "G-UPD-01",
+      "status": "pass",
+      "checked_at": "2026-12-20T07:40:31+00:00",
+      "finding_count": 0
+    }
+  ],
+  "reviews": [
+    {
+      "round": 1,
+      "report_id": "REV-R1-01",
+      "reviewer_role": "reviewer",
+      "verdict": "clean",
+      "clean": true,
+      "candidate_id": "cand-c9a9ff62",
+      "candidate_hash": "sha256:c9a9ff62de27d8659538b41973f8ec3ff30112dd99b8aad1f9ba712314b32eda",
+      "open_blocking": 0,
+      "open_minor": 3,
+      "file": "reviews/round-01/review.json"
+    }
+  ],
+  "clean_review_streak": 1,
+  "open_findings": [
+    {
+      "finding_id": "F-R1-001",
+      "gate": null,
+      "source": "reviewer",
+      "status": "open",
+      "severity": "MINOR",
+      "category": "citation",
+      "language": "both",
+      "location": {
+        "artifact": "draft.zh.md",
+        "anchor": "§financials ¶8 (2026Q3单季)"
+      },
+      "observation": "2026Q3 单季句引用 [EV-000054]（新浪新闻，含“较此前提出的2027年盈利目标提前”等评论性表述）作为“单季实现扣非盈利”的支撑；该结论已由季报原文 EV-000046（扣非归母净利润 20,072,415.99）与 EV-000052（“本报告期内归属于上市公司股东的扣除非经常性损益的净利润扭亏为盈”）直接支持，新闻引用属冗余且含未在正文使用的评论性内容。",
+      "evidence_refs": [
+        "EV-000046",
+        "EV-000052",
+        "EV-000054"
+      ],
+      "required_fix": "将 [EV-000054] 替换为 [EV-000052]（或同时保留 EV-000046/EV-000052），避免以媒体评论性表述作为单季扣非盈利的支撑；英文版同步。",
+      "acceptance_check": "draft.zh.md 与 draft.en.md 的 2026Q3 单季句均引用 EV-000046 与 EV-000052，且不再单独依赖 EV-000054 支撑该结论。",
+      "code": ""
+    },
+    {
+      "finding_id": "F-R1-002",
+      "gate": null,
+      "source": "reviewer",
+      "status": "open",
+      "severity": "MINOR",
+      "category": "numeric",
+      "language": "both",
+      "location": {
+        "artifact": "draft.zh.md",
+        "anchor": "§financials ¶1 (FY2025 毛利率)"
+      },
+      "observation": "FY2025 整体毛利率 65.57%（EV-000005）与 2026H1 整体毛利率 56.95%（EV-000029）并列出现，但正文未提示毛利率同比下降约 8.6 个百分点；该变化与 DCF 假设中“毛利率改善”的方向相反，属对反方证据的轻度弱化。",
+      "evidence_refs": [
+        "EV-000005",
+        "EV-000029"
+      ],
+      "required_fix": "在 §financials 或 §risks 增加一句中性提示：2026H1 整体毛利率 56.95% 低于 FY2025 的 65.57%，并说明 DCF 假设中的毛利率改善为演示性设定而非历史趋势外推。",
+      "acceptance_check": "两版报告均出现 FY2025 与 2026H1 毛利率的对比表述，且明确该改善为演示性假设。",
+      "code": ""
+    },
+    {
+      "finding_id": "F-R1-003",
+      "gate": null,
+      "source": "reviewer",
+      "status": "open",
+      "severity": "NOTE",
+      "category": "valuation",
+      "language": "both",
+      "location": {
+        "artifact": "draft.zh.md",
+        "anchor": "§valuation ¶2 (情景输入)"
+      },
+      "observation": "情景输入段列出 WACC、永续增长率与 FCF 路径，但未说明预测期 FCF 路径与历史经营现金流（FY2025 -2,956.39 百万元、2026 前三季度 -3,309.20 百万元）之间的量级差异来源；虽已在“现金流衔接说明”中声明为显式假设，仍建议补充一句量级对照以增强可读性。",
+      "evidence_refs": [
+        "EV-000006",
+        "EV-000047"
+      ],
+      "required_fix": "可选：在现金流衔接说明中补充预测期 FCF 与历史经营现金流的量级对照（不改变假设）。",
+      "acceptance_check": "若采纳，两版报告均含该量级对照句且不引入新数字。",
+      "code": ""
+    }
+  ],
+  "known_limitations": [
+    {
+      "finding_id": "F-R1-001",
+      "severity": "MINOR",
+      "category": "citation",
+      "language": "both",
+      "location": {
+        "artifact": "draft.zh.md",
+        "anchor": "§financials ¶8 (2026Q3单季)"
+      },
+      "observation": "2026Q3 单季句引用 [EV-000054]（新浪新闻，含“较此前提出的2027年盈利目标提前”等评论性表述）作为“单季实现扣非盈利”的支撑；该结论已由季报原文 EV-000046（扣非归母净利润 20,072,415.99）与 EV-000052（“本报告期内归属于上市公司股东的扣除非经常性损益的净利润扭亏为盈”）直接支持，新闻引用属冗余且含未在正文使用的评论性内容。"
+    },
+    {
+      "finding_id": "F-R1-002",
+      "severity": "MINOR",
+      "category": "numeric",
+      "language": "both",
+      "location": {
+        "artifact": "draft.zh.md",
+        "anchor": "§financials ¶1 (FY2025 毛利率)"
+      },
+      "observation": "FY2025 整体毛利率 65.57%（EV-000005）与 2026H1 整体毛利率 56.95%（EV-000029）并列出现，但正文未提示毛利率同比下降约 8.6 个百分点；该变化与 DCF 假设中“毛利率改善”的方向相反，属对反方证据的轻度弱化。"
+    },
+    {
+      "finding_id": "F-R1-003",
+      "severity": "NOTE",
+      "category": "valuation",
+      "language": "both",
+      "location": {
+        "artifact": "draft.zh.md",
+        "anchor": "§valuation ¶2 (情景输入)"
+      },
+      "observation": "情景输入段列出 WACC、永续增长率与 FCF 路径，但未说明预测期 FCF 路径与历史经营现金流（FY2025 -2,956.39 百万元、2026 前三季度 -3,309.20 百万元）之间的量级差异来源；虽已在“现金流衔接说明”中声明为显式假设，仍建议补充一句量级对照以增强可读性。"
+    }
+  ],
+  "owner_signoff": {
+    "required": true,
+    "status": "approved",
+    "signed_by": "Owner",
+    "signed_at": "2026-12-20T07:42:50+00:00",
+    "decision_ref": "owner-approve:run-20261220-074031-050f5c:rev10"
+  },
+  "workflow_outcome": "DELIVERED",
+  "research_view_ref": [
+    "memo.zh.html#summary",
+    "memo.en.html#summary"
+  ],
+  "generated_at": "2026-12-20T07:42:50+00:00"
+}

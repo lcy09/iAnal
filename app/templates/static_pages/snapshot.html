@@ -1,0 +1,103 @@
+{% extends "base.html" %}
+{% block title %}{{ rec.run_id }} · STATIC 回放，非实时 — iAnal{% endblock %}
+{% block content %}
+<div id="recorded-app" class="recorded-detail static-snapshot" data-recorded-run-id="{{ rec.run_id }}" data-replay-mode="STATIC" data-memo-base="memo">
+  <div class="recorded-banner" role="status" id="recorded-banner">
+    <span class="badge badge-static">STATIC 回放，非实时</span>
+    <span class="badge badge-recorded">RECORDED-REFERENCE</span>
+    <strong>STATIC 回放，非实时（原始 run: {{ rec.run_id }}）</strong>
+    <span class="recorded-banner-sub">本页是真实已交付运行的静态只读副本：不连接实时后端、不轮询、不提供任何写操作，也不包含任何 Live 接口或 key。</span>
+  </div>
+
+  <section class="card" aria-labelledby="rec-title">
+    <div class="run-header-top">
+      <div>
+        <p class="eyebrow">只读回放 · STATIC SNAPSHOT · RECORDED-REFERENCE</p>
+        <h1 id="rec-title" class="run-title">{{ request_type_zh }} · 摩尔线程（688795.SH）研究备忘录</h1>
+        <p class="muted">原始运行 <code>{{ rec.run_id }}</code> · 快照记录于 {{ rec.recorded_at or '—' }}</p>
+      </div>
+      <div class="run-badges">
+        <span class="badge badge-recorded">{{ rec.mode or 'RECORDED-REFERENCE' }}</span>
+        <span class="badge badge-static">STATIC 回放，非实时</span>
+        <span class="badge badge-neutral">只读</span>
+      </div>
+    </div>
+    <p class="hint hint-info">回放内容为真实 Live run 交付产物的冻结副本（字节级保留）：<strong>非实时</strong>，不能批准交付、要求修改、暂停、恢复、取消或提交反馈。报告中的 <code>LIVE / DELIVERED</code> 徽标是交付当时的历史元数据，不代表当前可执行任何 Live 操作。如需实时运行，请在本地按 README 启动服务。</p>
+  </section>
+
+  <section class="card" aria-labelledby="rec-meta-title">
+    <h2 id="rec-meta-title" class="card-title">快照与交付摘要 <small>snapshot metadata</small></h2>
+    <dl class="meta-grid recorded-meta-grid">
+      <div><dt>原始 run_id</dt><dd><code>{{ rec.run_id }}</code></dd></div>
+      <div><dt>请求类型</dt><dd>{{ request_type_zh }}（{{ request_type_raw }}）</dd></div>
+      <div><dt>as_of</dt><dd>{{ rec.as_of or '—' }}</dd></div>
+      <div><dt>结果 outcome</dt><dd><span class="badge badge-neutral">{{ rec.outcome or '—' }}</span></dd></div>
+      <div><dt>快照记录时间 recorded_at</dt><dd>{{ rec.recorded_at or '—' }}</dd></div>
+      <div><dt>来源模式 source_mode</dt><dd>{{ rec.source_mode or 'LIVE（已交付）' }}</dd></div>
+      <div><dt>快照模式 mode</dt><dd><span class="badge badge-static">STATIC 回放，非实时</span> <span class="muted small">（原记录：{{ rec.mode or 'RECORDED-REFERENCE' }}）</span></dd></div>
+      <div><dt>标签 label</dt><dd>{{ rec.label or '—' }}</dd></div>
+      {% if parent_run_id %}<div><dt>父运行 parent_run_id</dt><dd><code>{{ parent_run_id }}</code></dd></div>{% endif %}
+      {% if event_id %}<div><dt>更新事件 event_id</dt><dd><code>{{ event_id }}</code></dd></div>{% endif %}
+    </dl>
+    {% if rec.notes %}<p class="recorded-notes"><strong>备注：</strong>{{ rec.notes }}</p>{% endif %}
+
+    <div class="static-stat-grid" aria-label="交付摘要">
+      <div class="static-stat"><span class="static-stat-label">演示性目标价</span><span class="static-stat-value">{{ target_price_display or '—' }}</span><span class="muted small">illustrative，rating = null（无评级）</span></div>
+      <div class="static-stat"><span class="static-stat-label">冻结证据</span><span class="static-stat-value">{{ evidence_count }}</span><span class="muted small">条公开来源短摘录证据</span></div>
+      <div class="static-stat"><span class="static-stat-label">模型 figures</span><span class="static-stat-value">{{ figures_count }}</span><span class="muted small">个可复算 figure + {{ table_count }} 张表</span></div>
+      <div class="static-stat"><span class="static-stat-label">评审 / 轮次</span><span class="static-stat-value">{{ review_verdict or '—' }}</span><span class="muted small">round {{ run_round or '—' }} · clean review ≥ 1</span></div>
+      <div class="static-stat"><span class="static-stat-label">门禁 checks</span><span class="static-stat-value">{{ checks_passed }} / {{ checks_total }} pass</span><span class="muted small">含 G-MAN-01 交付 manifest 校验</span></div>
+      <div class="static-stat"><span class="static-stat-label">Owner 签核</span><span class="static-stat-value">{{ owner_signoff.signed_by or 'Owner' }}</span><span class="muted small">{{ owner_signoff.status or 'approved' }} · {{ owner_signoff.signed_at or '—' }}</span></div>
+    </div>
+
+    <div class="recorded-links static-artifact-links">
+      <span class="field-label">只读产物链接：</span>
+      <a class="btn btn-ghost btn-sm" href="manifest.json" target="_blank" rel="noopener">交付 manifest（JSON）</a>
+      <a class="btn btn-ghost btn-sm" href="manifest.sha256" target="_blank" rel="noopener">manifest sha256</a>
+      <a class="btn btn-ghost btn-sm" href="evidence.json" target="_blank" rel="noopener">证据库（JSON）</a>
+      <a class="btn btn-ghost btn-sm" href="model.json" target="_blank" rel="noopener">模型输出（JSON）</a>
+      {% if has_review %}<a class="btn btn-ghost btn-sm" href="review.json" target="_blank" rel="noopener">评审报告（JSON）</a>{% endif %}
+      <a class="btn btn-ghost btn-sm" href="recorded.json" target="_blank" rel="noopener">快照元数据（JSON）</a>
+    </div>
+    {% if tables %}
+    <details class="static-tables">
+      <summary>模型数据表（CSV，{{ tables|length }} 张）</summary>
+      <ul class="artifact-list">
+        {% for t in tables %}<li><a href="tables/{{ t.file }}" target="_blank" rel="noopener">{{ t.name }}</a> <span class="muted small">{{ t.table_id }}</span></li>{% endfor %}
+      </ul>
+    </details>
+    {% endif %}
+    <p class="muted small">manifest_sha256：<code class="break-all">{{ manifest_sha256 or '—' }}</code></p>
+  </section>
+
+  <section class="card tabs-card" aria-labelledby="rec-report-title">
+    <div class="card-head">
+      <h2 id="rec-report-title" class="card-title">报告回放 <small>memo.zh.html / memo.en.html · 字节级冻结副本</small></h2>
+      <div class="report-toolbar report-toolbar-inline">
+        <div class="segmented" role="group" aria-label="回放报告语言切换">
+          <button type="button" id="rec-btn-zh" class="seg-btn is-active" aria-pressed="true" data-replay-lang="zh">中文</button>
+          <button type="button" id="rec-btn-en" class="seg-btn" aria-pressed="false" data-replay-lang="en">English</button>
+        </div>
+      </div>
+    </div>
+    <p class="panel-desc">报告正文为交付时冻结的 HTML 快照（不含实时接口调用或脚本）；点击上方按钮只在本页切换 iframe 的静态文件，不请求服务端。</p>
+    <div id="recorded-frame-wrap" class="report-frame-wrap">
+      <iframe id="recorded-frame" class="report-frame" title="报告静态回放（只读快照）" src="memo/zh.html" sandbox="allow-same-origin"></iframe>
+    </div>
+    <p class="muted small">
+      直接打开静态报告：
+      <a href="memo/zh.html" target="_blank" rel="noopener">中文回放（memo/zh.html）</a> ·
+      <a href="memo/en.html" target="_blank" rel="noopener">English 回放（memo/en.html）</a>
+    </p>
+    <noscript><p class="alert alert-warning">需要启用 JavaScript 才能在本页切换中英文回放；也可直接打开上面的静态链接。</p></noscript>
+  </section>
+
+  <div class="readonly-footnote" role="note">
+    <strong>只读说明：</strong>本页不提供批准交付、要求修改、暂停、恢复、取消或反馈等写操作；不轮询实时状态；所有数据来自冻结快照，回放不是实时运行，也不代表当前投资建议。
+  </div>
+
+  <p class="page-disclaimer">仅用于课程/研究演示，不构成投资建议。RECORDED-REFERENCE / STATIC 回放为真实已交付运行的只读副本（非实时）。</p>
+  <p class="muted"><a href="../index.html">← 返回回放列表</a> · <a href="../../index.html">静态回放首页</a></p>
+</div>
+{% endblock %}
+{% block scripts %}<script src="../../assets/replay.js" defer></script>{% endblock %}

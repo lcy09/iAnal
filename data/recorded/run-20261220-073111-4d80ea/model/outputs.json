@@ -1,0 +1,2228 @@
+{
+  "schema_version": "1.0",
+  "as_of": "2026-09-30",
+  "currency": "CNY",
+  "units": "CNY_m",
+  "figures": [
+    {
+      "figure_id": "FIG-REV-FY2025",
+      "metric": "revenue_fy2025",
+      "value": 1505.53,
+      "display": "1,505.53 百万元",
+      "unit": "CNY_m",
+      "period": "FY2025",
+      "formula": "Reported FY2025 revenue (150,552.51万元)",
+      "formula_id": "reported",
+      "inputs": {
+        "raw_value": 1505.5251,
+        "evidence_id": "EV-000001"
+      },
+      "computed_by": "app.tools.finance",
+      "rounding": {
+        "mode": "half_up",
+        "decimals": 2
+      },
+      "assumption_ids": []
+    },
+    {
+      "figure_id": "FIG-REV-GROWTH-FY2025",
+      "metric": "revenue_yoy_fy2025",
+      "value": 243.37,
+      "display": "243.37%",
+      "unit": "%",
+      "period": "FY2025",
+      "formula": "Reported FY2025 revenue YoY growth",
+      "formula_id": "reported",
+      "inputs": {
+        "raw_value": 243.37,
+        "evidence_id": "EV-000001"
+      },
+      "computed_by": "app.tools.finance",
+      "rounding": {
+        "mode": "half_up",
+        "decimals": 2
+      },
+      "assumption_ids": []
+    },
+    {
+      "figure_id": "FIG-NETLOSS-FY2025",
+      "metric": "net_profit_attributable_fy2025",
+      "value": -1000.79,
+      "display": "-1,000.79 百万元",
+      "unit": "CNY_m",
+      "period": "FY2025",
+      "formula": "Reported FY2025 net profit attributable to shareholders (-100,078.65万元)",
+      "formula_id": "reported",
+      "inputs": {
+        "raw_value": -1000.7865,
+        "evidence_id": "EV-000002"
+      },
+      "computed_by": "app.tools.finance",
+      "rounding": {
+        "mode": "half_up",
+        "decimals": 2
+      },
+      "assumption_ids": []
+    },
+    {
+      "figure_id": "FIG-NETLOSS-DEDUCT-FY2025",
+      "metric": "net_profit_deducted_fy2025",
+      "value": -1088.03,
+      "display": "-1,088.03 百万元",
+      "unit": "CNY_m",
+      "period": "FY2025",
+      "formula": "Reported FY2025 net profit excluding non-recurring items",
+      "formula_id": "reported",
+      "inputs": {
+        "raw_value": -1088.0299,
+        "evidence_id": "EV-000002"
+      },
+      "computed_by": "app.tools.finance",
+      "rounding": {
+        "mode": "half_up",
+        "decimals": 2
+      },
+      "assumption_ids": []
+    },
+    {
+      "figure_id": "FIG-RD-INTENSITY-FY2025",
+      "metric": "rd_to_revenue_fy2025",
+      "value": 86.68,
+      "display": "86.68%",
+      "unit": "%",
+      "period": "FY2025",
+      "formula": "Reported R&D investment as % of FY2025 revenue",
+      "formula_id": "reported",
+      "inputs": {
+        "raw_value": 86.68,
+        "evidence_id": "EV-000003"
+      },
+      "computed_by": "app.tools.finance",
+      "rounding": {
+        "mode": "half_up",
+        "decimals": 2
+      },
+      "assumption_ids": []
+    },
+    {
+      "figure_id": "FIG-RD-EXPENSE-FY2025",
+      "metric": "rd_expense_fy2025",
+      "value": 1305.03,
+      "display": "1,305.03 百万元",
+      "unit": "CNY_m",
+      "period": "FY2025",
+      "formula": "Reported FY2025 R&D investment (13.05亿元)",
+      "formula_id": "reported",
+      "inputs": {
+        "raw_value": 1305.03,
+        "evidence_id": "EV-000004"
+      },
+      "computed_by": "app.tools.finance",
+      "rounding": {
+        "mode": "half_up",
+        "decimals": 2
+      },
+      "assumption_ids": []
+    },
+    {
+      "figure_id": "FIG-GROSSPROFIT-FY2025",
+      "metric": "gross_profit_fy2025",
+      "value": 987.19,
+      "display": "987.19 百万元",
+      "unit": "CNY_m",
+      "period": "FY2025",
+      "formula": "Reported FY2025 gross profit (98,718.61万元)",
+      "formula_id": "reported",
+      "inputs": {
+        "raw_value": 987.1861,
+        "evidence_id": "EV-000005"
+      },
+      "computed_by": "app.tools.finance",
+      "rounding": {
+        "mode": "half_up",
+        "decimals": 2
+      },
+      "assumption_ids": []
+    },
+    {
+      "figure_id": "FIG-GM-FY2025",
+      "metric": "gross_margin_fy2025",
+      "value": 65.57,
+      "display": "65.57%",
+      "unit": "%",
+      "period": "FY2025",
+      "formula": "Reported FY2025 overall gross margin",
+      "formula_id": "reported",
+      "inputs": {
+        "raw_value": 65.57,
+        "evidence_id": "EV-000005"
+      },
+      "computed_by": "app.tools.finance",
+      "rounding": {
+        "mode": "half_up",
+        "decimals": 2
+      },
+      "assumption_ids": []
+    },
+    {
+      "figure_id": "FIG-OCF-FY2025",
+      "metric": "operating_cash_flow_fy2025",
+      "value": -2956.39,
+      "display": "-2,956.39 百万元",
+      "unit": "CNY_m",
+      "period": "FY2025",
+      "formula": "Reported FY2025 net cash flow from operating activities",
+      "formula_id": "reported",
+      "inputs": {
+        "raw_value": -2956.38972992,
+        "evidence_id": "EV-000006"
+      },
+      "computed_by": "app.tools.finance",
+      "rounding": {
+        "mode": "half_up",
+        "decimals": 2
+      },
+      "assumption_ids": []
+    },
+    {
+      "figure_id": "FIG-TOTALASSETS-FY2025",
+      "metric": "total_assets_fy2025",
+      "value": 15338.63,
+      "display": "15,338.63 百万元",
+      "unit": "CNY_m",
+      "period": "FY2025",
+      "formula": "Reported total assets at end-FY2025",
+      "formula_id": "reported",
+      "inputs": {
+        "raw_value": 15338.6326634,
+        "evidence_id": "EV-000007"
+      },
+      "computed_by": "app.tools.finance",
+      "rounding": {
+        "mode": "half_up",
+        "decimals": 2
+      },
+      "assumption_ids": []
+    },
+    {
+      "figure_id": "FIG-EQUITY-FY2025",
+      "metric": "equity_attributable_fy2025",
+      "value": 11459.01,
+      "display": "11,459.01 百万元",
+      "unit": "CNY_m",
+      "period": "FY2025",
+      "formula": "Reported equity attributable to shareholders at end-FY2025",
+      "formula_id": "reported",
+      "inputs": {
+        "raw_value": 11459.01426038,
+        "evidence_id": "EV-000008"
+      },
+      "computed_by": "app.tools.finance",
+      "rounding": {
+        "mode": "half_up",
+        "decimals": 2
+      },
+      "assumption_ids": []
+    },
+    {
+      "figure_id": "FIG-INVENTORY-FY2025",
+      "metric": "inventory_fy2025",
+      "value": 1332.07,
+      "display": "1,332.07 百万元",
+      "unit": "CNY_m",
+      "period": "FY2025",
+      "formula": "Reported inventory at end-FY2025",
+      "formula_id": "reported",
+      "inputs": {
+        "raw_value": 1332.0685,
+        "evidence_id": "EV-000009"
+      },
+      "computed_by": "app.tools.finance",
+      "rounding": {
+        "mode": "half_up",
+        "decimals": 2
+      },
+      "assumption_ids": []
+    },
+    {
+      "figure_id": "FIG-INVENTORY-RATIO-FY2025",
+      "metric": "inventory_to_assets_fy2025",
+      "value": 8.68,
+      "display": "8.68%",
+      "unit": "%",
+      "period": "FY2025",
+      "formula": "Reported inventory as % of total assets at end-FY2025",
+      "formula_id": "reported",
+      "inputs": {
+        "raw_value": 8.68,
+        "evidence_id": "EV-000009"
+      },
+      "computed_by": "app.tools.finance",
+      "rounding": {
+        "mode": "half_up",
+        "decimals": 2
+      },
+      "assumption_ids": []
+    },
+    {
+      "figure_id": "FIG-TOP5-CUSTOMER-SHARE-FY2025",
+      "metric": "top5_customer_share_fy2025",
+      "value": 91.36,
+      "display": "91.36%",
+      "unit": "%",
+      "period": "FY2025",
+      "formula": "Reported top-5 customer share of annual sales",
+      "formula_id": "reported",
+      "inputs": {
+        "raw_value": 91.36,
+        "evidence_id": "EV-000010"
+      },
+      "computed_by": "app.tools.finance",
+      "rounding": {
+        "mode": "half_up",
+        "decimals": 2
+      },
+      "assumption_ids": []
+    },
+    {
+      "figure_id": "FIG-ADJ-NETLOSS-FY2025",
+      "metric": "net_loss_excluding_sbc_fy2025",
+      "value": -648.11,
+      "display": "-648.11 百万元",
+      "unit": "CNY_m",
+      "period": "FY2025",
+      "formula": "Reported FY2025 net loss excluding share-based payment effects",
+      "formula_id": "reported",
+      "inputs": {
+        "raw_value": -648.1098,
+        "evidence_id": "EV-000012"
+      },
+      "computed_by": "app.tools.finance",
+      "rounding": {
+        "mode": "half_up",
+        "decimals": 2
+      },
+      "assumption_ids": []
+    },
+    {
+      "figure_id": "FIG-SHARES-2025",
+      "metric": "total_shares_after_ipo",
+      "value": 470028217.0,
+      "display": "470,028,217 股",
+      "unit": "shares",
+      "period": "2025-12-05",
+      "formula": "Total shares after IPO (470,028,217 shares)",
+      "formula_id": "reported",
+      "inputs": {
+        "raw_value": 470028217.0,
+        "evidence_id": "EV-000019"
+      },
+      "computed_by": "app.tools.finance",
+      "rounding": {
+        "mode": "half_up",
+        "decimals": 0
+      },
+      "assumption_ids": []
+    },
+    {
+      "figure_id": "FIG-REV-Q1-2026",
+      "metric": "revenue_q1_2026",
+      "value": 737.6,
+      "display": "737.60 百万元",
+      "unit": "CNY_m",
+      "period": "2026Q1",
+      "formula": "Reported 2026Q1 revenue",
+      "formula_id": "reported",
+      "inputs": {
+        "raw_value": 737.59552838,
+        "evidence_id": "EV-000021"
+      },
+      "computed_by": "app.tools.finance",
+      "rounding": {
+        "mode": "half_up",
+        "decimals": 2
+      },
+      "assumption_ids": []
+    },
+    {
+      "figure_id": "FIG-REV-GROWTH-Q1-2026",
+      "metric": "revenue_yoy_q1_2026",
+      "value": 155.35,
+      "display": "155.35%",
+      "unit": "%",
+      "period": "2026Q1",
+      "formula": "Reported 2026Q1 revenue YoY growth",
+      "formula_id": "reported",
+      "inputs": {
+        "raw_value": 155.35,
+        "evidence_id": "EV-000021"
+      },
+      "computed_by": "app.tools.finance",
+      "rounding": {
+        "mode": "half_up",
+        "decimals": 2
+      },
+      "assumption_ids": []
+    },
+    {
+      "figure_id": "FIG-NETPROFIT-Q1-2026",
+      "metric": "net_profit_q1_2026",
+      "value": 29.36,
+      "display": "29.36 百万元",
+      "unit": "CNY_m",
+      "period": "2026Q1",
+      "formula": "Reported 2026Q1 net profit attributable to shareholders",
+      "formula_id": "reported",
+      "inputs": {
+        "raw_value": 29.35921861,
+        "evidence_id": "EV-000022"
+      },
+      "computed_by": "app.tools.finance",
+      "rounding": {
+        "mode": "half_up",
+        "decimals": 2
+      },
+      "assumption_ids": []
+    },
+    {
+      "figure_id": "FIG-NETLOSS-DEDUCT-Q1-2026",
+      "metric": "net_profit_deducted_q1_2026",
+      "value": -54.28,
+      "display": "-54.28 百万元",
+      "unit": "CNY_m",
+      "period": "2026Q1",
+      "formula": "Reported 2026Q1 net profit excluding non-recurring items",
+      "formula_id": "reported",
+      "inputs": {
+        "raw_value": -54.28216301,
+        "evidence_id": "EV-000023"
+      },
+      "computed_by": "app.tools.finance",
+      "rounding": {
+        "mode": "half_up",
+        "decimals": 2
+      },
+      "assumption_ids": []
+    },
+    {
+      "figure_id": "FIG-OCF-Q1-2026",
+      "metric": "operating_cash_flow_q1_2026",
+      "value": -1486.68,
+      "display": "-1,486.68 百万元",
+      "unit": "CNY_m",
+      "period": "2026Q1",
+      "formula": "Reported 2026Q1 net cash flow from operating activities",
+      "formula_id": "reported",
+      "inputs": {
+        "raw_value": -1486.67715505,
+        "evidence_id": "EV-000024"
+      },
+      "computed_by": "app.tools.finance",
+      "rounding": {
+        "mode": "half_up",
+        "decimals": 2
+      },
+      "assumption_ids": []
+    },
+    {
+      "figure_id": "FIG-RD-INTENSITY-Q1-2026",
+      "metric": "rd_to_revenue_q1_2026",
+      "value": 50.03,
+      "display": "50.03%",
+      "unit": "%",
+      "period": "2026Q1",
+      "formula": "Reported 2026Q1 R&D investment as % of revenue",
+      "formula_id": "reported",
+      "inputs": {
+        "raw_value": 50.03,
+        "evidence_id": "EV-000025"
+      },
+      "computed_by": "app.tools.finance",
+      "rounding": {
+        "mode": "half_up",
+        "decimals": 2
+      },
+      "assumption_ids": []
+    },
+    {
+      "figure_id": "FIG-REV-H1-2026",
+      "metric": "revenue_h1_2026",
+      "value": 1736.31,
+      "display": "1,736.31 百万元",
+      "unit": "CNY_m",
+      "period": "2026H1",
+      "formula": "Reported 2026H1 revenue",
+      "formula_id": "reported",
+      "inputs": {
+        "raw_value": 1736.30906625,
+        "evidence_id": "EV-000026"
+      },
+      "computed_by": "app.tools.finance",
+      "rounding": {
+        "mode": "half_up",
+        "decimals": 2
+      },
+      "assumption_ids": []
+    },
+    {
+      "figure_id": "FIG-REV-GROWTH-H1-2026",
+      "metric": "revenue_yoy_h1_2026",
+      "value": 147.42,
+      "display": "147.42%",
+      "unit": "%",
+      "period": "2026H1",
+      "formula": "Reported 2026H1 revenue YoY growth",
+      "formula_id": "reported",
+      "inputs": {
+        "raw_value": 147.42,
+        "evidence_id": "EV-000026"
+      },
+      "computed_by": "app.tools.finance",
+      "rounding": {
+        "mode": "half_up",
+        "decimals": 2
+      },
+      "assumption_ids": []
+    },
+    {
+      "figure_id": "FIG-NETLOSS-H1-2026",
+      "metric": "net_profit_attributable_h1_2026",
+      "value": -11.56,
+      "display": "-11.56 百万元",
+      "unit": "CNY_m",
+      "period": "2026H1",
+      "formula": "Reported 2026H1 net profit attributable to shareholders",
+      "formula_id": "reported",
+      "inputs": {
+        "raw_value": -11.56309544,
+        "evidence_id": "EV-000027"
+      },
+      "computed_by": "app.tools.finance",
+      "rounding": {
+        "mode": "half_up",
+        "decimals": 2
+      },
+      "assumption_ids": []
+    },
+    {
+      "figure_id": "FIG-NETLOSS-DEDUCT-H1-2026",
+      "metric": "net_profit_deducted_h1_2026",
+      "value": -150.82,
+      "display": "-150.82 百万元",
+      "unit": "CNY_m",
+      "period": "2026H1",
+      "formula": "Reported 2026H1 net profit excluding non-recurring items",
+      "formula_id": "reported",
+      "inputs": {
+        "raw_value": -150.82180029,
+        "evidence_id": "EV-000028"
+      },
+      "computed_by": "app.tools.finance",
+      "rounding": {
+        "mode": "half_up",
+        "decimals": 2
+      },
+      "assumption_ids": []
+    },
+    {
+      "figure_id": "FIG-GM-H1-2026",
+      "metric": "gross_margin_h1_2026",
+      "value": 56.95,
+      "display": "56.95%",
+      "unit": "%",
+      "period": "2026H1",
+      "formula": "Reported 2026H1 overall gross margin",
+      "formula_id": "reported",
+      "inputs": {
+        "raw_value": 56.95,
+        "evidence_id": "EV-000029"
+      },
+      "computed_by": "app.tools.finance",
+      "rounding": {
+        "mode": "half_up",
+        "decimals": 2
+      },
+      "assumption_ids": []
+    },
+    {
+      "figure_id": "FIG-OCF-H1-2026",
+      "metric": "operating_cash_flow_h1_2026",
+      "value": -2168.99,
+      "display": "-2,168.99 百万元",
+      "unit": "CNY_m",
+      "period": "2026H1",
+      "formula": "Reported 2026H1 net cash flow from operating activities",
+      "formula_id": "reported",
+      "inputs": {
+        "raw_value": -2168.98679601,
+        "evidence_id": "EV-000030"
+      },
+      "computed_by": "app.tools.finance",
+      "rounding": {
+        "mode": "half_up",
+        "decimals": 2
+      },
+      "assumption_ids": []
+    },
+    {
+      "figure_id": "FIG-INVENTORY-H1-2026",
+      "metric": "inventory_h1_2026",
+      "value": 3549.7,
+      "display": "3,549.70 百万元",
+      "unit": "CNY_m",
+      "period": "2026H1",
+      "formula": "Reported inventory at end-2026H1",
+      "formula_id": "reported",
+      "inputs": {
+        "raw_value": 3549.703,
+        "evidence_id": "EV-000031"
+      },
+      "computed_by": "app.tools.finance",
+      "rounding": {
+        "mode": "half_up",
+        "decimals": 2
+      },
+      "assumption_ids": []
+    },
+    {
+      "figure_id": "FIG-INVENTORY-RATIO-H1-2026",
+      "metric": "inventory_to_assets_h1_2026",
+      "value": 20.97,
+      "display": "20.97%",
+      "unit": "%",
+      "period": "2026H1",
+      "formula": "Reported inventory as % of total assets at end-2026H1",
+      "formula_id": "reported",
+      "inputs": {
+        "raw_value": 20.97,
+        "evidence_id": "EV-000031"
+      },
+      "computed_by": "app.tools.finance",
+      "rounding": {
+        "mode": "half_up",
+        "decimals": 2
+      },
+      "assumption_ids": []
+    },
+    {
+      "figure_id": "FIG-RD-INTENSITY-H1-2026",
+      "metric": "rd_to_revenue_h1_2026",
+      "value": 44.3,
+      "display": "44.30%",
+      "unit": "%",
+      "period": "2026H1",
+      "formula": "Reported 2026H1 R&D investment as % of revenue",
+      "formula_id": "reported",
+      "inputs": {
+        "raw_value": 44.3,
+        "evidence_id": "EV-000032"
+      },
+      "computed_by": "app.tools.finance",
+      "rounding": {
+        "mode": "half_up",
+        "decimals": 2
+      },
+      "assumption_ids": []
+    },
+    {
+      "figure_id": "FIG-ADJ-NETPROFIT-H1-2026",
+      "metric": "net_profit_excluding_sbc_h1_2026",
+      "value": 83.53,
+      "display": "83.53 百万元",
+      "unit": "CNY_m",
+      "period": "2026H1",
+      "formula": "Company-disclosed 2026H1 net profit excluding share-based payment effects",
+      "formula_id": "reported",
+      "inputs": {
+        "raw_value": 83.53164186,
+        "evidence_id": "EV-000033"
+      },
+      "computed_by": "app.tools.finance",
+      "rounding": {
+        "mode": "half_up",
+        "decimals": 2
+      },
+      "assumption_ids": []
+    },
+    {
+      "figure_id": "FIG-GOVTSUBSIDY-H1-2026",
+      "metric": "government_subsidy_h1_2026",
+      "value": 88.23,
+      "display": "88.23 百万元",
+      "unit": "CNY_m",
+      "period": "2026H1",
+      "formula": "Reported 2026H1 government grants included in profit or loss",
+      "formula_id": "reported",
+      "inputs": {
+        "raw_value": 88.23130325,
+        "evidence_id": "EV-000034"
+      },
+      "computed_by": "app.tools.finance",
+      "rounding": {
+        "mode": "half_up",
+        "decimals": 2
+      },
+      "assumption_ids": []
+    },
+    {
+      "figure_id": "FIG-IPO-PRICE",
+      "metric": "ipo_issue_price",
+      "value": 114.28,
+      "display": "¥114.28",
+      "unit": "CNY_per_share",
+      "period": "2025-12-05",
+      "formula": "Reported IPO issue price",
+      "formula_id": "reported",
+      "inputs": {
+        "raw_value": 114.28,
+        "evidence_id": "EV-000040"
+      },
+      "computed_by": "app.tools.finance",
+      "rounding": {
+        "mode": "half_up",
+        "decimals": 2
+      },
+      "assumption_ids": []
+    },
+    {
+      "figure_id": "FIG-MARKETCAP-2026-09-30",
+      "metric": "market_cap_2026_09_30",
+      "value": 185163.0,
+      "display": "185,163.00 百万元",
+      "unit": "CNY_m",
+      "period": "2026-09-30",
+      "formula": "Media-reported market capitalisation at 2026-09-30 close (1,851.63亿元)",
+      "formula_id": "reported",
+      "inputs": {
+        "raw_value": 185163.0,
+        "evidence_id": "EV-000043"
+      },
+      "computed_by": "app.tools.finance",
+      "rounding": {
+        "mode": "half_up",
+        "decimals": 2
+      },
+      "assumption_ids": []
+    },
+    {
+      "figure_id": "FIG-WACC-BEAR",
+      "metric": "illustrative_wacc_bear",
+      "value": 11.5,
+      "display": "11.5%",
+      "unit": "%",
+      "period": "illustrative scenario input",
+      "formula": "Explicit illustrative WACC input (assumption, not a statistical estimate)",
+      "formula_id": "reported",
+      "inputs": {
+        "raw_value": 11.5
+      },
+      "computed_by": "app.tools.finance",
+      "rounding": {
+        "mode": "half_up",
+        "decimals": 1
+      },
+      "assumption_ids": [
+        "ASM-02"
+      ]
+    },
+    {
+      "figure_id": "FIG-G-BEAR",
+      "metric": "illustrative_terminal_growth_bear",
+      "value": 2.0,
+      "display": "2.0%",
+      "unit": "%",
+      "period": "illustrative scenario input",
+      "formula": "Explicit illustrative terminal-growth input (assumption, not a statistical estimate)",
+      "formula_id": "reported",
+      "inputs": {
+        "raw_value": 2.0
+      },
+      "computed_by": "app.tools.finance",
+      "rounding": {
+        "mode": "half_up",
+        "decimals": 1
+      },
+      "assumption_ids": [
+        "ASM-02"
+      ]
+    },
+    {
+      "figure_id": "FIG-FCF-BEAR-Y1",
+      "metric": "illustrative_fcf_bear_year1",
+      "value": 80.0,
+      "display": "80.0 百万元",
+      "unit": "CNY_m",
+      "period": "illustrative forecast year 1",
+      "formula": "Explicit illustrative forecast-period FCF input (assumption, not a statistical estimate)",
+      "formula_id": "reported",
+      "inputs": {
+        "raw_value": 80.0
+      },
+      "computed_by": "app.tools.finance",
+      "rounding": {
+        "mode": "half_up",
+        "decimals": 1
+      },
+      "assumption_ids": [
+        "ASM-01"
+      ]
+    },
+    {
+      "figure_id": "FIG-FCF-BEAR-Y2",
+      "metric": "illustrative_fcf_bear_year2",
+      "value": 200.0,
+      "display": "200.0 百万元",
+      "unit": "CNY_m",
+      "period": "illustrative forecast year 2",
+      "formula": "Explicit illustrative forecast-period FCF input (assumption, not a statistical estimate)",
+      "formula_id": "reported",
+      "inputs": {
+        "raw_value": 200.0
+      },
+      "computed_by": "app.tools.finance",
+      "rounding": {
+        "mode": "half_up",
+        "decimals": 1
+      },
+      "assumption_ids": [
+        "ASM-01"
+      ]
+    },
+    {
+      "figure_id": "FIG-FCF-BEAR-Y3",
+      "metric": "illustrative_fcf_bear_year3",
+      "value": 400.0,
+      "display": "400.0 百万元",
+      "unit": "CNY_m",
+      "period": "illustrative forecast year 3",
+      "formula": "Explicit illustrative forecast-period FCF input (assumption, not a statistical estimate)",
+      "formula_id": "reported",
+      "inputs": {
+        "raw_value": 400.0
+      },
+      "computed_by": "app.tools.finance",
+      "rounding": {
+        "mode": "half_up",
+        "decimals": 1
+      },
+      "assumption_ids": [
+        "ASM-01"
+      ]
+    },
+    {
+      "figure_id": "FIG-FCF-BEAR-Y4",
+      "metric": "illustrative_fcf_bear_year4",
+      "value": 700.0,
+      "display": "700.0 百万元",
+      "unit": "CNY_m",
+      "period": "illustrative forecast year 4",
+      "formula": "Explicit illustrative forecast-period FCF input (assumption, not a statistical estimate)",
+      "formula_id": "reported",
+      "inputs": {
+        "raw_value": 700.0
+      },
+      "computed_by": "app.tools.finance",
+      "rounding": {
+        "mode": "half_up",
+        "decimals": 1
+      },
+      "assumption_ids": [
+        "ASM-01"
+      ]
+    },
+    {
+      "figure_id": "FIG-FCF-BEAR-Y5",
+      "metric": "illustrative_fcf_bear_year5",
+      "value": 1100.0,
+      "display": "1,100.0 百万元",
+      "unit": "CNY_m",
+      "period": "illustrative forecast year 5",
+      "formula": "Explicit illustrative forecast-period FCF input (assumption, not a statistical estimate)",
+      "formula_id": "reported",
+      "inputs": {
+        "raw_value": 1100.0
+      },
+      "computed_by": "app.tools.finance",
+      "rounding": {
+        "mode": "half_up",
+        "decimals": 1
+      },
+      "assumption_ids": [
+        "ASM-01"
+      ]
+    },
+    {
+      "figure_id": "FIG-WACC-BASE",
+      "metric": "illustrative_wacc_base",
+      "value": 10.0,
+      "display": "10.0%",
+      "unit": "%",
+      "period": "illustrative scenario input",
+      "formula": "Explicit illustrative WACC input (assumption, not a statistical estimate)",
+      "formula_id": "reported",
+      "inputs": {
+        "raw_value": 10.0
+      },
+      "computed_by": "app.tools.finance",
+      "rounding": {
+        "mode": "half_up",
+        "decimals": 1
+      },
+      "assumption_ids": [
+        "ASM-02"
+      ]
+    },
+    {
+      "figure_id": "FIG-G-BASE",
+      "metric": "illustrative_terminal_growth_base",
+      "value": 3.0,
+      "display": "3.0%",
+      "unit": "%",
+      "period": "illustrative scenario input",
+      "formula": "Explicit illustrative terminal-growth input (assumption, not a statistical estimate)",
+      "formula_id": "reported",
+      "inputs": {
+        "raw_value": 3.0
+      },
+      "computed_by": "app.tools.finance",
+      "rounding": {
+        "mode": "half_up",
+        "decimals": 1
+      },
+      "assumption_ids": [
+        "ASM-02"
+      ]
+    },
+    {
+      "figure_id": "FIG-FCF-BASE-Y1",
+      "metric": "illustrative_fcf_base_year1",
+      "value": 300.0,
+      "display": "300.0 百万元",
+      "unit": "CNY_m",
+      "period": "illustrative forecast year 1",
+      "formula": "Explicit illustrative forecast-period FCF input (assumption, not a statistical estimate)",
+      "formula_id": "reported",
+      "inputs": {
+        "raw_value": 300.0
+      },
+      "computed_by": "app.tools.finance",
+      "rounding": {
+        "mode": "half_up",
+        "decimals": 1
+      },
+      "assumption_ids": [
+        "ASM-01"
+      ]
+    },
+    {
+      "figure_id": "FIG-FCF-BASE-Y2",
+      "metric": "illustrative_fcf_base_year2",
+      "value": 800.0,
+      "display": "800.0 百万元",
+      "unit": "CNY_m",
+      "period": "illustrative forecast year 2",
+      "formula": "Explicit illustrative forecast-period FCF input (assumption, not a statistical estimate)",
+      "formula_id": "reported",
+      "inputs": {
+        "raw_value": 800.0
+      },
+      "computed_by": "app.tools.finance",
+      "rounding": {
+        "mode": "half_up",
+        "decimals": 1
+      },
+      "assumption_ids": [
+        "ASM-01"
+      ]
+    },
+    {
+      "figure_id": "FIG-FCF-BASE-Y3",
+      "metric": "illustrative_fcf_base_year3",
+      "value": 1500.0,
+      "display": "1,500.0 百万元",
+      "unit": "CNY_m",
+      "period": "illustrative forecast year 3",
+      "formula": "Explicit illustrative forecast-period FCF input (assumption, not a statistical estimate)",
+      "formula_id": "reported",
+      "inputs": {
+        "raw_value": 1500.0
+      },
+      "computed_by": "app.tools.finance",
+      "rounding": {
+        "mode": "half_up",
+        "decimals": 1
+      },
+      "assumption_ids": [
+        "ASM-01"
+      ]
+    },
+    {
+      "figure_id": "FIG-FCF-BASE-Y4",
+      "metric": "illustrative_fcf_base_year4",
+      "value": 2400.0,
+      "display": "2,400.0 百万元",
+      "unit": "CNY_m",
+      "period": "illustrative forecast year 4",
+      "formula": "Explicit illustrative forecast-period FCF input (assumption, not a statistical estimate)",
+      "formula_id": "reported",
+      "inputs": {
+        "raw_value": 2400.0
+      },
+      "computed_by": "app.tools.finance",
+      "rounding": {
+        "mode": "half_up",
+        "decimals": 1
+      },
+      "assumption_ids": [
+        "ASM-01"
+      ]
+    },
+    {
+      "figure_id": "FIG-FCF-BASE-Y5",
+      "metric": "illustrative_fcf_base_year5",
+      "value": 3600.0,
+      "display": "3,600.0 百万元",
+      "unit": "CNY_m",
+      "period": "illustrative forecast year 5",
+      "formula": "Explicit illustrative forecast-period FCF input (assumption, not a statistical estimate)",
+      "formula_id": "reported",
+      "inputs": {
+        "raw_value": 3600.0
+      },
+      "computed_by": "app.tools.finance",
+      "rounding": {
+        "mode": "half_up",
+        "decimals": 1
+      },
+      "assumption_ids": [
+        "ASM-01"
+      ]
+    },
+    {
+      "figure_id": "FIG-WACC-BULL",
+      "metric": "illustrative_wacc_bull",
+      "value": 8.8,
+      "display": "8.8%",
+      "unit": "%",
+      "period": "illustrative scenario input",
+      "formula": "Explicit illustrative WACC input (assumption, not a statistical estimate)",
+      "formula_id": "reported",
+      "inputs": {
+        "raw_value": 8.8
+      },
+      "computed_by": "app.tools.finance",
+      "rounding": {
+        "mode": "half_up",
+        "decimals": 1
+      },
+      "assumption_ids": [
+        "ASM-02"
+      ]
+    },
+    {
+      "figure_id": "FIG-G-BULL",
+      "metric": "illustrative_terminal_growth_bull",
+      "value": 3.5,
+      "display": "3.5%",
+      "unit": "%",
+      "period": "illustrative scenario input",
+      "formula": "Explicit illustrative terminal-growth input (assumption, not a statistical estimate)",
+      "formula_id": "reported",
+      "inputs": {
+        "raw_value": 3.5
+      },
+      "computed_by": "app.tools.finance",
+      "rounding": {
+        "mode": "half_up",
+        "decimals": 1
+      },
+      "assumption_ids": [
+        "ASM-02"
+      ]
+    },
+    {
+      "figure_id": "FIG-FCF-BULL-Y1",
+      "metric": "illustrative_fcf_bull_year1",
+      "value": 600.0,
+      "display": "600.0 百万元",
+      "unit": "CNY_m",
+      "period": "illustrative forecast year 1",
+      "formula": "Explicit illustrative forecast-period FCF input (assumption, not a statistical estimate)",
+      "formula_id": "reported",
+      "inputs": {
+        "raw_value": 600.0
+      },
+      "computed_by": "app.tools.finance",
+      "rounding": {
+        "mode": "half_up",
+        "decimals": 1
+      },
+      "assumption_ids": [
+        "ASM-01"
+      ]
+    },
+    {
+      "figure_id": "FIG-FCF-BULL-Y2",
+      "metric": "illustrative_fcf_bull_year2",
+      "value": 1500.0,
+      "display": "1,500.0 百万元",
+      "unit": "CNY_m",
+      "period": "illustrative forecast year 2",
+      "formula": "Explicit illustrative forecast-period FCF input (assumption, not a statistical estimate)",
+      "formula_id": "reported",
+      "inputs": {
+        "raw_value": 1500.0
+      },
+      "computed_by": "app.tools.finance",
+      "rounding": {
+        "mode": "half_up",
+        "decimals": 1
+      },
+      "assumption_ids": [
+        "ASM-01"
+      ]
+    },
+    {
+      "figure_id": "FIG-FCF-BULL-Y3",
+      "metric": "illustrative_fcf_bull_year3",
+      "value": 3000.0,
+      "display": "3,000.0 百万元",
+      "unit": "CNY_m",
+      "period": "illustrative forecast year 3",
+      "formula": "Explicit illustrative forecast-period FCF input (assumption, not a statistical estimate)",
+      "formula_id": "reported",
+      "inputs": {
+        "raw_value": 3000.0
+      },
+      "computed_by": "app.tools.finance",
+      "rounding": {
+        "mode": "half_up",
+        "decimals": 1
+      },
+      "assumption_ids": [
+        "ASM-01"
+      ]
+    },
+    {
+      "figure_id": "FIG-FCF-BULL-Y4",
+      "metric": "illustrative_fcf_bull_year4",
+      "value": 5000.0,
+      "display": "5,000.0 百万元",
+      "unit": "CNY_m",
+      "period": "illustrative forecast year 4",
+      "formula": "Explicit illustrative forecast-period FCF input (assumption, not a statistical estimate)",
+      "formula_id": "reported",
+      "inputs": {
+        "raw_value": 5000.0
+      },
+      "computed_by": "app.tools.finance",
+      "rounding": {
+        "mode": "half_up",
+        "decimals": 1
+      },
+      "assumption_ids": [
+        "ASM-01"
+      ]
+    },
+    {
+      "figure_id": "FIG-FCF-BULL-Y5",
+      "metric": "illustrative_fcf_bull_year5",
+      "value": 7500.0,
+      "display": "7,500.0 百万元",
+      "unit": "CNY_m",
+      "period": "illustrative forecast year 5",
+      "formula": "Explicit illustrative forecast-period FCF input (assumption, not a statistical estimate)",
+      "formula_id": "reported",
+      "inputs": {
+        "raw_value": 7500.0
+      },
+      "computed_by": "app.tools.finance",
+      "rounding": {
+        "mode": "half_up",
+        "decimals": 1
+      },
+      "assumption_ids": [
+        "ASM-01"
+      ]
+    },
+    {
+      "figure_id": "FIG-MKTCAP-PER-SHARE-2026-09-30",
+      "metric": "implied_market_cap_per_share",
+      "value": 393.94,
+      "display": "¥393.94",
+      "unit": "CNY_per_share",
+      "period": "2026-09-30",
+      "formula": "Reported market capitalization divided by reported total shares (indicative context only, not a valuation target)",
+      "formula_id": "ratio",
+      "inputs": {
+        "numerator": 185163.0,
+        "denominator": 470.028217,
+        "scale": 1.0
+      },
+      "computed_by": "app.tools.finance",
+      "rounding": {
+        "mode": "half_up",
+        "decimals": 2
+      },
+      "assumption_ids": [
+        "ASM-03"
+      ]
+    },
+    {
+      "figure_id": "FIG-TP-VS-MKTCAP-GAP",
+      "metric": "illustrative_target_vs_marketcap_gap_pct",
+      "value": 73.7,
+      "display": "73.70%",
+      "unit": "%",
+      "period": "illustrative comparison",
+      "formula": "Absolute gap between illustrative target price and market-implied per-share value, as % of the larger value (disclosure only, not a recommendation)",
+      "formula_id": "difference",
+      "inputs": {
+        "a": 393.9401791275863,
+        "b": 103.62293782175207,
+        "scale": 0.253845647888617
+      },
+      "computed_by": "app.tools.finance",
+      "rounding": {
+        "mode": "half_up",
+        "decimals": 2
+      },
+      "assumption_ids": [
+        "ASM-03"
+      ]
+    },
+    {
+      "figure_id": "FIG-WEIGHT-BEAR",
+      "metric": "illustrative_scenario_weight_bear",
+      "value": 25.0,
+      "display": "25.0%",
+      "unit": "%",
+      "period": "illustrative target-price weight",
+      "formula": "Explicit illustrative scenario weight (assumption, not a statistical estimate)",
+      "formula_id": "reported",
+      "inputs": {
+        "raw_value": 25.0
+      },
+      "computed_by": "app.tools.finance",
+      "rounding": {
+        "mode": "half_up",
+        "decimals": 1
+      },
+      "assumption_ids": [
+        "ASM-02"
+      ]
+    },
+    {
+      "figure_id": "FIG-WEIGHT-BASE",
+      "metric": "illustrative_scenario_weight_base",
+      "value": 50.0,
+      "display": "50.0%",
+      "unit": "%",
+      "period": "illustrative target-price weight",
+      "formula": "Explicit illustrative scenario weight (assumption, not a statistical estimate)",
+      "formula_id": "reported",
+      "inputs": {
+        "raw_value": 50.0
+      },
+      "computed_by": "app.tools.finance",
+      "rounding": {
+        "mode": "half_up",
+        "decimals": 1
+      },
+      "assumption_ids": [
+        "ASM-02"
+      ]
+    },
+    {
+      "figure_id": "FIG-WEIGHT-BULL",
+      "metric": "illustrative_scenario_weight_bull",
+      "value": 25.0,
+      "display": "25.0%",
+      "unit": "%",
+      "period": "illustrative target-price weight",
+      "formula": "Explicit illustrative scenario weight (assumption, not a statistical estimate)",
+      "formula_id": "reported",
+      "inputs": {
+        "raw_value": 25.0
+      },
+      "computed_by": "app.tools.finance",
+      "rounding": {
+        "mode": "half_up",
+        "decimals": 1
+      },
+      "assumption_ids": [
+        "ASM-02"
+      ]
+    },
+    {
+      "figure_id": "FIG-BVPS-FY2025",
+      "metric": "book_value_per_share",
+      "value": 24.38,
+      "display": "¥24.38",
+      "unit": "CNY_per_share",
+      "period": "FY2025",
+      "formula": "Reported equity attributable to shareholders divided by reported total shares (book value per share, illustrative scale reference only)",
+      "formula_id": "ratio",
+      "inputs": {
+        "numerator": 11459.01426038,
+        "denominator": 470.028217,
+        "scale": 1.0
+      },
+      "computed_by": "app.tools.finance",
+      "rounding": {
+        "mode": "half_up",
+        "decimals": 2
+      },
+      "assumption_ids": [
+        "ASM-03"
+      ]
+    },
+    {
+      "figure_id": "FIG-BVPS-TO-TARGET-PCT",
+      "metric": "book_value_per_share_to_target_pct",
+      "value": 23.5,
+      "display": "23.5%",
+      "unit": "%",
+      "period": "illustrative comparison",
+      "formula": "Reported book value per share as % of illustrative target price (scale reference only, not a valuation adjustment)",
+      "formula_id": "ratio",
+      "inputs": {
+        "numerator": 24.37941775818961,
+        "denominator": 103.62293782175207,
+        "scale": 100.0
+      },
+      "computed_by": "app.tools.finance",
+      "rounding": {
+        "mode": "half_up",
+        "decimals": 1
+      },
+      "assumption_ids": [
+        "ASM-03"
+      ]
+    },
+    {
+      "figure_id": "FIG-SENS-WACC-LOW",
+      "metric": "sensitivity_axis_wacc_low",
+      "value": 9.0,
+      "display": "9.0%",
+      "unit": "%",
+      "period": "illustrative sensitivity grid axis",
+      "formula": "Explicit illustrative sensitivity-grid WACC input (assumption, not a statistical estimate)",
+      "formula_id": "reported",
+      "inputs": {
+        "raw_value": 9.0
+      },
+      "computed_by": "app.tools.finance",
+      "rounding": {
+        "mode": "half_up",
+        "decimals": 1
+      },
+      "assumption_ids": [
+        "ASM-02"
+      ]
+    },
+    {
+      "figure_id": "FIG-SENS-WACC-BASE",
+      "metric": "sensitivity_axis_wacc_base",
+      "value": 10.0,
+      "display": "10.0%",
+      "unit": "%",
+      "period": "illustrative sensitivity grid axis",
+      "formula": "Explicit illustrative sensitivity-grid WACC input (assumption, not a statistical estimate)",
+      "formula_id": "reported",
+      "inputs": {
+        "raw_value": 10.0
+      },
+      "computed_by": "app.tools.finance",
+      "rounding": {
+        "mode": "half_up",
+        "decimals": 1
+      },
+      "assumption_ids": [
+        "ASM-02"
+      ]
+    },
+    {
+      "figure_id": "FIG-SENS-WACC-HIGH",
+      "metric": "sensitivity_axis_wacc_high",
+      "value": 11.0,
+      "display": "11.0%",
+      "unit": "%",
+      "period": "illustrative sensitivity grid axis",
+      "formula": "Explicit illustrative sensitivity-grid WACC input (assumption, not a statistical estimate)",
+      "formula_id": "reported",
+      "inputs": {
+        "raw_value": 11.0
+      },
+      "computed_by": "app.tools.finance",
+      "rounding": {
+        "mode": "half_up",
+        "decimals": 1
+      },
+      "assumption_ids": [
+        "ASM-02"
+      ]
+    },
+    {
+      "figure_id": "FIG-SENS-G-LOW",
+      "metric": "sensitivity_axis_g_low",
+      "value": 2.0,
+      "display": "2.0%",
+      "unit": "%",
+      "period": "illustrative sensitivity grid axis",
+      "formula": "Explicit illustrative sensitivity-grid G input (assumption, not a statistical estimate)",
+      "formula_id": "reported",
+      "inputs": {
+        "raw_value": 2.0
+      },
+      "computed_by": "app.tools.finance",
+      "rounding": {
+        "mode": "half_up",
+        "decimals": 1
+      },
+      "assumption_ids": [
+        "ASM-02"
+      ]
+    },
+    {
+      "figure_id": "FIG-SENS-G-BASE",
+      "metric": "sensitivity_axis_g_base",
+      "value": 3.0,
+      "display": "3.0%",
+      "unit": "%",
+      "period": "illustrative sensitivity grid axis",
+      "formula": "Explicit illustrative sensitivity-grid G input (assumption, not a statistical estimate)",
+      "formula_id": "reported",
+      "inputs": {
+        "raw_value": 3.0
+      },
+      "computed_by": "app.tools.finance",
+      "rounding": {
+        "mode": "half_up",
+        "decimals": 1
+      },
+      "assumption_ids": [
+        "ASM-02"
+      ]
+    },
+    {
+      "figure_id": "FIG-SENS-G-HIGH",
+      "metric": "sensitivity_axis_g_high",
+      "value": 4.0,
+      "display": "4.0%",
+      "unit": "%",
+      "period": "illustrative sensitivity grid axis",
+      "formula": "Explicit illustrative sensitivity-grid G input (assumption, not a statistical estimate)",
+      "formula_id": "reported",
+      "inputs": {
+        "raw_value": 4.0
+      },
+      "computed_by": "app.tools.finance",
+      "rounding": {
+        "mode": "half_up",
+        "decimals": 1
+      },
+      "assumption_ids": [
+        "ASM-02"
+      ]
+    },
+    {
+      "figure_id": "FIG-SENS-W0-G0",
+      "metric": "dcf_sensitivity_value_per_share",
+      "value": 85.61,
+      "display": "¥85.61",
+      "unit": "CNY_per_share",
+      "period": "12-month",
+      "formula": "Base-case FCF sensitivity: WACC 0.0900, terminal growth 0.0200 (illustrative)",
+      "formula_id": "sensitivity_per_share",
+      "inputs": {
+        "fcf_forecast": [
+          300.0,
+          800.0,
+          1500.0,
+          2400.0,
+          3600.0
+        ],
+        "wacc": 0.09,
+        "terminal_growth": 0.02,
+        "net_cash": 0.0,
+        "shares": 470.028217
+      },
+      "computed_by": "app.tools.finance",
+      "rounding": {
+        "mode": "half_up",
+        "decimals": 2
+      },
+      "assumption_ids": [
+        "ASM-01",
+        "ASM-02"
+      ]
+    },
+    {
+      "figure_id": "FIG-SENS-W0-G1",
+      "metric": "dcf_sensitivity_value_per_share",
+      "value": 98.53,
+      "display": "¥98.53",
+      "unit": "CNY_per_share",
+      "period": "12-month",
+      "formula": "Base-case FCF sensitivity: WACC 0.0900, terminal growth 0.0300 (illustrative)",
+      "formula_id": "sensitivity_per_share",
+      "inputs": {
+        "fcf_forecast": [
+          300.0,
+          800.0,
+          1500.0,
+          2400.0,
+          3600.0
+        ],
+        "wacc": 0.09,
+        "terminal_growth": 0.03,
+        "net_cash": 0.0,
+        "shares": 470.028217
+      },
+      "computed_by": "app.tools.finance",
+      "rounding": {
+        "mode": "half_up",
+        "decimals": 2
+      },
+      "assumption_ids": [
+        "ASM-01",
+        "ASM-02"
+      ]
+    },
+    {
+      "figure_id": "FIG-SENS-W0-G2",
+      "metric": "dcf_sensitivity_value_per_share",
+      "value": 116.62,
+      "display": "¥116.62",
+      "unit": "CNY_per_share",
+      "period": "12-month",
+      "formula": "Base-case FCF sensitivity: WACC 0.0900, terminal growth 0.0400 (illustrative)",
+      "formula_id": "sensitivity_per_share",
+      "inputs": {
+        "fcf_forecast": [
+          300.0,
+          800.0,
+          1500.0,
+          2400.0,
+          3600.0
+        ],
+        "wacc": 0.09,
+        "terminal_growth": 0.04,
+        "net_cash": 0.0,
+        "shares": 470.028217
+      },
+      "computed_by": "app.tools.finance",
+      "rounding": {
+        "mode": "half_up",
+        "decimals": 2
+      },
+      "assumption_ids": [
+        "ASM-01",
+        "ASM-02"
+      ]
+    },
+    {
+      "figure_id": "FIG-SENS-W1-G0",
+      "metric": "dcf_sensitivity_value_per_share",
+      "value": 73.26,
+      "display": "¥73.26",
+      "unit": "CNY_per_share",
+      "period": "12-month",
+      "formula": "Base-case FCF sensitivity: WACC 0.1000, terminal growth 0.0200 (illustrative)",
+      "formula_id": "sensitivity_per_share",
+      "inputs": {
+        "fcf_forecast": [
+          300.0,
+          800.0,
+          1500.0,
+          2400.0,
+          3600.0
+        ],
+        "wacc": 0.1,
+        "terminal_growth": 0.02,
+        "net_cash": 0.0,
+        "shares": 470.028217
+      },
+      "computed_by": "app.tools.finance",
+      "rounding": {
+        "mode": "half_up",
+        "decimals": 2
+      },
+      "assumption_ids": [
+        "ASM-01",
+        "ASM-02"
+      ]
+    },
+    {
+      "figure_id": "FIG-SENS-W1-G1",
+      "metric": "dcf_sensitivity_value_per_share",
+      "value": 82.6,
+      "display": "¥82.60",
+      "unit": "CNY_per_share",
+      "period": "12-month",
+      "formula": "Base-case FCF sensitivity: WACC 0.1000, terminal growth 0.0300 (illustrative)",
+      "formula_id": "sensitivity_per_share",
+      "inputs": {
+        "fcf_forecast": [
+          300.0,
+          800.0,
+          1500.0,
+          2400.0,
+          3600.0
+        ],
+        "wacc": 0.1,
+        "terminal_growth": 0.03,
+        "net_cash": 0.0,
+        "shares": 470.028217
+      },
+      "computed_by": "app.tools.finance",
+      "rounding": {
+        "mode": "half_up",
+        "decimals": 2
+      },
+      "assumption_ids": [
+        "ASM-01",
+        "ASM-02"
+      ]
+    },
+    {
+      "figure_id": "FIG-SENS-W1-G2",
+      "metric": "dcf_sensitivity_value_per_share",
+      "value": 95.06,
+      "display": "¥95.06",
+      "unit": "CNY_per_share",
+      "period": "12-month",
+      "formula": "Base-case FCF sensitivity: WACC 0.1000, terminal growth 0.0400 (illustrative)",
+      "formula_id": "sensitivity_per_share",
+      "inputs": {
+        "fcf_forecast": [
+          300.0,
+          800.0,
+          1500.0,
+          2400.0,
+          3600.0
+        ],
+        "wacc": 0.1,
+        "terminal_growth": 0.04,
+        "net_cash": 0.0,
+        "shares": 470.028217
+      },
+      "computed_by": "app.tools.finance",
+      "rounding": {
+        "mode": "half_up",
+        "decimals": 2
+      },
+      "assumption_ids": [
+        "ASM-01",
+        "ASM-02"
+      ]
+    },
+    {
+      "figure_id": "FIG-SENS-W2-G0",
+      "metric": "dcf_sensitivity_value_per_share",
+      "value": 63.71,
+      "display": "¥63.71",
+      "unit": "CNY_per_share",
+      "period": "12-month",
+      "formula": "Base-case FCF sensitivity: WACC 0.1100, terminal growth 0.0200 (illustrative)",
+      "formula_id": "sensitivity_per_share",
+      "inputs": {
+        "fcf_forecast": [
+          300.0,
+          800.0,
+          1500.0,
+          2400.0,
+          3600.0
+        ],
+        "wacc": 0.11,
+        "terminal_growth": 0.02,
+        "net_cash": 0.0,
+        "shares": 470.028217
+      },
+      "computed_by": "app.tools.finance",
+      "rounding": {
+        "mode": "half_up",
+        "decimals": 2
+      },
+      "assumption_ids": [
+        "ASM-01",
+        "ASM-02"
+      ]
+    },
+    {
+      "figure_id": "FIG-SENS-W2-G1",
+      "metric": "dcf_sensitivity_value_per_share",
+      "value": 70.72,
+      "display": "¥70.72",
+      "unit": "CNY_per_share",
+      "period": "12-month",
+      "formula": "Base-case FCF sensitivity: WACC 0.1100, terminal growth 0.0300 (illustrative)",
+      "formula_id": "sensitivity_per_share",
+      "inputs": {
+        "fcf_forecast": [
+          300.0,
+          800.0,
+          1500.0,
+          2400.0,
+          3600.0
+        ],
+        "wacc": 0.11,
+        "terminal_growth": 0.03,
+        "net_cash": 0.0,
+        "shares": 470.028217
+      },
+      "computed_by": "app.tools.finance",
+      "rounding": {
+        "mode": "half_up",
+        "decimals": 2
+      },
+      "assumption_ids": [
+        "ASM-01",
+        "ASM-02"
+      ]
+    },
+    {
+      "figure_id": "FIG-SENS-W2-G2",
+      "metric": "dcf_sensitivity_value_per_share",
+      "value": 79.73,
+      "display": "¥79.73",
+      "unit": "CNY_per_share",
+      "period": "12-month",
+      "formula": "Base-case FCF sensitivity: WACC 0.1100, terminal growth 0.0400 (illustrative)",
+      "formula_id": "sensitivity_per_share",
+      "inputs": {
+        "fcf_forecast": [
+          300.0,
+          800.0,
+          1500.0,
+          2400.0,
+          3600.0
+        ],
+        "wacc": 0.11,
+        "terminal_growth": 0.04,
+        "net_cash": 0.0,
+        "shares": 470.028217
+      },
+      "computed_by": "app.tools.finance",
+      "rounding": {
+        "mode": "half_up",
+        "decimals": 2
+      },
+      "assumption_ids": [
+        "ASM-01",
+        "ASM-02"
+      ]
+    },
+    {
+      "figure_id": "FIG-DCF-BEAR",
+      "metric": "dcf_value_per_share_bear",
+      "value": 18.01,
+      "display": "¥18.01",
+      "unit": "CNY_per_share",
+      "period": "12-month",
+      "formula": "DCF per share (bear scenario)",
+      "formula_id": "dcf_per_share",
+      "inputs": {
+        "fcf_forecast": [
+          80.0,
+          200.0,
+          400.0,
+          700.0,
+          1100.0
+        ],
+        "wacc": 0.115,
+        "terminal_growth": 0.02,
+        "net_cash": 0.0,
+        "shares": 470.028217
+      },
+      "computed_by": "app.tools.finance",
+      "rounding": {
+        "mode": "half_up",
+        "decimals": 2
+      },
+      "assumption_ids": [
+        "ASM-01",
+        "ASM-02"
+      ]
+    },
+    {
+      "figure_id": "FIG-DCF-BASE",
+      "metric": "dcf_value_per_share_base",
+      "value": 82.6,
+      "display": "¥82.60",
+      "unit": "CNY_per_share",
+      "period": "12-month",
+      "formula": "DCF per share (base scenario)",
+      "formula_id": "dcf_per_share",
+      "inputs": {
+        "fcf_forecast": [
+          300.0,
+          800.0,
+          1500.0,
+          2400.0,
+          3600.0
+        ],
+        "wacc": 0.1,
+        "terminal_growth": 0.03,
+        "net_cash": 0.0,
+        "shares": 470.028217
+      },
+      "computed_by": "app.tools.finance",
+      "rounding": {
+        "mode": "half_up",
+        "decimals": 2
+      },
+      "assumption_ids": [
+        "ASM-01",
+        "ASM-02"
+      ]
+    },
+    {
+      "figure_id": "FIG-DCF-BULL",
+      "metric": "dcf_value_per_share_bull",
+      "value": 231.27,
+      "display": "¥231.27",
+      "unit": "CNY_per_share",
+      "period": "12-month",
+      "formula": "DCF per share (bull scenario)",
+      "formula_id": "dcf_per_share",
+      "inputs": {
+        "fcf_forecast": [
+          600.0,
+          1500.0,
+          3000.0,
+          5000.0,
+          7500.0
+        ],
+        "wacc": 0.088,
+        "terminal_growth": 0.035,
+        "net_cash": 0.0,
+        "shares": 470.028217
+      },
+      "computed_by": "app.tools.finance",
+      "rounding": {
+        "mode": "half_up",
+        "decimals": 2
+      },
+      "assumption_ids": [
+        "ASM-01",
+        "ASM-02"
+      ]
+    },
+    {
+      "figure_id": "FIG-TARGET-PRICE",
+      "metric": "target_price_per_share",
+      "value": 103.62,
+      "display": "¥103.62",
+      "unit": "CNY_per_share",
+      "period": "12-month",
+      "formula": "加权情景 DCF 每股价值（演示性模型输出）",
+      "formula_id": "target_price",
+      "inputs": {
+        "scenario_values": {
+          "bear": 18.010813718345187,
+          "base": 82.60460470965108,
+          "bull": 231.27172814936094
+        },
+        "weights": {
+          "bear": 0.25,
+          "base": 0.5,
+          "bull": 0.25
+        }
+      },
+      "computed_by": "app.tools.finance",
+      "rounding": {
+        "mode": "half_up",
+        "decimals": 2
+      },
+      "assumption_ids": [
+        "ASM-01",
+        "ASM-02",
+        "ASM-03"
+      ],
+      "is_illustrative": true,
+      "rating": null,
+      "method": "加权情景 DCF 每股价值（演示性模型输出，DCF 主导；未使用可比公司倍数）"
+    }
+  ],
+  "target_price": {
+    "figure_id": "FIG-TARGET-PRICE",
+    "metric": "target_price_per_share",
+    "value": 103.62,
+    "display": "¥103.62",
+    "unit": "CNY_per_share",
+    "period": "12-month",
+    "formula": "加权情景 DCF 每股价值（演示性模型输出）",
+    "formula_id": "target_price",
+    "inputs": {
+      "scenario_values": {
+        "bear": 18.010813718345187,
+        "base": 82.60460470965108,
+        "bull": 231.27172814936094
+      },
+      "weights": {
+        "bear": 0.25,
+        "base": 0.5,
+        "bull": 0.25
+      }
+    },
+    "computed_by": "app.tools.finance",
+    "rounding": {
+      "mode": "half_up",
+      "decimals": 2
+    },
+    "assumption_ids": [
+      "ASM-01",
+      "ASM-02",
+      "ASM-03"
+    ],
+    "is_illustrative": true,
+    "rating": null,
+    "method": "加权情景 DCF 每股价值（演示性模型输出，DCF 主导；未使用可比公司倍数）"
+  },
+  "assumptions": [
+    {
+      "assumption_id": "ASM-01",
+      "text": "演示性估算假设：预测期自由现金流路径为直接设定的演示性数值（基准情景 FCF 由 300 百万元逐步增至 3,600 百万元，悲观 80→1,100，乐观 600→7,500），未逐项建模收入增长、毛利率、费用率、资本开支与营运资本等驱动；收入增长、毛利率与费用率改善、资本开支与营运资本占用趋稳仅为方向性驱动说明，不构成公司指引或事实预测。",
+      "basis": "EV-000001（历史公开披露，仅作估算起点）+ 显式估算假设",
+      "is_estimate": true
+    },
+    {
+      "assumption_id": "ASM-02",
+      "text": "演示性估值假设：三情景折现率 WACC 分别为 11.5%（悲观）、10.0%（基准）、8.8%（乐观），永续增长率分别为 2.0%、3.0%、3.5%；目标价按悲观 25%、基准 50%、乐观 25% 的简单规则加权，权重为演示性设定而非统计最优。",
+      "basis": "显式估值假设（演示性）",
+      "is_estimate": true
+    },
+    {
+      "assumption_id": "ASM-03",
+      "text": "简化假设：净现金按 0 处理（未逐项调整现金与有息负债），总股本采用最新披露口径 470,028,217 股（约 470.03 百万股）并假设预测期内不变；未使用可比公司倍数（可比数据不可得，属已知限制）。",
+      "basis": "简化假设（演示性）",
+      "is_estimate": true
+    }
+  ],
+  "tables": [
+    {
+      "table_id": "valuation_scenarios",
+      "title": "情景估值（演示性 DCF，每股）",
+      "columns": [
+        "Scenario",
+        "DCF value per share (illustrative)"
+      ],
+      "rows": [
+        [
+          "Bear",
+          "FIG-DCF-BEAR"
+        ],
+        [
+          "Base",
+          "FIG-DCF-BASE"
+        ],
+        [
+          "Bull",
+          "FIG-DCF-BULL"
+        ],
+        [
+          "Illustrative target price",
+          "FIG-TARGET-PRICE"
+        ]
+      ]
+    },
+    {
+      "table_id": "sensitivity_wacc_g",
+      "title": "敏感性分析：WACC × 永续增长率（演示性 DCF 每股价值）",
+      "columns": [
+        "WACC \\ growth",
+        "growth lower",
+        "growth base",
+        "growth higher"
+      ],
+      "rows": [
+        [
+          "WACC lower",
+          "FIG-SENS-W0-G0",
+          "FIG-SENS-W0-G1",
+          "FIG-SENS-W0-G2"
+        ],
+        [
+          "WACC base",
+          "FIG-SENS-W1-G0",
+          "FIG-SENS-W1-G1",
+          "FIG-SENS-W1-G2"
+        ],
+        [
+          "WACC higher",
+          "FIG-SENS-W2-G0",
+          "FIG-SENS-W2-G1",
+          "FIG-SENS-W2-G2"
+        ]
+      ]
+    },
+    {
+      "table_id": "valuation_weights",
+      "title": "目标价情景权重（演示性假设）",
+      "columns": [
+        "Scenario",
+        "Weight"
+      ],
+      "rows": [
+        [
+          "Bear",
+          "FIG-WEIGHT-BEAR"
+        ],
+        [
+          "Base",
+          "FIG-WEIGHT-BASE"
+        ],
+        [
+          "Bull",
+          "FIG-WEIGHT-BULL"
+        ]
+      ]
+    },
+    {
+      "table_id": "assumption_inputs",
+      "title": "显式估值输入（演示性假设；非公司指引或统计最优）",
+      "columns": [
+        "Scenario",
+        "WACC",
+        "Terminal growth",
+        "Target-price weight",
+        "FCF years 1-5 (CNY_m)"
+      ],
+      "rows": [
+        [
+          "Bear",
+          "FIG-WACC-BEAR",
+          "FIG-G-BEAR",
+          "FIG-WEIGHT-BEAR",
+          "FIG-FCF-BEAR-Y1 ~ FIG-FCF-BEAR-Y5"
+        ],
+        [
+          "Base",
+          "FIG-WACC-BASE",
+          "FIG-G-BASE",
+          "FIG-WEIGHT-BASE",
+          "FIG-FCF-BASE-Y1 ~ FIG-FCF-BASE-Y5"
+        ],
+        [
+          "Bull",
+          "FIG-WACC-BULL",
+          "FIG-G-BULL",
+          "FIG-WEIGHT-BULL",
+          "FIG-FCF-BULL-Y1 ~ FIG-FCF-BULL-Y5"
+        ]
+      ]
+    },
+    {
+      "table_id": "sensitivity_axes",
+      "title": "敏感性网格轴（演示性假设；基于基准情景现金流）",
+      "columns": [
+        "Axis",
+        "Lower",
+        "Base",
+        "Higher"
+      ],
+      "rows": [
+        [
+          "WACC",
+          "FIG-SENS-WACC-LOW",
+          "FIG-SENS-WACC-BASE",
+          "FIG-SENS-WACC-HIGH"
+        ],
+        [
+          "Terminal growth",
+          "FIG-SENS-G-LOW",
+          "FIG-SENS-G-BASE",
+          "FIG-SENS-G-HIGH"
+        ]
+      ]
+    },
+    {
+      "table_id": "reported_figures",
+      "title": "公开披露数据点（工具格式化）",
+      "columns": [
+        "Metric",
+        "Figure",
+        "Period"
+      ],
+      "rows": [
+        [
+          "revenue_fy2025",
+          "FIG-REV-FY2025",
+          "FY2025"
+        ],
+        [
+          "revenue_yoy_fy2025",
+          "FIG-REV-GROWTH-FY2025",
+          "FY2025"
+        ],
+        [
+          "net_profit_attributable_fy2025",
+          "FIG-NETLOSS-FY2025",
+          "FY2025"
+        ],
+        [
+          "net_profit_deducted_fy2025",
+          "FIG-NETLOSS-DEDUCT-FY2025",
+          "FY2025"
+        ],
+        [
+          "rd_to_revenue_fy2025",
+          "FIG-RD-INTENSITY-FY2025",
+          "FY2025"
+        ],
+        [
+          "rd_expense_fy2025",
+          "FIG-RD-EXPENSE-FY2025",
+          "FY2025"
+        ],
+        [
+          "gross_profit_fy2025",
+          "FIG-GROSSPROFIT-FY2025",
+          "FY2025"
+        ],
+        [
+          "gross_margin_fy2025",
+          "FIG-GM-FY2025",
+          "FY2025"
+        ],
+        [
+          "operating_cash_flow_fy2025",
+          "FIG-OCF-FY2025",
+          "FY2025"
+        ],
+        [
+          "total_assets_fy2025",
+          "FIG-TOTALASSETS-FY2025",
+          "FY2025"
+        ],
+        [
+          "equity_attributable_fy2025",
+          "FIG-EQUITY-FY2025",
+          "FY2025"
+        ],
+        [
+          "inventory_fy2025",
+          "FIG-INVENTORY-FY2025",
+          "FY2025"
+        ],
+        [
+          "inventory_to_assets_fy2025",
+          "FIG-INVENTORY-RATIO-FY2025",
+          "FY2025"
+        ],
+        [
+          "top5_customer_share_fy2025",
+          "FIG-TOP5-CUSTOMER-SHARE-FY2025",
+          "FY2025"
+        ],
+        [
+          "net_loss_excluding_sbc_fy2025",
+          "FIG-ADJ-NETLOSS-FY2025",
+          "FY2025"
+        ],
+        [
+          "total_shares_after_ipo",
+          "FIG-SHARES-2025",
+          "2025-12-05"
+        ],
+        [
+          "revenue_q1_2026",
+          "FIG-REV-Q1-2026",
+          "2026Q1"
+        ],
+        [
+          "revenue_yoy_q1_2026",
+          "FIG-REV-GROWTH-Q1-2026",
+          "2026Q1"
+        ],
+        [
+          "net_profit_q1_2026",
+          "FIG-NETPROFIT-Q1-2026",
+          "2026Q1"
+        ],
+        [
+          "net_profit_deducted_q1_2026",
+          "FIG-NETLOSS-DEDUCT-Q1-2026",
+          "2026Q1"
+        ],
+        [
+          "operating_cash_flow_q1_2026",
+          "FIG-OCF-Q1-2026",
+          "2026Q1"
+        ],
+        [
+          "rd_to_revenue_q1_2026",
+          "FIG-RD-INTENSITY-Q1-2026",
+          "2026Q1"
+        ],
+        [
+          "revenue_h1_2026",
+          "FIG-REV-H1-2026",
+          "2026H1"
+        ],
+        [
+          "revenue_yoy_h1_2026",
+          "FIG-REV-GROWTH-H1-2026",
+          "2026H1"
+        ],
+        [
+          "net_profit_attributable_h1_2026",
+          "FIG-NETLOSS-H1-2026",
+          "2026H1"
+        ],
+        [
+          "net_profit_deducted_h1_2026",
+          "FIG-NETLOSS-DEDUCT-H1-2026",
+          "2026H1"
+        ],
+        [
+          "gross_margin_h1_2026",
+          "FIG-GM-H1-2026",
+          "2026H1"
+        ],
+        [
+          "operating_cash_flow_h1_2026",
+          "FIG-OCF-H1-2026",
+          "2026H1"
+        ],
+        [
+          "inventory_h1_2026",
+          "FIG-INVENTORY-H1-2026",
+          "2026H1"
+        ],
+        [
+          "inventory_to_assets_h1_2026",
+          "FIG-INVENTORY-RATIO-H1-2026",
+          "2026H1"
+        ],
+        [
+          "rd_to_revenue_h1_2026",
+          "FIG-RD-INTENSITY-H1-2026",
+          "2026H1"
+        ],
+        [
+          "net_profit_excluding_sbc_h1_2026",
+          "FIG-ADJ-NETPROFIT-H1-2026",
+          "2026H1"
+        ],
+        [
+          "government_subsidy_h1_2026",
+          "FIG-GOVTSUBSIDY-H1-2026",
+          "2026H1"
+        ],
+        [
+          "ipo_issue_price",
+          "FIG-IPO-PRICE",
+          "2025-12-05"
+        ],
+        [
+          "market_cap_2026_09_30",
+          "FIG-MARKETCAP-2026-09-30",
+          "2026-09-30"
+        ]
+      ]
+    }
+  ]
+}

@@ -19,3 +19,6 @@ data/updates/moore_2026q3/manifest.json -text
 
 # P4 delivered exports: byte-exact so delivery-manifest sha256 binding survives checkout
 output/** -text
+
+# Static replay snapshots: byte-exact copies of delivered output
+data/recorded/** -text

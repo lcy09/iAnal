@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %}页面不存在 · STATIC 回放，非实时 — iAnal{% endblock %}
+{% block content %}
+<section class="card" aria-labelledby="notfound-title">
+  <p class="eyebrow">404 · STATIC 回放，非实时</p>
+  <h1 id="notfound-title">未找到该静态回放页面</h1>
+  <p>该地址在静态回放站点中不存在。请确认链接是否来自已发布的快照；本页不提供任何实时接口或写操作。</p>
+  <p><a class="btn btn-primary" href="index.html">返回静态回放首页</a> <a class="btn btn-secondary" href="recorded/index.html">查看回放列表</a></p>
+</section>
+{% endblock %}

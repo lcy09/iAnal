@@ -1,6 +1,6 @@
 # 架构与设计说明
 
-> 版本：v1.0｜日期：2026-12-20｜状态：P0–P4 已完成（P0–P3 已 push，P4 真实 Live 交付/恢复/更新幂等已完成、本地提交待 push）；P5（GitHub Pages 静态回放与最终文档）待执行；P3/P4 修复与证据见 `docs/verification.md` §2.8–§2.9
+> 版本：v1.0｜日期：2026-12-20｜状态：P0–P4 已完成并 push；P5 本地实现完成（RECORDED-REFERENCE 快照、静态回放构建、CI/Pages 工作流、377 项测试），待 Pages 部署与 E-13 匿名验证；证据见 `docs/verification.md` §2.8–§2.10
 > 对应课程要求：Final Project Requirement §2 配套说明
 
 ## 1. 设计目标
@@ -62,6 +62,7 @@
 - **Agent 决策**：研究计划/修复指令（Orchestrator）；取证、建模假设、中英文撰写（Researcher）；独立评审与 findings（Reviewer）。
 - **Controller 硬规则**：状态推进、预算/超时、候选冻结与哈希、门禁、隔离、manifest 校验、更新幂等、恢复对账。
 - **P3 实现（`app/agents/`）**：`ResearchPipeline` 只通过 Controller 的 `begin_step / write_work_file / freeze_candidate / submit_review / checkpoint` 推进；`evidence → model → draft` 的数字全部由 `app.tools.finance` 计算登记，目标价 `FIG-TARGET-PRICE` 为 `is_illustrative=true`、`rating=null`；Reviewer findings 进入下一轮修复（最多 3 轮），无阻塞 findings 且 1 次干净评审后到达 `AWAITING_APPROVAL`，由 Owner 在页面点击「批准交付」才可 `DELIVERED`。暂停在安全边界（`checkpoint` 返回 `PAUSED` 后立即停止派发后续步骤）生效，停止/重启进程后可由 `resume` 对账并从检查点继续。
+- **P5 静态回放**：`scripts/build_pages.py` 只读 `data/recorded/` 快照并预渲染纯静态站点（相对链接、单页壳 + 冻结 memo iframe + 最小 `replay.js` 语言切换），不读 `.env`/`runs/`、不调用 LLM/API；`.github/workflows/pages.yml` 构建 `_site` 并部署到 GitHub Pages，CI 只跑确定性测试与静态构建。详见 `docs/verification.md` §2.10。
 - **P4 真实验证与修复**：本地 `uvicorn` + 真实 Opencode Go 完成首次覆盖与 2026Q3 linked update 两个 `DELIVERED` run（`run-20261220-073111-4d80ea`、`run-20261220-074031-050f5c`），`output/<run_id>/` 与 `docs/verification-evidence/` 审计 JSON 已入库；修复暂停检查点竞态（不再记录多余 `StateTransitionError`）及 Reviewer payload 补充 `run_type`/`as_of`（update run 使用 `event.available_at=2026-10-29`，不再误套初始 `2026-09-30` cutoff）。详见 `docs/verification.md` §2.9。
 - **Web 界面（`app/templates/`、`app/static/`）**：首页（预设任务/历史 runs/无 key 提示）、工作台（1.5s 轮询、步骤/预算、暂停/恢复/取消/批准/要求修改、反馈仅记录）、标签页（报告预览 + 中英文切换 + `[EV-…]` 引用弹窗、证据库、模型与目标价、评审与门禁、交付清单）、`/about`、`/recorded` 只读回放（RECORDED-REFERENCE，非实时，无写控件/轮询）。
 - **Owner 保留**：政策/阈值/预算（H2）、最终交付签核（E-08/E-11/H4）、Evo/Pages/提交决定。

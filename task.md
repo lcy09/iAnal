@@ -1,6 +1,6 @@
 # task.md — iAnal / evident-research 实施计划与契约（P1，H2 审阅稿）
 
-> 版本：v1.0｜日期：2026-12-20｜阶段：P0–P3 已 push（P3 = `6e8f83a`）；**P4 真实 Live 交付、暂停/重启恢复与 2026Q3 更新幂等已完成（两个 run 均 `DELIVERED`；本地提交待 Owner push）**；P5 待执行
+> 版本：v1.0｜日期：2026-12-20｜阶段：P0–P4 已 push（P4 = `1c652b7`）；**P5 本地实现完成（RECORDED-REFERENCE 快照、静态回放构建、CI/Pages 工作流、377 项测试；本地提交待 Owner push）**；待 Owner 启用 Pages 并 push 后完成 E-13 匿名验证与最终文档
 > 配套：`docs/company-brief.md`、`docs/architecture.md`、`docs/roles-and-workflow.md`、`docs/owner-log.md`
 > 适用范围：课程作业级 Demo（3 个 LLM Agent + Python Controller + 确定性门禁；本地 Live + GitHub Pages 静态回放；不做公网 Live 托管）
 
@@ -35,7 +35,7 @@ Evident Research/
   data/
     companies/moore_threads/    # brief.md, config.json, manifest.json, sources/*.md
     updates/moore_2026q3/       # manifest.json, sources/*.md
-    recorded/                   # P3/P5：RECORDED-REFERENCE 只读快照（scripts/make_recorded.py 从真实已交付 run 生成；当前空）
+    recorded/                   # P5：RECORDED-REFERENCE 只读快照（2 个真实已交付 run + index.json；scripts/make_recorded.py 生成）
     raw/                        # 本地完整 PDF（gitignored，不入库）
   output/                       # P4：真实 Live 交付导出（run-20261220-073111-4d80ea 首次覆盖 / run-20261220-074031-050f5c 2026Q3 更新，均 DELIVERED）
   docs/                         # company-brief / architecture / roles-and-workflow / verification / owner-log / screenshots/
@@ -218,12 +218,12 @@ state 字段：`schema_version`、`project_id`、`run_id`、`request_id`、`pare
 
 ---
 
-## 11. 构建顺序（H1/H2 已通过；P2–P4 已完成并 push/待 push；P5 待执行）
+## 11. 构建顺序（H1/H2 已通过；P2–P4 已完成并 push；P5 本地实现完成、待 Pages 部署）
 
 - **P2 后端内核与工具** — ✅ **已完成（2026-12-20）**：`app/core/*`（state/budget/store/artifacts/inputs/gates/manifest/recovery/updates/controller/errors）、`app/tools/*`（finance 含 CLI、evidence、pit、citations、wording、report、docparse）、`app/api/routes.py`、`app/main.py`；测试 fixture（`tests/p2_fixtures.py`）与单测；退出条件：**280 tests OK（unittest + pytest；合成 fixture，无真实 LLM 调用）**。新增文件清单与结果见 `docs/verification.md` §2.6–§2.7；`.gitignore` 增补忽略 `data/experiences.json`。已由 Owner 手工 `git push`（`82889df`）。
 - **P3 Agents 与中英文 Web 界面** — ✅ **已完成（2026-12-20）**：`app/agents/*`（`llm_client`/`orchestrator`/`researcher`/`reviewer`/`pipeline`/`catalog`/`mock_llm`/`common`）、Jinja2 页面（首页/工作台/about/回放）与原生 JS/CSS（轮询、按钮、中英文切换、引用弹窗）、`app/core/recorded.py` 与只读回放端点、`scripts/make_recorded.py`/`export_evidence.py`；**370 项自动化测试通过（P1 21 + P2 259 + P3 90）**；mock LLM 初始/更新干跑与真实 LLM 小样冒烟结果见 `docs/verification.md` §2.8。退出：页面/接口对接完整链路（mock 级）、双语/目标价渲染正确、回放只读、无 key 提示正确。已由 Owner 手工 `git push`（`6e8f83a`）；P4 真实 Live 交付与演练已完成。
-- **P4 真实 Live run、恢复与更新** — ✅ **已完成（2026-12-20）**：本地 `uvicorn` + 真实 `.env`；E-07 复跑 OK；首次覆盖 `run-20261220-073111-4d80ea` 经“暂停→停止服务→重启→对账恢复→从检查点继续”后到 `AWAITING_APPROVAL`（round 2 clean，10 次真实 LLM 调用，9 组门禁 pass），由 **Owner 本人在页面点击「批准交付」** → `DELIVERED`；2026Q3 linked update `run-20261220-074031-050f5c`（parent=上述 run，as_of=2026-10-29）重复触发返回同一 run（仅 1 个 linked run），round 1 clean 后由 Owner 页面批准 → `DELIVERED`；`output/<run_id>/` 各 14 个文件、`G-MAN-01` 0 findings、审计 JSON 与 10 张截图齐全；修复暂停 checkpoint 竞态与 Reviewer update 时点规则（详见 `docs/verification.md` §2.9）。本地提交待 Owner `git push`；P5 待执行。
-- **P5 文档、GitHub Pages 静态回放与提交（约 0.5–1 天）**：`docs/` 完善；`RECORDED-REFERENCE` 快照；`.github/workflows/ci.yml`/`pages.yml`，启用 Pages（Settings → Pages = GitHub Actions）并匿名验证；最终本地 commit（AI）→ 手工 push（Owner）；ZIP 按需。
+- **P4 真实 Live run、恢复与更新** — ✅ **已完成（2026-12-20）**：本地 `uvicorn` + 真实 `.env`；E-07 复跑 OK；首次覆盖 `run-20261220-073111-4d80ea` 经“暂停→停止服务→重启→对账恢复→从检查点继续”后到 `AWAITING_APPROVAL`（round 2 clean，10 次真实 LLM 调用，9 组门禁 pass），由 **Owner 本人在页面点击「批准交付」** → `DELIVERED`；2026Q3 linked update `run-20261220-074031-050f5c`（parent=上述 run，as_of=2026-10-29）重复触发返回同一 run（仅 1 个 linked run），round 1 clean 后由 Owner 页面批准 → `DELIVERED`；`output/<run_id>/` 各 14 个文件、`G-MAN-01` 0 findings、审计 JSON 与 10 张截图齐全；修复暂停 checkpoint 竞态与 Reviewer update 时点规则（详见 `docs/verification.md` §2.9）。已由 Owner 手工 `git push`（`1c652b7`）；P5 见下。
+- **P5 文档、GitHub Pages 静态回放与提交** — 🔄 **本地实现完成（2026-12-20），待 Pages 部署与匿名验证**：`data/recorded/` 已生成两个真实已交付 run 的 RECORDED-REFERENCE 快照；`scripts/build_pages.py` + `app/templates/static_pages/` + `app/static/{static_pages.css,replay.js}` 生成 40 文件纯静态只读站点（相对链接、每页 `STATIC 回放，非实时`、无 Live/写表面/key）；`.github/workflows/ci.yml` 与 `pages.yml` 已就绪；新增 `tests/test_pages_p5.py` 7 项（总 **377 tests OK / 377 passed**）。本地提交待 Owner `git push`；**待 Owner 在 GitHub `Settings → Pages → Source` 选择 `GitHub Actions` 并 push** 后触发部署，AI 再完成 E-13 匿名访问验证/截图/最终文档、README 署名（待 Owner 提供）与 H3/H4 签核（详见 `docs/verification.md` §2.10）。
 - 每阶段 AI 完成本地 commit（不 push），Owner 按 `Manual&Guideline\Manual\Git手工Push操作指南.md` 手工 `git push`（首次 `git push -u origin main`，输入 passphrase）。
 
 ---

@@ -13,6 +13,9 @@ credentials.json
 runs/
 logs/
 data/experiences.json
+# GitHub Pages build output (CI builds _site; not committed)
+_site/
+site/
 *.log
 *.tmp
 *.bak

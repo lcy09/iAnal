@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block title %}关于 iAnal 静态回放 — STATIC 回放，非实时{% endblock %}
+{% block content %}
+<section class="page-hero" aria-labelledby="about-title">
+  <p class="eyebrow">关于 · ABOUT · STATIC 回放，非实时</p>
+  <h1 id="about-title">关于 iAnal 与这份静态回放</h1>
+  <p class="page-hero-desc">iAnal（项目名 <code>evident-research</code>）是一个「AI Coding in Finance」课程作业级 Demo：3 个 LLM Agent（Orchestrator / Researcher / Reviewer）+ 纯 Python Controller 与确定性门禁，在冻结的公开披露短摘录上产出中英文各一份、可回查证据、可复算数字、经独立评审的公司研究备忘录。</p>
+  <div class="hero-badges">
+    <span class="badge badge-static">STATIC 回放，非实时</span>
+    <span class="badge badge-recorded">RECORDED-REFERENCE</span>
+    <span class="badge badge-neutral">未实现完整 Evo（仅记录反馈）</span>
+  </div>
+</section>
+
+<section class="card" aria-labelledby="about-do-title">
+  <h2 id="about-do-title" class="card-title">它做了什么</h2>
+  <ul class="mode-list">
+    <li><strong>证据先行</strong>：没有登记的公开证据不进入报告；引文逐条匹配冻结摘录，报告句子挂 <code>[EV-xxxxxx]</code> 证据引用，数字只允许以 figure 占位符引用模型 registry。</li>
+    <li><strong>可复算数字</strong>：估值输入为显式演示性假设（<code>is_estimate=true</code>），全部数字由 Python 财务工具以 Decimal 计算并独立重算；目标价为演示性 DCF 三情景区间加权输出（<code>is_illustrative=true</code>、<code>rating=null</code>），不是投资建议。</li>
+    <li><strong>独立评审与硬门禁</strong>：10 组确定性门禁（输入/证据/时点/引用/数字/比较/评审/manifest/更新等）与每轮全新上下文的 Reviewer；最多 3 轮、每步 2 次尝试、单次 90s、每轮 ≤25 工具、总 active ≤900s。</li>
+    <li><strong>Owner 签核</strong>：只有 Owner 在本地 Live 页面点击「批准交付」，并通过 <code>G-MAN-01</code> manifest 校验后才可 <code>DELIVERED</code> 并导出 <code>output/&lt;run_id&gt;/</code>。</li>
+    <li><strong>中英文两版</strong>：<code>memo.zh.html</code> 与 <code>memo.en.html</code>；无催化剂章节、无买卖评级、不构成投资建议；含免责声明、来源、已知限制与 <code>as_of</code>。</li>
+  </ul>
+</section>
+
+<section class="card" aria-labelledby="about-static-title">
+  <h2 id="about-static-title" class="card-title">本静态站是什么 / 不是什么</h2>
+  <ul class="mode-list">
+    <li><strong>是</strong>：真实已交付 Live run（首次覆盖与 2026Q3 季报 linked update）的 <strong>RECORDED-REFERENCE</strong> 快照，经 <strong>STATIC 回放</strong> 发布在 GitHub Pages 上；页面为纯静态 HTML/CSS/JS，匿名可读，所有相对链接可在项目 Pages 子路径下工作。</li>
+    <li><strong>不是</strong>：不是实时系统，不含 Live 后端、不含 API 写操作、不含任何 API key 或 <code>.env</code>；不能批准、拒绝、暂停、恢复、取消或提交反馈；不运行 Agent、不调用 LLM、不轮询状态。</li>
+    <li><strong>诚实标注</strong>：本项目未实现完整 Evo（仅保留反馈记录，<code>enabled=false</code>，不注入提示词/经验）；不提供买卖评级或催化剂分析；不构成投资建议、买卖要约或任何保证；与摩尔线程（688795.SH）无关联、未受其委托；公开来源版权归原权利人，仓库仅保存必要短摘录与来源链接。</li>
+  </ul>
+  <p class="muted"><a href="index.html">← 返回静态回放首页</a> · <a href="recorded/index.html">查看回放快照列表</a> · <a href="https://github.com/lcy09/iAnal" target="_blank" rel="noopener">GitHub 仓库（lcy09/iAnal）</a></p>
+</section>
+{% endblock %}

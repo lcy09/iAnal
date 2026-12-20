@@ -1,0 +1,72 @@
+{% extends "base.html" %}
+{% block title %}STATIC 静态回放，非实时 — iAnal · 证据锚定公司研究台{% endblock %}
+{% block content %}
+<section class="page-hero static-hero" aria-labelledby="static-home-title">
+  <p class="eyebrow">STATIC 回放 · GITHUB PAGES · 只读，非实时</p>
+  <h1 id="static-home-title">iAnal 证据锚定公司研究备忘录 · 静态回放</h1>
+  <p class="page-hero-desc">这里展示真实完成的本地 <strong>LIVE</strong> 运行所导出的只读冻结快照（<strong>RECORDED-REFERENCE</strong>），由 GitHub Pages 以 <strong>STATIC 回放</strong> 形式匿名发布。所有页面均为静态文件：<strong>非实时</strong>、只读，不连接后端，不提供批准、拒绝、暂停、恢复、取消或反馈等任何写操作。</p>
+  <div class="hero-badges">
+    <span class="badge badge-static">STATIC 回放，非实时</span>
+    <span class="badge badge-recorded">RECORDED-REFERENCE</span>
+    <span class="badge badge-neutral">公开快照来源</span>
+    <span class="badge badge-neutral">目标价为演示性模型输出</span>
+  </div>
+  <div class="static-hero-actions">
+    {% if snapshots %}
+    <a class="btn btn-primary" href="recorded/{{ snapshots[0].run_id }}/index.html">打开第一份只读回放</a>
+    <a class="btn btn-secondary" href="recorded/index.html">查看全部 {{ snapshots|length }} 份快照</a>
+    {% else %}
+    <a class="btn btn-primary" href="recorded/index.html">查看回放列表</a>
+    {% endif %}
+    <a class="btn btn-ghost" href="https://github.com/lcy09/iAnal" target="_blank" rel="noopener">GitHub 仓库（lcy09/iAnal）</a>
+  </div>
+</section>
+
+<section class="card" aria-labelledby="snapshots-title">
+  <div class="card-head">
+    <h2 id="snapshots-title" class="card-title">已交付运行快照 <small>recorded from real delivered Live runs</small></h2>
+    <span class="muted">共 {{ snapshots|length }} 份</span>
+  </div>
+  {% if snapshots %}
+  <div class="snapshot-grid">
+    {% for s in snapshots %}
+    <article class="snapshot-card" data-run-id="{{ s.run_id }}">
+      <div class="snapshot-card-top">
+        <span class="badge badge-recorded">RECORDED-REFERENCE</span>
+        <span class="badge badge-neutral">{{ s.request_type_zh }}</span>
+        <span class="badge badge-neutral">as_of {{ s.as_of }}</span>
+      </div>
+      <h3 class="snapshot-title">{{ s.request_type_zh }} · 摩尔线程（688795.SH）</h3>
+      <p class="muted snapshot-run-id"><code>{{ s.run_id }}</code></p>
+      <dl class="snapshot-facts">
+        <div><dt>结果 outcome</dt><dd>{{ s.outcome }}</dd></div>
+        <div><dt>演示性目标价</dt><dd>{{ s.target_price_display or '—' }}<span class="muted small">（illustrative，rating=null）</span></dd></div>
+        <div><dt>冻结证据</dt><dd>{{ s.evidence_count }} 条</dd></div>
+        <div><dt>模型 figures</dt><dd>{{ s.figures_count }} 个</dd></div>
+        <div><dt>快照记录时间</dt><dd>{{ s.recorded_at or '—' }}</dd></div>
+        {% if s.parent_run_id %}<div><dt>父运行 parent_run_id</dt><dd><code>{{ s.parent_run_id }}</code></dd></div>{% endif %}
+      </dl>
+      <div class="snapshot-card-actions">
+        <a class="btn btn-primary btn-sm" href="recorded/{{ s.run_id }}/index.html">打开只读回放</a>
+        <a class="btn btn-ghost btn-sm" href="recorded/{{ s.run_id }}/memo/zh.html" target="_blank" rel="noopener">中文 memo</a>
+        <a class="btn btn-ghost btn-sm" href="recorded/{{ s.run_id }}/memo/en.html" target="_blank" rel="noopener">English memo</a>
+      </div>
+    </article>
+    {% endfor %}
+  </div>
+  {% else %}
+  <p class="empty-state">尚无回放快照（将在真实 Live 交付后由 scripts/make_recorded.py 生成）。</p>
+  {% endif %}
+</section>
+
+<section class="card modes-card" aria-labelledby="modes-title">
+  <h2 id="modes-title" class="card-title">模式说明：LIVE、RECORDED-REFERENCE 与 STATIC</h2>
+  <ul class="mode-list">
+    <li><strong>LIVE（本地演示，不在本静态站运行）</strong>：需要本地运行 <code>uvicorn</code> 与本地 <code>.env</code>，真实调用 LLM Agents，由 Python Controller 推进状态、门禁与 Owner 签核。本静态站不包含任何 Live 后端、API、key 或写操作。</li>
+    <li><strong>RECORDED-REFERENCE（真实 run 快照）</strong>：真实 <code>DELIVERED</code> 运行导出 <code>output/&lt;run_id&gt;/</code> 的冻结副本，保留原始 <code>run_id</code>、中英文报告、证据库、模型/目标价、评审与交付 manifest；由 <code>scripts/make_recorded.py</code> 生成并通过 <code>G-MAN-01</code> 校验。</li>
+    <li><strong>STATIC（本页）</strong>：把 RECORDED-REFERENCE 快照构建为纯静态 HTML/CSS/JS 并发布到 GitHub Pages（<code>STATIC 回放，非实时</code>）。页面不轮询、不读取实时状态、不提交任何表单或写请求；报告片段为交付 HTML 的字节级冻结副本。</li>
+    <li><strong>诚实标注</strong>：本课程 Demo 未实现完整 Evo（仅保留反馈记录，不注入）；不提供买卖评级、不含催化剂章节、不构成投资建议。</li>
+  </ul>
+  <p class="muted">想了解系统架构、角色分工与命令，请查看 <a href="about.html">关于页</a> 或 <a href="https://github.com/lcy09/iAnal" target="_blank" rel="noopener">GitHub 仓库</a>。</p>
+</section>
+{% endblock %}

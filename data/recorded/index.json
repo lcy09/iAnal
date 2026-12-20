@@ -1,0 +1,176 @@
+[
+  {
+    "schema_version": "1.0",
+    "mode": "RECORDED-REFERENCE",
+    "label": "RECORDED-REFERENCE（只读回放，非实时）",
+    "run_id": "run-20261220-073111-4d80ea",
+    "title": "iAnal · evident-research 研究备忘录回放",
+    "request_type": "initiation",
+    "as_of": "2026-09-30",
+    "recorded_at": "2026-12-20T07:51:39+00:00",
+    "source_mode": "LIVE",
+    "outcome": "DELIVERED",
+    "is_live": false,
+    "notes": "来自真实完成 run 的只读离线快照；不是实时运行，不构成投资建议。",
+    "manifest_sha256": "7451d0e12709dda43164dd6a60d199ec5f33e94420dcfeb1b7106cd4f8e86fcb",
+    "artifacts": [
+      {
+        "path": "candidate.json",
+        "sha256": "5061ddd920324319cb9deaa746bce088efdbbce4b6b4b91899815c1fa8998460",
+        "bytes": 1092
+      },
+      {
+        "path": "delivery-manifest.json",
+        "sha256": "7451d0e12709dda43164dd6a60d199ec5f33e94420dcfeb1b7106cd4f8e86fcb",
+        "bytes": 12408
+      },
+      {
+        "path": "delivery-manifest.sha256",
+        "sha256": "7ce48d90d2fbf18ed98f6d2832b0368f511df9e88900f125b1ef6dc26538f0f8",
+        "bytes": 65
+      },
+      {
+        "path": "evidence/index.json",
+        "sha256": "29c6ba46e50c6555d7c2cac042fd43902bdcbdc6af79b5ba21e628e07d27f2c7",
+        "bytes": 37539
+      },
+      {
+        "path": "memo.en.html",
+        "sha256": "3d1f59e465adf225c6928fa73181874e816d91aad2858219f0c071df8c23c21d",
+        "bytes": 58729
+      },
+      {
+        "path": "memo.zh.html",
+        "sha256": "f752f57b6e2b7d529d3d02022cf064d4a264ff14054d6c02cae76ed1046664b7",
+        "bytes": 56214
+      },
+      {
+        "path": "model/outputs.json",
+        "sha256": "602f5edd819d9356dba9316516b4437c9b617fb7dc280d6103f4f4318a7edbba",
+        "bytes": 59343
+      },
+      {
+        "path": "model/tables/assumption_inputs.csv",
+        "sha256": "0d0a2b45b885843835a3429ba93481bf9c2ef0f5b93d6dc651250150d0e25a87",
+        "bytes": 243
+      },
+      {
+        "path": "model/tables/reported_figures.csv",
+        "sha256": "506af78900def73b0a314099205deb462cab2a1a2b3b513c0295345277be7785",
+        "bytes": 1667
+      },
+      {
+        "path": "model/tables/sensitivity_axes.csv",
+        "sha256": "c2fed6814a59fe7f306877745aa454739de2105df6546b84d5588837fcfdec93",
+        "bytes": 79
+      },
+      {
+        "path": "model/tables/sensitivity_wacc_g.csv",
+        "sha256": "82b5973ed2db7e028cd6de98309c9d2508a9dd1d352cd9c57da3deafbc14ce0c",
+        "bytes": 163
+      },
+      {
+        "path": "model/tables/valuation_scenarios.csv",
+        "sha256": "90e8796c7ce3d3fd8f0549cf2eea7de0897af090c01d2895f7d36ee1121161d1",
+        "bytes": 124
+      },
+      {
+        "path": "model/tables/valuation_weights.csv",
+        "sha256": "bcd20bc30bb241c3863e5b066e53c14a0a918269a2ec592ede6cf19a59bc8c0e",
+        "bytes": 53
+      },
+      {
+        "path": "reviews/round-02/review.json",
+        "sha256": "7f5cb612d0de26b91c3e91fec45e72113f5f7e06e06ae8d0f77396e2537b85e2",
+        "bytes": 5141
+      }
+    ]
+  },
+  {
+    "schema_version": "1.0",
+    "mode": "RECORDED-REFERENCE",
+    "label": "RECORDED-REFERENCE（只读回放，非实时）",
+    "run_id": "run-20261220-074031-050f5c",
+    "title": "iAnal · evident-research 研究备忘录回放",
+    "request_type": "update",
+    "as_of": "2026-10-29",
+    "recorded_at": "2026-12-20T07:51:31+00:00",
+    "source_mode": "LIVE",
+    "outcome": "DELIVERED",
+    "is_live": false,
+    "notes": "来自真实完成 run 的只读离线快照；不是实时运行，不构成投资建议。",
+    "manifest_sha256": "64c270233e7c9aac9cd067da060bdfac34e85f276211e739ea1d0e263f9b827e",
+    "artifacts": [
+      {
+        "path": "candidate.json",
+        "sha256": "2d0d25aefb9124cd9342409c2af0ae4f5bed97569f418d1351cc972259a590d1",
+        "bytes": 1092
+      },
+      {
+        "path": "delivery-manifest.json",
+        "sha256": "64c270233e7c9aac9cd067da060bdfac34e85f276211e739ea1d0e263f9b827e",
+        "bytes": 11995
+      },
+      {
+        "path": "delivery-manifest.sha256",
+        "sha256": "29328115ff58df3e9dc7144383734077a434b7f5cf18e17dd4eda06821efa1ff",
+        "bytes": 65
+      },
+      {
+        "path": "evidence/index.json",
+        "sha256": "d34e64dfd5ac5e5471b16fecdec344cfa2d0ffae1257d0c5eaa0e2b3328a3ff2",
+        "bytes": 48863
+      },
+      {
+        "path": "memo.en.html",
+        "sha256": "27763571f8b7bd295951b5c6d06a519d3e327836f422531d68af56afc31f0363",
+        "bytes": 62130
+      },
+      {
+        "path": "memo.zh.html",
+        "sha256": "c2b7c6c87ebcfdf55e8ce6e3c6026f8e78f2ced957b8ef52d22997c02f89b7b1",
+        "bytes": 59720
+      },
+      {
+        "path": "model/outputs.json",
+        "sha256": "e6095763d7f4216e32a7c0a0428b5ac91774f2416357dc177c0d90193392e353",
+        "bytes": 69417
+      },
+      {
+        "path": "model/tables/assumption_inputs.csv",
+        "sha256": "0d0a2b45b885843835a3429ba93481bf9c2ef0f5b93d6dc651250150d0e25a87",
+        "bytes": 243
+      },
+      {
+        "path": "model/tables/reported_figures.csv",
+        "sha256": "5313db689a14bd2c176807f440f5504a7d9d8bfa2e77e61aeacae4e3b5cf03b1",
+        "bytes": 2393
+      },
+      {
+        "path": "model/tables/sensitivity_axes.csv",
+        "sha256": "c2fed6814a59fe7f306877745aa454739de2105df6546b84d5588837fcfdec93",
+        "bytes": 79
+      },
+      {
+        "path": "model/tables/sensitivity_wacc_g.csv",
+        "sha256": "82b5973ed2db7e028cd6de98309c9d2508a9dd1d352cd9c57da3deafbc14ce0c",
+        "bytes": 163
+      },
+      {
+        "path": "model/tables/valuation_scenarios.csv",
+        "sha256": "90e8796c7ce3d3fd8f0549cf2eea7de0897af090c01d2895f7d36ee1121161d1",
+        "bytes": 124
+      },
+      {
+        "path": "model/tables/valuation_weights.csv",
+        "sha256": "bcd20bc30bb241c3863e5b066e53c14a0a918269a2ec592ede6cf19a59bc8c0e",
+        "bytes": 53
+      },
+      {
+        "path": "reviews/round-01/review.json",
+        "sha256": "e3a242c3a0250d973a8f69d1d50838eb97f56eb284ecba2bb38c2e3f9a4a611c",
+        "bytes": 4342
+      }
+    ]
+  }
+]

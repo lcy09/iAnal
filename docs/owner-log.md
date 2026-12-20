@@ -2,7 +2,7 @@
 
 > 项目：iAnal / evident-research｜维护：Owner（你）与 AI（授权执行时记录）
 > 说明：本文件是人工事项留痕；H1–H4 的签核均须 Owner 本人确认（H1/H2 已于 2026-12-20 确认通过；H3/H4 后续回填）。
-> 最近更新：2026-12-20（P0–P3 均已 push 到 `origin/main`（P3 = `6e8f83a`）；**P4 真实 Live 交付完成**：首次覆盖 `run-20261220-073111-4d80ea` 与 2026Q3 更新 `run-20261220-074031-050f5c` 均经 Owner 在页面点击「批准交付」并 `DELIVERED`；暂停→停服→重启→恢复演练、更新幂等、截图与审计完成；本地提交待 Owner `git push`；P5 待执行）
+> 最近更新：2026-12-20（P0–P4 均已 push 到 `origin/main`（P4 = `1c652b7`）；**P5 本地实现完成**：RECORDED-REFERENCE 快照（2 个真实已交付 run）、`scripts/build_pages.py` 静态站点、静态回放模板/JS/CSS、`ci.yml`/`pages.yml` 与 7 项新测试（总 **377**）；本地构建与匿名静态服务自测通过；待 Owner 启用 Pages 并 push 后完成 E-13 匿名验证、最终文档与 H3/H4）
 
 ## 1. 已确认决策（D-01–D-12，2026-12-19 / 2026-12-20）
 
@@ -25,14 +25,16 @@
 
 | ID | 日期 | 类型 | 记录 | 状态 |
 |---|---|---|---|---|
-| E-01 | 2026-12-20 | 执行确认 | 项目目录 `G:\G CodeWorkspace\iAnal\Evident Research`；Git 身份 `lcy09` / `61619408+lcy09@users.noreply.github.com`；**AI 负责本地配置 remote `git@github.com:lcy09/iAnal.git` + 写文件 + 本地 commit（不 push）**；**Owner 只负责手工 `git push` 并输入 passphrase**；不启用 `ssh-agent` | remote `origin` 已配置；P0–P3 均已由 Owner 手工 push 成功（`6d37799` → `82889df` → `6e8f83a`）；P4 本地提交待 Owner `git push` |
+| E-01 | 2026-12-20 | 执行确认 | 项目目录 `G:\G CodeWorkspace\iAnal\Evident Research`；Git 身份 `lcy09` / `61619408+lcy09@users.noreply.github.com`；**AI 负责本地配置 remote `git@github.com:lcy09/iAnal.git` + 写文件 + 本地 commit（不 push）**；**Owner 只负责手工 `git push` 并输入 passphrase**；不启用 `ssh-agent` | remote `origin` 已配置；P0–P4 均已由 Owner 手工 push 成功（`6d37799` → `82889df` → `6e8f83a` → `1c652b7`）；P5 本地提交待 Owner `git push` |
 | E-02 | 2026-12-20 | 执行确认 | 本地项目目录同上；Windows PowerShell；Python **3.13.1**；浏览器 **Microsoft Edge**；不需要 Docker/公网托管 | ✅ 已确认 |
 | E-03 | 2026-12-20 | 执行确认 | D-01–D-12 与执行输入已确认；由 AI 起草 `docs/company-brief.md` 与公开资料摘录，交 Owner H1 审阅签核 | ✅ 已产出并完成（P1）；H1 于 2026-12-20 通过 |
 | E-04 | 2026-12-20 | 执行确认 | **由 AI 搜集并摘录摩尔线程公开资料**；只在仓库保存必要短摘录与来源链接/哈希；完整第三方 PDF 放 `data/raw/`（gitignored）不入库 | ✅ 已产出：初始 17 条来源 + 更新 4 条来源；4 份官方 PDF 仅存本地 `data/raw/`；H1 于 2026-12-20 通过 |
 | E-07 | 2026-12-20 | 执行确认 | Opencode Go 订阅；Owner 已有 API key；Privacy Region 已设 Global；模型 ID `deepseek-v4.1-flash` 已确认；Owner 将 key 写入本地 `.env` 并运行 `python scripts/smoke_llm.py` | ✅ **冒烟通过**：Owner 本地填 `.env` 后运行脚本返回 `OK`（仅记脱敏结果；未记录/上传 key；`.env` 被 gitignore）；P4 复跑 `OK`（1.76s，usage 56/25/81） |
 | E-08 | 2026-12-20 | 执行确认 | **Owner 在浏览器页面点击「批准交付」**（D-09：AI 不代替）：首次覆盖 `run-20261220-073111-4d80ea` 与 2026Q3 update `run-20261220-074031-050f5c` | ✅ 两次均由 Owner 本人点击（AI 通过对话框获知确认）；Controller 记录 `signed_by=Owner`（`owner-approve:…:rev18` / `…:rev10`），`G-MAN-01` 通过并 `DELIVERED` |
 | E-09 | 2026-12-20 | 执行确认 | 真实暂停/重启后恢复演练（AI 通过同源接口与进程操作执行，Owner 配合页面可观察）：请求暂停→安全边界 `PAUSED`→停止 uvicorn→重新启动→对账 `resume` | ✅ 通过：`PAUSED` 时 active=8.046s；重启后仍 `PAUSED` 且 active 不变；`resume` 生成恢复报告并从检查点继续完成至 `AWAITING_APPROVAL`（`error_recorded=0`） |
-| E-10 | 2026-12-20 | 执行确认 | 2026Q3 季报 linked update run + 重复触发幂等真实演练 | ✅ 初次触发 201 新 run，重复触发（不同 `request_id`）返回 200 `existing=true` 同一 `run_id`；仅 1 个 linked update run；Owner 批准后 `DELIVERED`（as_of 2026-10-29） |
+| E-10 | 2026-12-20 | 执行确认 | 2026Q3 季报 linked update run + 重复触发幂等真实演练；P5 生成 RECORDED-REFERENCE 快照与 GitHub Pages 静态回放（仅静态只读、无 Live 写操作/无 key/无 secrets） | ✅ E-10：初次触发 201 新 run，重复触发（不同 `request_id`）返回 200 `existing=true` 同一 `run_id`；仅 1 个 linked update run；Owner 批准后 `DELIVERED`（as_of 2026-10-29）。P5：快照 2 个、静态站点本地构建 40 文件、377 tests OK |
+| E-13 | 2026-12-20 | 执行确认 | GitHub Pages 静态回放匿名访问验证（公共网络无登录、无 cookie） | ⏳ 待 Owner 启用 Pages 并 push P5 提交后验证（目标 `https://lcy09.github.io/iAnal/`） |
+| E-14 | 2026-12-20 | 执行确认 | 最终文档、README 姓名/学号署名、如课程需要的 ZIP 与 H3/H4 签核 | ⏳ 待 Owner 提供姓名/学号并确认 |
 
 ## 3. Owner 签核（P1 阶段）
 
@@ -78,11 +80,17 @@
 | **P4 暂停/重启恢复（E-09）** | ✅ 已完成 | run `…4d80ea` 暂停后安全边界 `PAUSED`（active 8.046s、`work/round-01/plan.json` 已落盘）→ 停止 uvicorn（端口无监听）→ 重启 → 对账 `resume`（恢复报告 `recovery/recovery-20261220T073156590733Z.json`）→ 继续至 `AWAITING_APPROVAL`（`error_recorded=0`）。修复 `pipeline._run_step` 在 `checkpoint()` 转 `PAUSED` 后仍进入下一步的竞态并补测试 |
 | **P4 2026Q3 更新幂等（E-10）** | ✅ 已完成 | 首次 update 演练 `run-20261220-073604-10598e` 因 Reviewer payload 缺少 `run_type/as_of` 误套初始 cutoff，3 轮耗尽；修复 `reviewer.py`（+`researcher.py` 9M OCF 衔接）并重跑：`run-20261220-074031-050f5c`（parent `…4d80ea`，as_of 2026-10-29，round 1 clean，56 证据/97 figures/6 表）→ 重复触发 200 `existing=true` 同一 run（linked run 仅 1 个）→ Owner 页面批准 → `DELIVERED`；`output/run-20261220-074031-050f5c/` 14 个文件、`G-MAN-01`/`G-UPD-01` 通过；审计 `docs/verification-evidence/run-20261220-074031-050f5c.json` |
 | **P4 审计、截图与回归测试** | ✅ 通过 | 10 张截图 `docs/screenshots/p4_*.png`（暂停/待批/已交付/中英文 memo/update 页面与 memo/首页两条已交付）；两份 `export_evidence.py` 审计均 `ok`、0 findings；`unittest` **370 OK**、`pytest` **370 passed**（574 subtests） |
-| **P4 本地提交** | ✅ 已提交（待 Owner push） | 本地 commit（hash 见 `git log --oneline`）；`main` 领先 `origin/main`，由 Owner 执行 `git push`（输入 passphrase） |
-| P5 静态回放（RECORDED-REFERENCE / GitHub Pages / E-13）与 H3/H4 收尾 | ⏳ 下一步 | 详见 §5 |
+| **P4 本地提交** | ✅ 已提交并经 Owner push | 本地 commit `1c652b7`；Owner 手工 push 成功，`origin/main` 已指向该提交 |
+| **P5 RECORDED-REFERENCE 快照与静态构建** | ✅ 本地完成 | `data/recorded/` 2 个真实已交付 run 快照（`run-20261220-073111-4d80ea` 首次覆盖、`run-20261220-074031-050f5c` 2026Q3 更新）+ `index.json`（字节级副本）；`scripts/build_pages.py` 本地构建 `_site` 40 个文件（首页 / 快照列表 / 2 个只读详情页 / 冻结 memo / manifest/evidence/model/review/tables / about / 404 / assets / `.nojekyll`）；`app/templates/static_pages/`、`app/static/{static_pages.css,replay.js}`；所有链接相对路径、每页标注 `STATIC 回放，非实时`、无表单/fetch/API/写控件/key |
+| **P5 工作流与测试** | ✅ 通过 | `.github/workflows/ci.yml`（Python 3.13 + unittest + pytest + `node --check` + 静态构建，无 secrets）；`.github/workflows/pages.yml`（push main / 手动 → configure-pages → upload-pages-artifact → deploy-pages）；`tests/test_pages_p5.py` 新增 7 项（快照只读/字节一致、静态构建、相对链接/无 Live 表面、契约、错误守卫、标准库 HTTP 匿名服务、工作流契约）；`unittest` **377 tests OK**、`pytest` **377 passed**（574 subtests）；JS 语法检查 OK |
+| **P5 本地提交** | ✅ 已提交（待 Owner push） | 本地 commit（hash 见 `git log --oneline`）；`main` 领先 `origin/main`，由 Owner 执行 `git push`（输入 passphrase） |
+| **P5 Pages 启用/部署/匿名验证（E-13）与最终文档** | ⏳ 下一步 | 需 Owner 在 GitHub `Settings → Pages → Build and deployment → Source` 选择 `GitHub Actions` 并 push P5 提交；部署后 AI 匿名验证、截图、回填 `docs/verification.md` §2.10，再提交最终文档（含 H3/H4 与 README 署名，待 Owner 提供） |
 
 ## 5. 下一步操作顺序（Owner）
 
-1. **push P4 本地提交（现在只差这一步）**：`cd "G:\G CodeWorkspace\iAnal\Evident Research"` → `git push`（上游已设置；提示 `Enter passphrase for key '.../id_rsa':` 时输入 passphrase）。成功后 `git status -sb` 应为 `## main...origin/main`；若报错把原文发 AI，**不要**使用 `--force`。
-2. **P5 静态回放与最终文档（AI 先执行，Owner 配合 GitHub 设置）**：从真实已交付 run 生成 `data/recorded/<run_id>/`（`scripts/make_recorded.py`，并保留审计 JSON）；配置 `.github/workflows/ci.yml` / `pages.yml`，由 Owner 在 GitHub 仓库 `Settings → Pages` 选择 `GitHub Actions`；部署后匿名访问 Pages 验证（E-13，`STATIC 回放，非实时`，无 Live 写操作/无 key）并截图；更新最终 `docs/`。
-3. **H3/H4 与课程收尾**：Owner 审阅并签署 H3/H4；提供 README 所需姓名/学号（D-12）；如课程要求，按规范打包 ZIP（E-14）；由 Owner 完成最终手工 push。
+1. **启用 Pages 并 push P5 本地提交**：
+   - 在 GitHub 仓库 `https://github.com/lcy09/iAnal` → `Settings` → `Pages` → `Build and deployment` → `Source` 选择 **GitHub Actions**（不需要选分支，工作流 `pages.yml` 会构建并部署）。
+   - 本地 `cd "G:\G CodeWorkspace\iAnal\Evident Research"` → `git push`（提示 `Enter passphrase for key '.../id_rsa':` 时输入 passphrase）。成功后 `git status -sb` 应为 `## main...origin/main`；若报错把原文发 AI，**不要**使用 `--force`。
+   - push 后 GitHub 会自动运行 `CI` 与 `Deploy static replay to GitHub Pages` 两个工作流；等 Actions 变绿（若 Pages 未启用，`configure-pages`/`deploy-pages` 会提示，启用后重新运行 workflow 即可）。
+2. **AI 完成 E-13 与最终文档（你只需提供署名信息并做 H3/H4 确认）**：AI 将匿名访问 `https://lcy09.github.io/iAnal/` 验证静态回放（无登录/无 cookie、`STATIC 回放，非实时`、无 Live 写操作/无 key）、保存匿名截图、回填 `docs/verification.md` §2.10 与 `docs/owner-log.md`，并提交最终文档 commit；届时请提供 README 姓名/学号（D-12）并确认 H3/H4（如课程需要 ZIP 一并按规范打包），最后再 `git push` 一次。
+3. **收尾**：Owner 最终签核（H3/H4）与课程提交（E-14，ZIP 按需）。

@@ -1,0 +1,158 @@
+/* P5 静态回放专用补充样式（复用 style.css 的变量与基础组件；无外部字体/CDN） */
+.static-page .static-banner {
+  background: #eef6ff;
+  border-bottom: 1px solid #c9ddf5;
+  color: #16324f;
+  font-size: 13px;
+  line-height: 1.65;
+}
+.static-banner-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  padding-top: 10px;
+  padding-bottom: 10px;
+}
+.static-hero {
+  margin-top: 24px;
+}
+.static-hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 18px;
+}
+.static-hero .btn-ghost {
+  color: #eaf4ff;
+  border-color: rgba(255, 255, 255, 0.5);
+  background: rgba(255, 255, 255, 0.10);
+}
+.static-hero .btn-ghost:hover,
+.static-hero .btn-ghost:focus-visible {
+  color: #ffffff;
+  border-color: #ffffff;
+  background: rgba(255, 255, 255, 0.18);
+}
+.snapshot-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 18px;
+}
+.snapshot-card {
+  border: 1px solid #dbe4ee;
+  border-radius: 12px;
+  background: #ffffff;
+  padding: 18px;
+  box-shadow: 0 1px 2px rgba(15, 35, 60, 0.05);
+}
+.snapshot-card-top {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 10px;
+}
+.snapshot-title {
+  margin: 4px 0 4px;
+  font-size: 18px;
+  line-height: 1.4;
+  color: #10233b;
+}
+.snapshot-run-id {
+  margin: 0 0 10px;
+  word-break: break-all;
+}
+.snapshot-facts {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 6px;
+  margin: 10px 0 14px;
+}
+.snapshot-facts > div {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px;
+  border-bottom: 1px dashed #e3eaf2;
+  padding-bottom: 5px;
+}
+.snapshot-facts dt {
+  color: #5b6b7f;
+  font-size: 12px;
+}
+.snapshot-facts dd {
+  margin: 0;
+  font-size: 13px;
+  text-align: right;
+  word-break: break-word;
+}
+.snapshot-card-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.static-stat-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 12px;
+  margin: 16px 0;
+}
+.static-stat {
+  border: 1px solid #dbe4ee;
+  border-radius: 10px;
+  padding: 12px 14px;
+  background: #f8fbfe;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+.static-stat-label {
+  color: #5b6b7f;
+  font-size: 12px;
+}
+.static-stat-value {
+  font-size: 20px;
+  font-weight: 700;
+  color: #10233b;
+  line-height: 1.3;
+  word-break: break-word;
+}
+.static-artifact-links {
+  margin-top: 12px;
+}
+.static-tables {
+  margin: 12px 0 8px;
+  border: 1px dashed #d5e0ec;
+  border-radius: 8px;
+  padding: 10px 12px;
+  background: #fbfdff;
+}
+.static-tables summary {
+  cursor: pointer;
+  font-weight: 600;
+  color: #16324f;
+}
+.artifact-list {
+  margin: 10px 0 0;
+  padding-left: 20px;
+  columns: 2;
+  column-gap: 28px;
+}
+.artifact-list li {
+  margin: 3px 0;
+  break-inside: avoid;
+}
+.break-all {
+  word-break: break-all;
+}
+@media (max-width: 720px) {
+  .artifact-list {
+    columns: 1;
+  }
+  .snapshot-facts > div {
+    flex-direction: column;
+  }
+  .snapshot-facts dd {
+    text-align: left;
+  }
+}

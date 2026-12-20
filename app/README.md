@@ -1,6 +1,6 @@
 # app/ — iAnal backend（P3：LLM Agents + 中英文 Web 界面）
 
-P3 在 P2 后端内核/工具/门禁/API 之上新增 3 个 LLM Agent、真实 LLM 客户端、Jinja2 页面与原生 JS 前端。全部测试（370 项）不调用真实 LLM、不读取真实 `.env`、不写真实 `runs/`/`output/`/`data/recorded/`。
+P3 在 P2 后端内核/工具/门禁/API 之上新增 3 个 LLM Agent、真实 LLM 客户端、Jinja2 页面与原生 JS 前端；P5 新增静态回放模板（`templates/static_pages/`）与 `static/static_pages.css`、`static/replay.js`。全部测试（377 项）不调用真实 LLM、不读取真实 `.env`、不写真实 `runs/`/`output/`/`data/recorded/`。
 
 - `main.py` — FastAPI `create_app(root, *, controller, pipeline, launch, require_key)` 工厂与 `app` 实例；模块级 `app = create_app(pipeline=run_pipeline)` 接入真实流水线（key 仅从本地 `.env` 读取）；统一错误处理（`IAnalError` → `{"error": {"code","message","findings","details"}}`）；挂载 `/static`。
 - `api/routes.py` — 页面 + JSON API：
@@ -18,7 +18,7 @@ P3 在 P2 后端内核/工具/门禁/API 之上新增 3 个 LLM Agent、真实 L
   - `mock_llm.py`：确定性 `MockLLMClient`（离线干跑/测试用）；`common.py`：提示词/JSON 辅助；`pipeline.py`：`ResearchPipeline` 通过 Controller 的 `begin_step / write_work_file / freeze_candidate / submit_review / checkpoint` 推进状态机，每步最多 2 次尝试（Controller 预算），失败记录 `error_recorded`，耗尽进入 `EXHAUSTED`；支持安全边界暂停/恢复与按 `TASK_MAX_TOKENS` 控制各步 `max_tokens`。
 - `core/` — P2 内核 + P3 只读视图/recorded：`controller.py` 新增 `preview_html`、`get_evidence_view`、`get_model_view`、`get_latest_review`；`recorded.py` 管理 `data/recorded/` 只读快照（`RECORDED_LABEL="RECORDED-REFERENCE（只读回放，非实时）"`、路径穿越防护、生成时校验已交付 manifest）。
 - `tools/` — P2 确定性工具不变：`finance.py`（含 CLI）、`evidence.py`、`pit.py`、`citations.py`、`wording.py`、`report.py`、`docparse.py`。
-- `templates/` — P3 Jinja2：`base.html`、`index.html`、`run.html`、`about.html`、`recorded.html`、`recorded_detail.html`；`static/`：`style.css`、`app.js`（原生 JS：1.5s 轮询、按钮、中英文切换、引用弹窗、标签页；动态内容全部 DOM/`textContent` 构建，无 `innerHTML`，不引入外部 CDN）。
+- `templates/` — P3 Jinja2：`base.html`、`index.html`、`run.html`、`about.html`、`recorded.html`、`recorded_detail.html`；P5 静态回放模板 `static_pages/`（`base/index/recorded_index/snapshot/about/404`，由 `scripts/build_pages.py` 预渲染为纯静态 `_site/`）。`static/`：`style.css`、`app.js`（原生 JS：1.5s 轮询、按钮、中英文切换、引用弹窗、标签页；动态内容全部 DOM/`textContent` 构建，无 `innerHTML`，不引入外部 CDN）；P5 新增 `static_pages.css`、`replay.js`（最小语言切换，仅切换本地静态 memo iframe，无 fetch/XHR）。
 
 运行（本地，key 仅在 `.env`）：
 
