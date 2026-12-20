@@ -2,7 +2,7 @@
 
 > 项目：iAnal / evident-research｜维护：Owner（你）与 AI（授权执行时记录）
 > 说明：本文件是人工事项留痕；H1–H4 的签核均须 Owner 本人确认（H1/H2 已于 2026-12-20 确认通过；H3/H4 后续回填）。
-> 最近更新：2026-12-20（**P0–P5 已全部完成，H3/H4 经 Owner 确认通过（2026-12-20）**：P0–P5 功能提交均已 push（最新 `e3e3c36`）；**GitHub Pages 静态回放已上线并匿名验证通过**：https://lcy09.github.io/iAnal/（`STATIC 回放，非实时`；CI run `50633974679` / Pages run `50633974697` success；E-13 通过，4 张匿名截图）；377 项测试通过；最终文档/截图/签核记录已本地提交，**待 Owner 最终 `git push`**；README 姓名/学号署名（D-12）待 Owner 补充后回填）
+> 最近更新：2026-12-20（**P0–P5 全部完成，H3/H4 经 Owner 确认通过**：P0–P5 提交均已 push（最新 `6934a61`）；**GitHub Pages 静态回放已上线并匿名验证通过**：https://lcy09.github.io/iAnal/（`STATIC 回放，非实时`；377 项测试通过；Owner 反馈后 README 已清理为仅流程/功能并署名 **刘承禹 / 学号 26210660033**，引用显示标签改为紧凑 `EV-001`，重部署后匿名复核通过）；修订后文档/截图/签核提交已本地 commit，**待 Owner 最终 `git push`**）
 
 ## 1. 已确认决策（D-01–D-12，2026-12-19 / 2026-12-20）
 
@@ -19,7 +19,7 @@
 | D-09 | 2026-12-19 | 决定 | 选 A：交付必须 Owner 点「批准交付」；默认不启用经验注入（仅记录反馈）；不做完整 Evo | `task.md` §9 |
 | D-10 | 2026-12-19 | 决定 | 同意默认方案：真实公司版中英文免责声明 + 默认中英文禁用词（含评级词） | `references/prohibited_wording.md` |
 | D-11 | 2026-12-19 | 决定 | 默认方案 A：至少 1 次真实 Live run 导出 `output/<run_id>/` + 关键截图（不要求录屏）；含 E-13 Pages 匿名验证证据 | `docs/verification.md` |
-| D-12 | 2026-12-19 | 决定 | 默认方案 A：README 署名（姓名/学号按课程要求，待 Owner 提供）+ 全历史 push 到 `main` + 如需 ZIP 按规范打包 `studentID-aic.zip` | README（身份待填）；E-14 |
+| D-12 | 2026-12-19 | 决定 | 默认方案 A：README 署名（姓名/学号按课程要求，由 Owner 提供）+ 全历史 push 到 `main` + 如需 ZIP 按规范打包 `studentID-aic.zip` | README 已署名 **刘承禹 / 学号 26210660033**（Owner 于 2026-12-20 提供）；E-14 |
 
 ## 2. 执行输入确认（2026-12-20）
 
@@ -33,8 +33,8 @@
 | E-08 | 2026-12-20 | 执行确认 | **Owner 在浏览器页面点击「批准交付」**（D-09：AI 不代替）：首次覆盖 `run-20261220-073111-4d80ea` 与 2026Q3 update `run-20261220-074031-050f5c` | ✅ 两次均由 Owner 本人点击（AI 通过对话框获知确认）；Controller 记录 `signed_by=Owner`（`owner-approve:…:rev18` / `…:rev10`），`G-MAN-01` 通过并 `DELIVERED` |
 | E-09 | 2026-12-20 | 执行确认 | 真实暂停/重启后恢复演练（AI 通过同源接口与进程操作执行，Owner 配合页面可观察）：请求暂停→安全边界 `PAUSED`→停止 uvicorn→重新启动→对账 `resume` | ✅ 通过：`PAUSED` 时 active=8.046s；重启后仍 `PAUSED` 且 active 不变；`resume` 生成恢复报告并从检查点继续完成至 `AWAITING_APPROVAL`（`error_recorded=0`） |
 | E-10 | 2026-12-20 | 执行确认 | 2026Q3 季报 linked update run + 重复触发幂等真实演练；P5 生成 RECORDED-REFERENCE 快照与 GitHub Pages 静态回放（仅静态只读、无 Live 写操作/无 key/无 secrets） | ✅ E-10：初次触发 201 新 run，重复触发（不同 `request_id`）返回 200 `existing=true` 同一 `run_id`；仅 1 个 linked update run；Owner 批准后 `DELIVERED`（as_of 2026-10-29）。P5：快照 2 个、静态站点本地构建 40 文件、377 tests OK |
-| E-13 | 2026-12-20 | 执行确认 | GitHub Pages 静态回放匿名访问验证（公共网络无登录、无 cookie、无 Authorization） | ✅ **通过**：Owner 在 `Settings → Pages → Source` 选择 GitHub Actions；workflow 升级到 checkout@v7 等后 CI/Pages runs 均 success；`https://lcy09.github.io/iAnal/` 首页/列表/关于/2 快照详情 200，4 个 memo 与 `output/` 字节一致，36 个相对链接全 200，未知路径 404 自定义页，无 cookie/key；截图 `docs/screenshots/p5_*.png` |
-| E-14 | 2026-12-20 | 执行确认 | H3/H4 签核、最终文档提交；README 姓名/学号署名与如课程需要的 ZIP | ✅ Owner 确认「H3/H4 通过」（2026-12-20）；最终文档提交本地完成待 Owner 最终 `git push`；README 姓名/学号保留待填（待 Owner 补充）；ZIP 按需 |
+| E-13 | 2026-12-20 | 执行确认 | GitHub Pages 静态回放匿名访问验证（公共网络无登录、无 cookie、无 Authorization） | ✅ **通过**：Owner 在 `Settings → Pages → Source` 选择 GitHub Actions；workflow 升级到 checkout@v7 等后 CI/Pages runs 均 success；`https://lcy09.github.io/iAnal/` 首页/列表/关于/2 快照详情 200，原始快照与 `output/` 字节一致，静态 memo 可见引用标签已紧凑为 `[EV-001]`（内部锚点/data ID 保持 `EV-000001`），36 个相对链接全 200，未知路径 404 自定义页，无 cookie/key；4 张匿名截图 `docs/screenshots/p5_*.png` 已刷新 |
+| E-14 | 2026-12-20 | 执行确认 | H3/H4 签核、最终文档提交；README 姓名/学号署名、按 Owner 反馈清理 README 并调整引用显示；如课程需要的 ZIP | ✅ Owner 确认「H3/H4 通过」，并提供署名 **刘承禹 / 学号 26210660033**；README 已重写为仅项目流程与功能（移除构建过程记录）；引用标签紧凑 `EV-001`（内部六位 ID 不变）；修订提交 `6934a61` 已 push、CI/Pages 重部署成功、匿名复核通过；最终文档提交本地完成待 Owner 最终 `git push`；ZIP 按需 |
 
 ## 3. Owner 签核（P1 阶段）
 
@@ -43,7 +43,7 @@
 | **H1 立项与数据签核** | 2026-12-20 | ✅ 通过（Owner 确认） | Owner 审阅并确认：`docs/company-brief.md`；`data/companies/moore_threads/brief.md`、`config.json`、`manifest.json`、`sources/*.md`（17 个）；`data/updates/moore_2026q3/`（更新事件 manifest + 4 个来源摘录）。确认要点：标的与 `as_of=2026-09-30`、中英文各一份、含目标价/无评级/无催化剂、公开来源清单与短摘录范围、完整 PDF 仅在本地 `data/raw/` 不入库。 |
 | **H2 计划、政策与措辞签核** | 2026-12-20 | ✅ 通过（Owner 确认） | Owner 审阅并确认：`task.md`、`data/companies/moore_threads/config.json`、`prompts/*.md`、`references/*.md`、`tests/`。确认要点：D-08 预算/门禁锁定值、D-09 不启用经验注入且必须 Owner 点「批准交付」、D-10 中英文免责声明与禁用词（含评级词）、P2–P5 构建顺序与验收标准。 |
 | **H3 最终研究包/报告与静态回放审阅** | 2026-12-20 | ✅ 通过（Owner 确认） | Owner 在 P5 收尾对话框回复「H3/H4 通过」；审阅对象：真实交付 `output/run-20261220-073111-4d80ea/`（首次覆盖）与 `output/run-20261220-074031-050f5c/`（2026Q3 更新）、中英文 memo 与目标价 `¥103.62`（演示性、rating=null）、377 项测试、GitHub Pages 静态回放 https://lcy09.github.io/iAnal/ 及 E-13 匿名验证材料 |
-| **H4 最终提交/课程收尾确认** | 2026-12-20 | ✅ 通过（Owner 确认） | 同上；Owner 确认通过 H3/H4。README 姓名/学号署名（D-12）暂未在回复中提供，保留待填；如课程需要 ZIP（E-14）由 Owner 按规范打包。 |
+| **H4 最终提交/课程收尾确认** | 2026-12-20 | ✅ 通过（Owner 确认） | 同上；Owner 确认通过 H3/H4，并提供 README 署名 **刘承禹 / 学号 26210660033**（已回填）；如课程需要 ZIP（E-14）由 Owner 按规范打包。 |
 
 > 签核凭据：Owner 于 2026-12-20 回复确认「H1和H2通过」，并确认冒烟结果 `OK`。H1/H2 通过后不再改动冻结的数据内容；后续文档仅回填签核状态与执行记录。
 
@@ -87,11 +87,11 @@
 | **P5 工作流与测试** | ✅ 通过 | `.github/workflows/ci.yml`（Python 3.13 + unittest + pytest + `node --check` + 静态构建，无 secrets）；`.github/workflows/pages.yml`（push main / 手动 → configure-pages → upload-pages-artifact → deploy-pages）；`tests/test_pages_p5.py` 新增 7 项（快照只读/字节一致、静态构建、相对链接/无 Live 表面、契约、错误守卫、标准库 HTTP 匿名服务、工作流契约）；`unittest` **377 tests OK**、`pytest` **377 passed**（574 subtests）；JS 语法检查 OK |
 | **P5 本地提交** | ✅ 已提交并经 Owner push | 本地 commit `1bbf1e1`；Owner 启用 Pages 并 push 成功（`origin/main` 指向该提交） |
 | **P5 首次部署失败与 workflow 修复** | ✅ 已修复并经 Owner push | 首次 CI run `50633546697` / Pages run `50633546493` 均在 `actions/checkout@v4` 失败：`couldn't find remote ref 1bbf1e1…`（checkout v4 不支持 SHA-256 仓库）；修复提交 `e3e3c36` 升级 `checkout@v7`/`setup-python@v7`/`configure-pages@v6`/`upload-pages-artifact@v5`/`deploy-pages@v5` |
-| **P5 部署与 E-13 匿名验证** | ✅ 通过 | Owner push `e3e3c36` 后 CI run `50633974679` success、Pages run `50633974697` success（build+deploy）；匿名访问 `https://lcy09.github.io/iAnal/` 首页 200（8,796 B，`STATIC 回放，非实时`），列表/关于/2 快照页 200，4 个 memo 与 `output/` 字节一致（56,214/58,729/59,720/62,130 B），manifest `DELIVERED`/10 checks pass、目标价 `¥103.62`/rating null、`mode=RECORDED-REFERENCE`/`is_live=false`，36 链接全 200，未知路径 404 自定义页，`cookies=[]`；4 张匿名截图 `docs/screenshots/p5_*.png`；377 tests OK / 377 passed |
-| **P5 最终文档与签核提交** | ✅ 已提交（待 Owner 最终 push） | E-13 记录、4 张匿名截图、H3/H4 通过记录已写入 `docs/verification.md`/`docs/owner-log.md`/`README.md` 并本地 commit（hash 见 `git log --oneline`）；README 姓名/学号待填；`main` 领先 `origin/main`，由 Owner 执行最后一次 `git push`（输入 passphrase） |
+| **P5 部署与 E-13 匿名验证** | ✅ 通过 | Owner push `e3e3c36` 后 CI run `50633974679` success、Pages run `50633974697` success（build+deploy）；匿名访问 `https://lcy09.github.io/iAnal/` 首页 200（`STATIC 回放，非实时`），列表/关于/2 快照页 200，manifest `DELIVERED`/10 checks pass、目标价 `¥103.62`/rating null、`mode=RECORDED-REFERENCE`/`is_live=false`，36 链接全 200，未知路径 404 自定义页，`cookies=[]`；4 张匿名截图 `docs/screenshots/p5_*.png`；377 tests OK / 377 passed |
+| **Owner 反馈修订（`6934a61`）** | ✅ 已 push 并复核 | README 重写为仅展示流程与功能并署名 **刘承禹 / 26210660033**；引用可见标签紧凑为 `EV-001`（内部 ID/锚点/data 属性仍六位；新渲染、工作台、预览、运行时回放与静态回放均应用）；CI run `50637562071` / Pages run `50637562041` success；匿名复核 4 个 memo：可见长标签 0、紧凑引用 93/93/83/83、证据索引 43/43/56/56 紧凑、六位锚点保留；4 张匿名截图已刷新 |
+| **最终文档与签核提交** | ✅ 已提交（待 Owner 最终 push） | 修订后验证记录、截图与签核记录已本地 commit（hash 见 `git log --oneline`）；`main` 领先 `origin/main`，由 Owner 执行最后一次 `git push`（输入 passphrase） |
 
 ## 5. 下一步操作顺序（Owner）
 
-1. **最终提交 push（只剩这一步）**：P0–P5 功能已上线（静态回放 https://lcy09.github.io/iAnal/ ，E-13 通过），H3/H4 已确认通过；最终文档/截图/签核记录在本地 commit。请执行最后一次 `git push`（`Enter passphrase for key '.../id_rsa':` 时输入 passphrase；**不要 `--force`**），成功后 `git status -sb` 应为 `## main...origin/main`。
-2. **README 署名（可选补填）**：如课程要求在 README 写姓名/学号（D-12），请直接告诉我，我回填并做一个小 commit 供你再 push；如不需要或稍后自行编辑也可以（当前保留“待 Owner 提供”占位）。
-3. **ZIP（E-14，如需）**：由 Owner 按课程规范命名 `studentID-aic.zip` 本地打包（ZIP 通常不提交 Git 仓库）。
+1. **最终提交 push（只剩这一步）**：P0–P5 功能与修订已上线（静态回放 https://lcy09.github.io/iAnal/ ，E-13 通过；README 已清理并署名刘承禹/26210660033；引用显示 `EV-001`）；H3/H4 已确认通过。修订后的最终文档/截图/签核记录在本地 commit（`git log -1 --oneline` 见提交 hash）。请执行最后一次 `git push`（`Enter passphrase for key '.../id_rsa':` 时输入 passphrase；**不要 `--force`**），成功后 `git status -sb` 应为 `## main...origin/main`。
+2. **ZIP（E-14，如需）**：如课程要求，由 Owner 按规范命名 `studentID-aic.zip` 本地打包（ZIP 通常不提交 Git 仓库）。

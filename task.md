@@ -1,6 +1,6 @@
 # task.md — iAnal / evident-research 实施计划与契约（P1，H2 审阅稿）
 
-> 版本：v1.0｜日期：2026-12-20｜阶段：P0–P5 全部完成；P0–P5 功能提交均已 push（最新 `e3e3c36`）；**GitHub Pages 静态回放已上线并匿名验证通过：https://lcy09.github.io/iAnal/（E-13，`STATIC 回放，非实时`）**；377 项测试通过；H3/H4 已由 Owner 确认通过；最终文档/截图/签核提交已本地 commit，待 Owner 最终 `git push`；README 姓名/学号待填（D-12）
+> 版本：v1.0｜日期：2026-12-20｜阶段：P0–P5 全部完成；P0–P5 与修订提交均已 push（最新 `6934a61`）；**GitHub Pages 静态回放已上线并匿名验证通过：https://lcy09.github.io/iAnal/（E-13，`STATIC 回放，非实时`）**；377 项测试通过；H3/H4 已由 Owner 确认通过；README 已清理为仅项目流程与功能并署名 **刘承禹 / 学号 26210660033**；引用可见标签紧凑为 `EV-001`（内部六位 ID 不变）；最终文档/截图/签核提交已本地 commit，待 Owner 最终 `git push`
 > 配套：`docs/company-brief.md`、`docs/architecture.md`、`docs/roles-and-workflow.md`、`docs/owner-log.md`
 > 适用范围：课程作业级 Demo（3 个 LLM Agent + Python Controller + 确定性门禁；本地 Live + GitHub Pages 静态回放；不做公网 Live 托管）
 
@@ -20,7 +20,7 @@
 | 团队 | 3 个 LLM Agent：Orchestrator、Researcher（取证→建模→中英文撰写 3 子步骤）、Reviewer（每轮全新上下文）；纯 Python Controller + 门禁；Owner 保留签核 |
 | 政策/预算（D-08=A） | `required_clean_reviews=1`；`blocking_severities=[BLOCKER,MAJOR]`；`max_rounds=3`；`max_attempts_per_step=2`；`llm_timeout_seconds=90`；`max_tool_calls_per_round=25`；`max_total_active_seconds=900`；`limit_check=step_boundary`；引用覆盖 100%；数值容差 0；`allow_rating=false`；`allow_target_price=true` |
 | 审批/经验（D-09=A） | 必须 Owner 在页面点击「批准交付」；`POST /feedback` 仅记录（`data/experiences.json`，`enabled=false`），不自动注入；不做完整 Evo；README/docs/about 写明「未实现完整 Evo」 |
-| 证据与公开（D-07/D-11/D-12） | 本地 Live；GitHub Pages 静态回放已确认启用（E-13，真实 Live 交付后发布）；D-11 标准证据包（1 次 live 导出 + 关键截图，不要求录屏）；D-12 README 署名（姓名/学号待 Owner 提供） |
+| 证据与公开（D-07/D-11/D-12） | 本地 Live；GitHub Pages 静态回放已启用并上线（E-13）；D-11 标准证据包（1 次 live 导出 + 关键截图，不要求录屏）；D-12 README 署名：**刘承禹 / 学号 26210660033**（Owner 已提供） |
 
 ---
 
@@ -223,7 +223,7 @@ state 字段：`schema_version`、`project_id`、`run_id`、`request_id`、`pare
 - **P2 后端内核与工具** — ✅ **已完成（2026-12-20）**：`app/core/*`（state/budget/store/artifacts/inputs/gates/manifest/recovery/updates/controller/errors）、`app/tools/*`（finance 含 CLI、evidence、pit、citations、wording、report、docparse）、`app/api/routes.py`、`app/main.py`；测试 fixture（`tests/p2_fixtures.py`）与单测；退出条件：**280 tests OK（unittest + pytest；合成 fixture，无真实 LLM 调用）**。新增文件清单与结果见 `docs/verification.md` §2.6–§2.7；`.gitignore` 增补忽略 `data/experiences.json`。已由 Owner 手工 `git push`（`82889df`）。
 - **P3 Agents 与中英文 Web 界面** — ✅ **已完成（2026-12-20）**：`app/agents/*`（`llm_client`/`orchestrator`/`researcher`/`reviewer`/`pipeline`/`catalog`/`mock_llm`/`common`）、Jinja2 页面（首页/工作台/about/回放）与原生 JS/CSS（轮询、按钮、中英文切换、引用弹窗）、`app/core/recorded.py` 与只读回放端点、`scripts/make_recorded.py`/`export_evidence.py`；**370 项自动化测试通过（P1 21 + P2 259 + P3 90）**；mock LLM 初始/更新干跑与真实 LLM 小样冒烟结果见 `docs/verification.md` §2.8。退出：页面/接口对接完整链路（mock 级）、双语/目标价渲染正确、回放只读、无 key 提示正确。已由 Owner 手工 `git push`（`6e8f83a`）；P4 真实 Live 交付与演练已完成。
 - **P4 真实 Live run、恢复与更新** — ✅ **已完成（2026-12-20）**：本地 `uvicorn` + 真实 `.env`；E-07 复跑 OK；首次覆盖 `run-20261220-073111-4d80ea` 经“暂停→停止服务→重启→对账恢复→从检查点继续”后到 `AWAITING_APPROVAL`（round 2 clean，10 次真实 LLM 调用，9 组门禁 pass），由 **Owner 本人在页面点击「批准交付」** → `DELIVERED`；2026Q3 linked update `run-20261220-074031-050f5c`（parent=上述 run，as_of=2026-10-29）重复触发返回同一 run（仅 1 个 linked run），round 1 clean 后由 Owner 页面批准 → `DELIVERED`；`output/<run_id>/` 各 14 个文件、`G-MAN-01` 0 findings、审计 JSON 与 10 张截图齐全；修复暂停 checkpoint 竞态与 Reviewer update 时点规则（详见 `docs/verification.md` §2.9）。已由 Owner 手工 `git push`（`1c652b7`）；P5 见下。
-- **P5 文档、GitHub Pages 静态回放与提交** — ✅ **已完成（2026-12-20，E-13 通过；H3/H4 经 Owner 确认通过）**：`data/recorded/` 两个真实已交付 run 的 RECORDED-REFERENCE 快照；`scripts/build_pages.py` + `app/templates/static_pages/` + `app/static/{static_pages.css,replay.js}` 生成 40 文件纯静态只读站点（相对链接、每页 `STATIC 回放，非实时`、无 Live/写表面/key）；`.github/workflows/ci.yml` 与 `pages.yml`（升级 checkout@v7 等支持 SHA-256）；Owner 启用 Pages 并 push，CI run `50633974679` 与 Pages run `50633974697` success；`tests/test_pages_p5.py` 7 项（总 **377 tests OK / 377 passed**）。匿名访问 https://lcy09.github.io/iAnal/ 验证通过（首页/列表/关于/2 详情/4 个字节级 memo/36 链接全 200/未知路径 404 自定义页/无 cookie/无 key），4 张匿名截图与完整记录见 `docs/verification.md` §2.10。最终文档提交已本地 commit，待 Owner 最终 `git push`；README 姓名/学号待填（D-12）；ZIP 按需。
+- **P5 文档、GitHub Pages 静态回放与提交** — ✅ **已完成（2026-12-20，E-13 通过；H3/H4 经 Owner 确认通过）**：`data/recorded/` 两个真实已交付 run 的 RECORDED-REFERENCE 快照；`scripts/build_pages.py` + `app/templates/static_pages/` + `app/static/{static_pages.css,replay.js}` 生成 40 文件纯静态只读站点（相对链接、每页 `STATIC 回放，非实时`、无 Live/写表面/key）；`.github/workflows/ci.yml` 与 `pages.yml`（升级 checkout@v7 等支持 SHA-256）；Owner 启用 Pages 并 push，CI run `50633974679` 与 Pages run `50633974697` success；`tests/test_pages_p5.py` 7 项（总 **377 tests OK / 377 passed**）。匿名访问 https://lcy09.github.io/iAnal/ 验证通过（首页/列表/关于/2 详情/4 个静态 memo/36 链接全 200/未知路径 404 自定义页/无 cookie/无 key），4 张匿名截图与完整记录见 `docs/verification.md` §2.10。Owner 反馈修订（`6934a61`）：README 清理为仅项目流程与功能并署名刘承禹/26210660033；引用可见标签改为紧凑 `EV-001`（内部六位 ID/锚点不变），CI/Pages 重部署与匿名复核通过。最终文档提交已本地 commit，待 Owner 最终 `git push`；ZIP 按需。
 - 每阶段 AI 完成本地 commit（不 push），Owner 按 `Manual&Guideline\Manual\Git手工Push操作指南.md` 手工 `git push`（首次 `git push -u origin main`，输入 passphrase）。
 
 ---

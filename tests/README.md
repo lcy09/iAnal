@@ -36,7 +36,7 @@ python -X utf8 -m pytest -q                        # 377 passed（可选）
 | `test_scripts_p3.py` | 6 | P3：`scripts/make_recorded.py` 只读快照生成/幂等/未交付与篡改拒绝/路径穿越防护；`scripts/export_evidence.py` 审计 JSON/G-MAN-01/篡改失败 |
 | `test_web_ui_templates.py` | 18 | P3：Jinja2 模板渲染契约、上下文缺失容忍、HTML 转义（XSS）、只读回放页无写控件/轮询、静态 CSS/JS 关键 token（纯 Jinja2 渲染，无 FastAPI/浏览器） |
 | `test_web_p3.py` | 5 | P3：Web 页面与静态资源、无 key 提示/409、经 API 的 mock 流水线（initiation + update）、中英文预览与目标价渲染、证据/模型/最新评审只读端点、一次性反馈仅记录、Owner 批准交付、`/recorded` 只读回放页与快照产物、404/422 边界 |
-| `test_pages_p5.py` | 7 | P5：`data/recorded` 快照只读完整且与 `output/` 字节一致；`scripts/build_pages.py` 生成静态站点并字节级复制 memo/manifest/evidence/model/review/tables；所有页面相对链接可解析、均标注 `STATIC 回放，非实时`、无 `/api/`/表单/fetch/innerHTML/写控件/绝对根路径；快照详情/列表/关于/404 契约；空快照与不安全输出目录拒绝；Python 标准库静态 HTTP 匿名访问（无后端）；`ci.yml`/`pages.yml` 工作流契约 |
+| `test_pages_p5.py` | 7 | P5：`data/recorded` 快照只读完整且与 `output/` 字节一致；`scripts/build_pages.py` 生成静态站点并复制 manifest/evidence/model/review/tables 字节一致，memo 仅将可见 `[EV-000001]` 标签缩短为 `[EV-001]`（锚点/data 属性保持六位，含 legacy 六位标签输入测试）；所有页面相对链接可解析、均标注 `STATIC 回放，非实时`、无 `/api/`/表单/fetch/innerHTML/写控件/绝对根路径；快照详情/列表/关于/404 契约；空快照与不安全输出目录拒绝；Python 标准库静态 HTTP 匿名访问（无后端）；`ci.yml`/`pages.yml` 工作流契约 |
 
 > 说明：`test_web_p3.py`、`test_pages_p5.py` 与 `test_llm_client.py` 等 P3–P5 测试仍全部使用临时目录、`MockLLMClient`、`httpx.MockTransport`、本地临时 HTTP Server 或 `TestClient`，**不发起任何真实网络/LLM 请求、不读取真实 `.env`、不写真实 `runs/`/`output/`/`data/recorded/`**。真实 LLM 小样、P4 真实 Live 交付证据与 P5 Pages 匿名验证在 `docs/verification.md` 单独记录，不与本目录的确定性测试混淆。
 >
