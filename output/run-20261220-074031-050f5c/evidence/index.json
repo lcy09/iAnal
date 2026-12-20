@@ -1,0 +1,1122 @@
+{
+  "schema_version": "1.0",
+  "run_id": "run-20261220-074031-050f5c",
+  "as_of": "2026-10-29",
+  "origin": "public",
+  "evidence_set_hash": "sha256:a75464d3645b81b1b793648c8caadd0da3df70b64622369bf6db20bc51200f23",
+  "count": 56,
+  "evidence_items": [
+    {
+      "evidence_id": "EV-000001",
+      "catalog_id": "C-AR-REV",
+      "source_id": "SRC-AR2025-01",
+      "doc_type": "annual_report",
+      "fiscal_period": "FY2025",
+      "origin": "public",
+      "source_url": "http://static.sse.com.cn/disclosure/listedinfo/announcement/c/new/2026-04-27/688795_20260427_CUNP.pdf",
+      "locator": {
+        "section": "近三年主要会计数据和财务指标",
+        "page": 13
+      },
+      "quote": "报告期内，公司实现营业收入150,552.51万元，较上年同期增长243.37%。",
+      "quote_hash": "sha256:497b51f9f4ac4d63d5575620e475f713c7bcdd0e4c167e99a4db9f626c3f184e",
+      "published_at": "2026-04-26",
+      "available_at": "2026-04-27",
+      "source_sha256": "3af6d2bf33e656e6cece411cec5b75a5782703812decfd7d126825083cac0181",
+      "is_estimate": false,
+      "derived_from": []
+    },
+    {
+      "evidence_id": "EV-000002",
+      "catalog_id": "C-AR-NETLOSS",
+      "source_id": "SRC-AR2025-01",
+      "doc_type": "annual_report",
+      "fiscal_period": "FY2025",
+      "origin": "public",
+      "source_url": "http://static.sse.com.cn/disclosure/listedinfo/announcement/c/new/2026-04-27/688795_20260427_CUNP.pdf",
+      "locator": {
+        "section": "重要提示",
+        "page": 2
+      },
+      "quote": "报告期内，公司归属于母公司股东的净利润、归属于母公司股东的扣除非经常性损益后的净利润分别为-100,078.65万元、-108,802.99万元，均为负值。",
+      "quote_hash": "sha256:408fbeaffdf39def9ed0ee2afb84f56899719d93979716ba83e0a4b855046b9a",
+      "published_at": "2026-04-26",
+      "available_at": "2026-04-27",
+      "source_sha256": "3af6d2bf33e656e6cece411cec5b75a5782703812decfd7d126825083cac0181",
+      "is_estimate": false,
+      "derived_from": []
+    },
+    {
+      "evidence_id": "EV-000003",
+      "catalog_id": "C-AR-RD-RATIO",
+      "source_id": "SRC-AR2025-01",
+      "doc_type": "annual_report",
+      "fiscal_period": "FY2025",
+      "origin": "public",
+      "source_url": "http://static.sse.com.cn/disclosure/listedinfo/announcement/c/new/2026-04-27/688795_20260427_CUNP.pdf",
+      "locator": {
+        "section": "重要提示",
+        "page": 2
+      },
+      "quote": "公司持续保持高强度的研发投入，研发投入占营业收入的比例为86.68%。",
+      "quote_hash": "sha256:289c46d386bf6ef3c8aa7e842571f311c86e25996888059c9752768281231fff",
+      "published_at": "2026-04-26",
+      "available_at": "2026-04-27",
+      "source_sha256": "3af6d2bf33e656e6cece411cec5b75a5782703812decfd7d126825083cac0181",
+      "is_estimate": false,
+      "derived_from": []
+    },
+    {
+      "evidence_id": "EV-000004",
+      "catalog_id": "C-AR-RD-AMOUNT",
+      "source_id": "SRC-AR2025-01",
+      "doc_type": "annual_report",
+      "fiscal_period": "FY2025",
+      "origin": "public",
+      "source_url": "http://static.sse.com.cn/disclosure/listedinfo/announcement/c/new/2026-04-27/688795_20260427_CUNP.pdf",
+      "locator": {
+        "section": "经营情况讨论",
+        "page": 4
+      },
+      "quote": "公司目前仍处于核心技术和高性能产品的攻坚期，2025年研发投入高达13.05亿元。",
+      "quote_hash": "sha256:fb881ba94933923a12697886275d80fc4740273a2c47e3e48fa6d5876d5623d6",
+      "published_at": "2026-04-26",
+      "available_at": "2026-04-27",
+      "source_sha256": "3af6d2bf33e656e6cece411cec5b75a5782703812decfd7d126825083cac0181",
+      "is_estimate": false,
+      "derived_from": []
+    },
+    {
+      "evidence_id": "EV-000005",
+      "catalog_id": "C-AR-GM",
+      "source_id": "SRC-AR2025-01",
+      "doc_type": "annual_report",
+      "fiscal_period": "FY2025",
+      "origin": "public",
+      "source_url": "http://static.sse.com.cn/disclosure/listedinfo/announcement/c/new/2026-04-27/688795_20260427_CUNP.pdf",
+      "locator": {
+        "section": "经营情况讨论",
+        "page": 23
+      },
+      "quote": "2025年，公司实现营业收入150,552.51万元，较上年同期增长243.37%。公司毛利总额达到98,718.61万元，较上年同期增长218.43%。整体毛利率水平达到65.57%。",
+      "quote_hash": "sha256:a72bca8be839e0b7dddd8bf9de386b9d58baa84f3a5ea74161c531937a42ca5c",
+      "published_at": "2026-04-26",
+      "available_at": "2026-04-27",
+      "source_sha256": "3af6d2bf33e656e6cece411cec5b75a5782703812decfd7d126825083cac0181",
+      "is_estimate": false,
+      "derived_from": []
+    },
+    {
+      "evidence_id": "EV-000006",
+      "catalog_id": "C-AR-OCF",
+      "source_id": "SRC-AR2025-01",
+      "doc_type": "annual_report",
+      "fiscal_period": "FY2025",
+      "origin": "public",
+      "source_url": "http://static.sse.com.cn/disclosure/listedinfo/announcement/c/new/2026-04-27/688795_20260427_CUNP.pdf",
+      "locator": {
+        "section": "近三年主要会计数据",
+        "page": 13
+      },
+      "quote": "经营活动产生的现金流量净额 -2,956,389,729.92 -1,954,508,849.62 不适用",
+      "quote_hash": "sha256:2e1d6500d239af4611be6e59897baeeb2496b1e5595bfbd0815ddfd61aa060c5",
+      "published_at": "2026-04-26",
+      "available_at": "2026-04-27",
+      "source_sha256": "3af6d2bf33e656e6cece411cec5b75a5782703812decfd7d126825083cac0181",
+      "is_estimate": false,
+      "derived_from": []
+    },
+    {
+      "evidence_id": "EV-000007",
+      "catalog_id": "C-AR-ASSETS",
+      "source_id": "SRC-AR2025-01",
+      "doc_type": "annual_report",
+      "fiscal_period": "FY2025",
+      "origin": "public",
+      "source_url": "http://static.sse.com.cn/disclosure/listedinfo/announcement/c/new/2026-04-27/688795_20260427_CUNP.pdf",
+      "locator": {
+        "section": "近三年主要会计数据",
+        "page": 13
+      },
+      "quote": "总资产 15,338,632,663.40 7,082,396,352.66 116.57",
+      "quote_hash": "sha256:8473b3d27e5ea703d1d5b49c338a2e83be9949c2a16c85c289245e8819abb29f",
+      "published_at": "2026-04-26",
+      "available_at": "2026-04-27",
+      "source_sha256": "3af6d2bf33e656e6cece411cec5b75a5782703812decfd7d126825083cac0181",
+      "is_estimate": false,
+      "derived_from": []
+    },
+    {
+      "evidence_id": "EV-000008",
+      "catalog_id": "C-AR-EQUITY",
+      "source_id": "SRC-AR2025-01",
+      "doc_type": "annual_report",
+      "fiscal_period": "FY2025",
+      "origin": "public",
+      "source_url": "http://static.sse.com.cn/disclosure/listedinfo/announcement/c/new/2026-04-27/688795_20260427_CUNP.pdf",
+      "locator": {
+        "section": "近三年主要会计数据",
+        "page": 13
+      },
+      "quote": "归属于上市公司股东的净资产 11,459,014,260.38 4,489,976,325.04 155.21",
+      "quote_hash": "sha256:c473ff7eb7f3a6a355ea802f36bd50ac1210f5e3040c306c141bca267359c01a",
+      "published_at": "2026-04-26",
+      "available_at": "2026-04-27",
+      "source_sha256": "3af6d2bf33e656e6cece411cec5b75a5782703812decfd7d126825083cac0181",
+      "is_estimate": false,
+      "derived_from": []
+    },
+    {
+      "evidence_id": "EV-000009",
+      "catalog_id": "C-AR-INVENTORY",
+      "source_id": "SRC-AR2025-01",
+      "doc_type": "annual_report",
+      "fiscal_period": "FY2025",
+      "origin": "public",
+      "source_url": "http://static.sse.com.cn/disclosure/listedinfo/announcement/c/new/2026-04-27/688795_20260427_CUNP.pdf",
+      "locator": {
+        "section": "风险因素",
+        "page": 34
+      },
+      "quote": "报告期末，公司存货账面价值为133,206.85万元，占总资产的比重为8.68%。",
+      "quote_hash": "sha256:8a551a17fd42a98972bb8347890f1150800de6dad03ff5e7ad9d46168029c2d7",
+      "published_at": "2026-04-26",
+      "available_at": "2026-04-27",
+      "source_sha256": "3af6d2bf33e656e6cece411cec5b75a5782703812decfd7d126825083cac0181",
+      "is_estimate": false,
+      "derived_from": []
+    },
+    {
+      "evidence_id": "EV-000010",
+      "catalog_id": "C-AR-CUSTOMERS",
+      "source_id": "SRC-AR2025-01",
+      "doc_type": "annual_report",
+      "fiscal_period": "FY2025",
+      "origin": "public",
+      "source_url": "http://static.sse.com.cn/disclosure/listedinfo/announcement/c/new/2026-04-27/688795_20260427_CUNP.pdf",
+      "locator": {
+        "section": "主要销售客户情况",
+        "page": 38
+      },
+      "quote": "前五名客户销售额137,549.38万元，占年度销售总额91.36%；其中前五名客户销售额中关联方销售额0万元，占年度销售总额0%。",
+      "quote_hash": "sha256:5bf9937c80692c86ae50aa7d844fee9f884dc424f0f0ace220099c15792d2f3c",
+      "published_at": "2026-04-26",
+      "available_at": "2026-04-27",
+      "source_sha256": "3af6d2bf33e656e6cece411cec5b75a5782703812decfd7d126825083cac0181",
+      "is_estimate": false,
+      "derived_from": []
+    },
+    {
+      "evidence_id": "EV-000011",
+      "catalog_id": "C-AR-CLIENT-RISK",
+      "source_id": "SRC-AR2025-01",
+      "doc_type": "annual_report",
+      "fiscal_period": "FY2025",
+      "origin": "public",
+      "source_url": "http://static.sse.com.cn/disclosure/listedinfo/announcement/c/new/2026-04-27/688795_20260427_CUNP.pdf",
+      "locator": {
+        "section": "风险因素",
+        "page": 34
+      },
+      "quote": "近三年公司客户集中度处于较高水平。",
+      "quote_hash": "sha256:fb3dab02f8910a44e7cd98e89e49e633dbc8e3199819907af92f5c9ecf076fe3",
+      "published_at": "2026-04-26",
+      "available_at": "2026-04-27",
+      "source_sha256": "3af6d2bf33e656e6cece411cec5b75a5782703812decfd7d126825083cac0181",
+      "is_estimate": false,
+      "derived_from": []
+    },
+    {
+      "evidence_id": "EV-000012",
+      "catalog_id": "C-AR-SBC",
+      "source_id": "SRC-AR2025-01",
+      "doc_type": "annual_report",
+      "fiscal_period": "FY2025",
+      "origin": "public",
+      "source_url": "http://static.sse.com.cn/disclosure/listedinfo/announcement/c/new/2026-04-27/688795_20260427_CUNP.pdf",
+      "locator": {
+        "section": "重要提示",
+        "page": 2
+      },
+      "quote": "扣除股份支付影响因素后，公司2025年净利润为亏损64,810.98万元，较上年同期同口径净利润亏损收窄84,691.22万元，收窄比例达56.65%。",
+      "quote_hash": "sha256:4a52e22d4dd4aa2b3f5dc39d331c656f67238bd384fc799398c1cc430548dba9",
+      "published_at": "2026-04-26",
+      "available_at": "2026-04-27",
+      "source_sha256": "3af6d2bf33e656e6cece411cec5b75a5782703812decfd7d126825083cac0181",
+      "is_estimate": false,
+      "derived_from": []
+    },
+    {
+      "evidence_id": "EV-000013",
+      "catalog_id": "C-AR-NODIV",
+      "source_id": "SRC-AR2025-01",
+      "doc_type": "annual_report",
+      "fiscal_period": "FY2025",
+      "origin": "public",
+      "source_url": "http://static.sse.com.cn/disclosure/listedinfo/announcement/c/new/2026-04-27/688795_20260427_CUNP.pdf",
+      "locator": {
+        "section": "重要提示",
+        "page": 2
+      },
+      "quote": "公司2025年度拟不进行利润分配（包括不派发现金红利，不送红股，不以资本公积金转增股本及其他形式的分配）。",
+      "quote_hash": "sha256:9847ac7c4a3c8b78c6025d08afcb2b8afd13765085f570219ee6bcf65ab88aa1",
+      "published_at": "2026-04-26",
+      "available_at": "2026-04-27",
+      "source_sha256": "3af6d2bf33e656e6cece411cec5b75a5782703812decfd7d126825083cac0181",
+      "is_estimate": false,
+      "derived_from": []
+    },
+    {
+      "evidence_id": "EV-000014",
+      "catalog_id": "C-AR-PRODUCTS",
+      "source_id": "SRC-AR2025-01",
+      "doc_type": "annual_report",
+      "fiscal_period": "FY2025",
+      "origin": "public",
+      "source_url": "http://static.sse.com.cn/disclosure/listedinfo/announcement/c/new/2026-04-27/688795_20260427_CUNP.pdf",
+      "locator": {
+        "section": "业务与产品线",
+        "page": 18
+      },
+      "quote": "目前，公司的主要产品线包括云端产品线、边缘与终端产品线。",
+      "quote_hash": "sha256:cdcfe6e0d36b5d5f3baba49f5d5a63deca577a73b32f472c98ba35e5239ed3f9",
+      "published_at": "2026-04-26",
+      "available_at": "2026-04-27",
+      "source_sha256": "3af6d2bf33e656e6cece411cec5b75a5782703812decfd7d126825083cac0181",
+      "is_estimate": false,
+      "derived_from": []
+    },
+    {
+      "evidence_id": "EV-000015",
+      "catalog_id": "C-AR-CLOUD",
+      "source_id": "SRC-AR2025-01",
+      "doc_type": "annual_report",
+      "fiscal_period": "FY2025",
+      "origin": "public",
+      "source_url": "http://static.sse.com.cn/disclosure/listedinfo/announcement/c/new/2026-04-27/688795_20260427_CUNP.pdf",
+      "locator": {
+        "section": "业务与产品线",
+        "page": 18
+      },
+      "quote": "云端产品线目前主要包括云端智算板卡、智算一体机以及智算集群。",
+      "quote_hash": "sha256:8e870c50c48f9d6fe2f380a17d458902e2ad4d866bae36fc73a33ad80f4de53a",
+      "published_at": "2026-04-26",
+      "available_at": "2026-04-27",
+      "source_sha256": "3af6d2bf33e656e6cece411cec5b75a5782703812decfd7d126825083cac0181",
+      "is_estimate": false,
+      "derived_from": []
+    },
+    {
+      "evidence_id": "EV-000016",
+      "catalog_id": "C-AR-MUSA",
+      "source_id": "SRC-AR2025-01",
+      "doc_type": "annual_report",
+      "fiscal_period": "FY2025",
+      "origin": "public",
+      "source_url": "http://static.sse.com.cn/disclosure/listedinfo/announcement/c/new/2026-04-27/688795_20260427_CUNP.pdf",
+      "locator": {
+        "section": "业务与产品线",
+        "page": 18
+      },
+      "quote": "摩尔线程在国内GPU领域处于领先地位，基于自主研发的MUSA架构，公司率先实现了单芯片架构同时支持AI计算加速、图形渲染、物理仿真和科学计算、超高清视频编解码的技术突破",
+      "quote_hash": "sha256:2a936072304a00f52103f552622052015e31d752cca4d56eefd61f0ebbc92d1a",
+      "published_at": "2026-04-26",
+      "available_at": "2026-04-27",
+      "source_sha256": "3af6d2bf33e656e6cece411cec5b75a5782703812decfd7d126825083cac0181",
+      "is_estimate": false,
+      "derived_from": []
+    },
+    {
+      "evidence_id": "EV-000017",
+      "catalog_id": "C-AR-S5000",
+      "source_id": "SRC-AR2025-01",
+      "doc_type": "annual_report",
+      "fiscal_period": "FY2025",
+      "origin": "public",
+      "source_url": "http://static.sse.com.cn/disclosure/listedinfo/announcement/c/new/2026-04-27/688795_20260427_CUNP.pdf",
+      "locator": {
+        "section": "经营情况讨论",
+        "page": 4
+      },
+      "quote": "云端方面，公司旗舰级AI训推一体智算卡MTT S5000面向大模型训练、推理及高性能计算等场景设计，单卡稠密AI算力最高可达1,000 TFLOPS，具备全精度、全功能通用计算能力。",
+      "quote_hash": "sha256:23b457220130ae655ed22178831b9fc6c27c0633550e984ddd9860096c1ad86c",
+      "published_at": "2026-04-26",
+      "available_at": "2026-04-27",
+      "source_sha256": "3af6d2bf33e656e6cece411cec5b75a5782703812decfd7d126825083cac0181",
+      "is_estimate": false,
+      "derived_from": []
+    },
+    {
+      "evidence_id": "EV-000018",
+      "catalog_id": "C-AR-KUAE",
+      "source_id": "SRC-AR2025-01",
+      "doc_type": "annual_report",
+      "fiscal_period": "FY2025",
+      "origin": "public",
+      "source_url": "http://static.sse.com.cn/disclosure/listedinfo/announcement/c/new/2026-04-27/688795_20260427_CUNP.pdf",
+      "locator": {
+        "section": "经营情况讨论",
+        "page": 4
+      },
+      "quote": "基于MTT S5000搭建的夸娥万卡级集群已完成部署并实现上线服务，集群浮点运算能力达10 Exa-Flops。",
+      "quote_hash": "sha256:f055ace93102ecf6679f09c6b989deb0a2ba697b47c9c0eed50899c71a2662f9",
+      "published_at": "2026-04-26",
+      "available_at": "2026-04-27",
+      "source_sha256": "3af6d2bf33e656e6cece411cec5b75a5782703812decfd7d126825083cac0181",
+      "is_estimate": false,
+      "derived_from": []
+    },
+    {
+      "evidence_id": "EV-000019",
+      "catalog_id": "C-AR-SHARES",
+      "source_id": "SRC-AR2025-01",
+      "doc_type": "annual_report",
+      "fiscal_period": "FY2025",
+      "origin": "public",
+      "source_url": "http://static.sse.com.cn/disclosure/listedinfo/announcement/c/new/2026-04-27/688795_20260427_CUNP.pdf",
+      "locator": {
+        "section": "股份变动",
+        "page": 109
+      },
+      "quote": "本次公开发行后的总股本为470,028,217股。",
+      "quote_hash": "sha256:801a65f86367c78a80bafc1d6e9e6189614902abc66921de9cf60f640fbf1bc3",
+      "published_at": "2026-04-26",
+      "available_at": "2026-04-27",
+      "source_sha256": "3af6d2bf33e656e6cece411cec5b75a5782703812decfd7d126825083cac0181",
+      "is_estimate": false,
+      "derived_from": []
+    },
+    {
+      "evidence_id": "EV-000020",
+      "catalog_id": "C-AR-IP",
+      "source_id": "SRC-AR2025-03",
+      "doc_type": "news_article",
+      "fiscal_period": "FY2025 / 2026Q1",
+      "origin": "public",
+      "source_url": "https://news.cn/finance/20260427/1d72c60dd1074cbdb137500fe312e6c1/c.html",
+      "locator": {
+        "section": "文章段落（知识产权）"
+      },
+      "quote": "截至2025年12月31日，摩尔线程累计已申请2014项知识产权，其中发明专利1743项，累计获得知识产权806项，发明专利590项。",
+      "quote_hash": "sha256:2b75afbfd18847f97894d966621f4568d8f1139b7c28c51f9a710d307e830f7a",
+      "published_at": "2026-04-27",
+      "available_at": "2026-04-27",
+      "source_sha256": "b3473cd86bda941ccaa4c1ad9b6b6b6be456c169479e1e1e36db36783b22c95c",
+      "is_estimate": false,
+      "derived_from": []
+    },
+    {
+      "evidence_id": "EV-000021",
+      "catalog_id": "C-Q1-REV",
+      "source_id": "SRC-Q1-2026-01",
+      "doc_type": "quarterly_report",
+      "fiscal_period": "2026Q1",
+      "origin": "public",
+      "source_url": "http://static.cninfo.com.cn/finalpage/2026-04-27/1225197642.PDF",
+      "locator": {
+        "section": "主要会计数据",
+        "page": 1
+      },
+      "quote": "营业收入 737,595,528.38 288,858,580.67 155.35",
+      "quote_hash": "sha256:3780edce565296cb1d1c7f68e626386fd976800bb510044dcbd30b260b7a88fe",
+      "published_at": "2026-04-26",
+      "available_at": "2026-04-27",
+      "source_sha256": "37dfb037447b9bca1bb8d9758b3948f218321d12eec8ad347475dc2b7fc30cc1",
+      "is_estimate": false,
+      "derived_from": []
+    },
+    {
+      "evidence_id": "EV-000022",
+      "catalog_id": "C-Q1-NET",
+      "source_id": "SRC-Q1-2026-01",
+      "doc_type": "quarterly_report",
+      "fiscal_period": "2026Q1",
+      "origin": "public",
+      "source_url": "http://static.cninfo.com.cn/finalpage/2026-04-27/1225197642.PDF",
+      "locator": {
+        "section": "主要会计数据",
+        "page": 1
+      },
+      "quote": "归属于上市公司股东的净利润 29,359,218.61 -112,487,912.42 不适用",
+      "quote_hash": "sha256:e4b05969ebbd0cae842ac979640cfeeff411c8805c733ed9f99a091b8c598228",
+      "published_at": "2026-04-26",
+      "available_at": "2026-04-27",
+      "source_sha256": "37dfb037447b9bca1bb8d9758b3948f218321d12eec8ad347475dc2b7fc30cc1",
+      "is_estimate": false,
+      "derived_from": []
+    },
+    {
+      "evidence_id": "EV-000023",
+      "catalog_id": "C-Q1-DEDUCT",
+      "source_id": "SRC-Q1-2026-01",
+      "doc_type": "quarterly_report",
+      "fiscal_period": "2026Q1",
+      "origin": "public",
+      "source_url": "http://static.cninfo.com.cn/finalpage/2026-04-27/1225197642.PDF",
+      "locator": {
+        "section": "主要会计数据",
+        "page": 1
+      },
+      "quote": "归属于上市公司股东的扣除非经常性损益的净利润 -54,282,163.01 -136,051,621.86 不适用",
+      "quote_hash": "sha256:0e1f4217eb317c2581b777d50af5976cee31b6d14a1919a679b7533e4c6495e7",
+      "published_at": "2026-04-26",
+      "available_at": "2026-04-27",
+      "source_sha256": "37dfb037447b9bca1bb8d9758b3948f218321d12eec8ad347475dc2b7fc30cc1",
+      "is_estimate": false,
+      "derived_from": []
+    },
+    {
+      "evidence_id": "EV-000024",
+      "catalog_id": "C-Q1-CF",
+      "source_id": "SRC-Q1-2026-01",
+      "doc_type": "quarterly_report",
+      "fiscal_period": "2026Q1",
+      "origin": "public",
+      "source_url": "http://static.cninfo.com.cn/finalpage/2026-04-27/1225197642.PDF",
+      "locator": {
+        "section": "主要会计数据",
+        "page": 1
+      },
+      "quote": "经营活动产生的现金流量净额 -1,486,677,155.05 -751,828,091.55 不适用",
+      "quote_hash": "sha256:23451370176f889013095210364069196ac78231fd67635cd548bc04d98677c1",
+      "published_at": "2026-04-26",
+      "available_at": "2026-04-27",
+      "source_sha256": "37dfb037447b9bca1bb8d9758b3948f218321d12eec8ad347475dc2b7fc30cc1",
+      "is_estimate": false,
+      "derived_from": []
+    },
+    {
+      "evidence_id": "EV-000025",
+      "catalog_id": "C-Q1-RD",
+      "source_id": "SRC-Q1-2026-01",
+      "doc_type": "quarterly_report",
+      "fiscal_period": "2026Q1",
+      "origin": "public",
+      "source_url": "http://static.cninfo.com.cn/finalpage/2026-04-27/1225197642.PDF",
+      "locator": {
+        "section": "主要会计数据",
+        "page": 1
+      },
+      "quote": "研发投入占营业收入的比例（%） 50.03 85.20 减少35.17个百分点",
+      "quote_hash": "sha256:2b9463eba7691247c3cd9fb54f38f0790ce20acd2401dd4fc0bd7b7cad9fe7e6",
+      "published_at": "2026-04-26",
+      "available_at": "2026-04-27",
+      "source_sha256": "37dfb037447b9bca1bb8d9758b3948f218321d12eec8ad347475dc2b7fc30cc1",
+      "is_estimate": false,
+      "derived_from": []
+    },
+    {
+      "evidence_id": "EV-000026",
+      "catalog_id": "C-H1-REV",
+      "source_id": "SRC-H1-2026-01",
+      "doc_type": "semi_annual_report",
+      "fiscal_period": "2026H1",
+      "origin": "public",
+      "source_url": "https://static.sse.com.cn/disclosure/listedinfo/announcement/c/new/2026-08-10/688795_20260810_UTD9.pdf",
+      "locator": {
+        "section": "主要会计数据",
+        "page": 10
+      },
+      "quote": "营业收入 1,736,309,066.25 701,761,937.72 147.42",
+      "quote_hash": "sha256:58ce567a5c381579f3dc2e97a2166c0fc8eeaeb0d6c92bea4ab74d5dc7654cc2",
+      "published_at": "2026-08-09",
+      "available_at": "2026-08-10",
+      "source_sha256": "8fd50e971e9a72042aed6debf5bfbb158f16205f503adf5ffe58113ba2d81a26",
+      "is_estimate": false,
+      "derived_from": []
+    },
+    {
+      "evidence_id": "EV-000027",
+      "catalog_id": "C-H1-NET",
+      "source_id": "SRC-H1-2026-01",
+      "doc_type": "semi_annual_report",
+      "fiscal_period": "2026H1",
+      "origin": "public",
+      "source_url": "https://static.sse.com.cn/disclosure/listedinfo/announcement/c/new/2026-08-10/688795_20260810_UTD9.pdf",
+      "locator": {
+        "section": "主要会计数据",
+        "page": 10
+      },
+      "quote": "归属于上市公司股东的净利润 -11,563,095.44 -270,942,340.80 不适用",
+      "quote_hash": "sha256:a6fded7c89e5811e60b067a2a71013e25b1eca0251d5dfd781dfb57481135718",
+      "published_at": "2026-08-09",
+      "available_at": "2026-08-10",
+      "source_sha256": "8fd50e971e9a72042aed6debf5bfbb158f16205f503adf5ffe58113ba2d81a26",
+      "is_estimate": false,
+      "derived_from": []
+    },
+    {
+      "evidence_id": "EV-000028",
+      "catalog_id": "C-H1-DEDUCT",
+      "source_id": "SRC-H1-2026-01",
+      "doc_type": "semi_annual_report",
+      "fiscal_period": "2026H1",
+      "origin": "public",
+      "source_url": "https://static.sse.com.cn/disclosure/listedinfo/announcement/c/new/2026-08-10/688795_20260810_UTD9.pdf",
+      "locator": {
+        "section": "主要会计数据",
+        "page": 10
+      },
+      "quote": "归属于上市公司股东的扣除非经常性损益的净利润 -150,821,800.29 -316,684,573.85 不适用",
+      "quote_hash": "sha256:4d4c8de397b78a5aea6e3df3e25325bbf454099697614cbe80985ceff584e0cd",
+      "published_at": "2026-08-09",
+      "available_at": "2026-08-10",
+      "source_sha256": "8fd50e971e9a72042aed6debf5bfbb158f16205f503adf5ffe58113ba2d81a26",
+      "is_estimate": false,
+      "derived_from": []
+    },
+    {
+      "evidence_id": "EV-000029",
+      "catalog_id": "C-H1-GM",
+      "source_id": "SRC-H1-2026-01",
+      "doc_type": "semi_annual_report",
+      "fiscal_period": "2026H1",
+      "origin": "public",
+      "source_url": "https://static.sse.com.cn/disclosure/listedinfo/announcement/c/new/2026-08-10/688795_20260810_UTD9.pdf",
+      "locator": {
+        "section": "经营情况讨论",
+        "page": 17
+      },
+      "quote": "整体毛利率水平达到56.95%。",
+      "quote_hash": "sha256:2d955f2c32fd3d3d6bc228cd22b9c23a98566e04a1b9bc25e4a232eb25186b95",
+      "published_at": "2026-08-09",
+      "available_at": "2026-08-10",
+      "source_sha256": "8fd50e971e9a72042aed6debf5bfbb158f16205f503adf5ffe58113ba2d81a26",
+      "is_estimate": false,
+      "derived_from": []
+    },
+    {
+      "evidence_id": "EV-000030",
+      "catalog_id": "C-H1-OCF",
+      "source_id": "SRC-H1-2026-01",
+      "doc_type": "semi_annual_report",
+      "fiscal_period": "2026H1",
+      "origin": "public",
+      "source_url": "https://static.sse.com.cn/disclosure/listedinfo/announcement/c/new/2026-08-10/688795_20260810_UTD9.pdf",
+      "locator": {
+        "section": "主要会计数据",
+        "page": 10
+      },
+      "quote": "经营活动产生的现金流量净额 -2,168,986,796.01 -1,164,254,274.78 不适用",
+      "quote_hash": "sha256:788c1474796fcaa5d8edd1bd0babe0dd49797dd324ab10b3823d3ee4b6b112da",
+      "published_at": "2026-08-09",
+      "available_at": "2026-08-10",
+      "source_sha256": "8fd50e971e9a72042aed6debf5bfbb158f16205f503adf5ffe58113ba2d81a26",
+      "is_estimate": false,
+      "derived_from": []
+    },
+    {
+      "evidence_id": "EV-000031",
+      "catalog_id": "C-H1-INV",
+      "source_id": "SRC-H1-2026-01",
+      "doc_type": "semi_annual_report",
+      "fiscal_period": "2026H1",
+      "origin": "public",
+      "source_url": "https://static.sse.com.cn/disclosure/listedinfo/announcement/c/new/2026-08-10/688795_20260810_UTD9.pdf",
+      "locator": {
+        "section": "风险因素",
+        "page": 28
+      },
+      "quote": "报告期末，公司存货账面价值为354,970.30万元，占总资产的比重为20.97%。",
+      "quote_hash": "sha256:9dd8d488eeeedcfcdc164d7eb37d3e177831d1d99d1759970970b5adc39ad65c",
+      "published_at": "2026-08-09",
+      "available_at": "2026-08-10",
+      "source_sha256": "8fd50e971e9a72042aed6debf5bfbb158f16205f503adf5ffe58113ba2d81a26",
+      "is_estimate": false,
+      "derived_from": []
+    },
+    {
+      "evidence_id": "EV-000032",
+      "catalog_id": "C-H1-RD",
+      "source_id": "SRC-H1-2026-01",
+      "doc_type": "semi_annual_report",
+      "fiscal_period": "2026H1",
+      "origin": "public",
+      "source_url": "https://static.sse.com.cn/disclosure/listedinfo/announcement/c/new/2026-08-10/688795_20260810_UTD9.pdf",
+      "locator": {
+        "section": "主要会计数据",
+        "page": 10
+      },
+      "quote": "研发投入占营业收入的比例（%） 44.30 79.33 减少35.03个百分点",
+      "quote_hash": "sha256:71eba93ba3463efea3b1a6a656e68d6a97504a5a8b0ae97fc644d46821106be6",
+      "published_at": "2026-08-09",
+      "available_at": "2026-08-10",
+      "source_sha256": "8fd50e971e9a72042aed6debf5bfbb158f16205f503adf5ffe58113ba2d81a26",
+      "is_estimate": false,
+      "derived_from": []
+    },
+    {
+      "evidence_id": "EV-000033",
+      "catalog_id": "C-H1-ADJ",
+      "source_id": "SRC-H1-2026-01",
+      "doc_type": "semi_annual_report",
+      "fiscal_period": "2026H1",
+      "origin": "public",
+      "source_url": "https://static.sse.com.cn/disclosure/listedinfo/announcement/c/new/2026-08-10/688795_20260810_UTD9.pdf",
+      "locator": {
+        "section": "股份支付影响",
+        "page": 11
+      },
+      "quote": "扣除股份支付影响后的净利润 83,531,641.86 -165,770,206.69",
+      "quote_hash": "sha256:b2bde1b83c92f1e0bd136a4973b8248bf23302cb7b0b503224a2d3bb6f27231f",
+      "published_at": "2026-08-09",
+      "available_at": "2026-08-10",
+      "source_sha256": "8fd50e971e9a72042aed6debf5bfbb158f16205f503adf5ffe58113ba2d81a26",
+      "is_estimate": false,
+      "derived_from": []
+    },
+    {
+      "evidence_id": "EV-000034",
+      "catalog_id": "C-H1-SUBSIDY",
+      "source_id": "SRC-H1-2026-01",
+      "doc_type": "semi_annual_report",
+      "fiscal_period": "2026H1",
+      "origin": "public",
+      "source_url": "https://static.sse.com.cn/disclosure/listedinfo/announcement/c/new/2026-08-10/688795_20260810_UTD9.pdf",
+      "locator": {
+        "section": "非经常性损益",
+        "page": 11
+      },
+      "quote": "计入当期损益的政府补助，但与公司正常经营业务密切相关、符合国家政策规定、按照确定的标准享有、对公司损益产生持续影响的政府补助除外 88,231,303.25",
+      "quote_hash": "sha256:f18ed1d1ad37dba5c7bffbe9d472d2fff6def6212292c2e5eacb49a3904ee91a",
+      "published_at": "2026-08-09",
+      "available_at": "2026-08-10",
+      "source_sha256": "8fd50e971e9a72042aed6debf5bfbb158f16205f503adf5ffe58113ba2d81a26",
+      "is_estimate": false,
+      "derived_from": []
+    },
+    {
+      "evidence_id": "EV-000035",
+      "catalog_id": "C-H1-BIZ",
+      "source_id": "SRC-H1-2026-01",
+      "doc_type": "semi_annual_report",
+      "fiscal_period": "2026H1",
+      "origin": "public",
+      "source_url": "https://static.sse.com.cn/disclosure/listedinfo/announcement/c/new/2026-08-10/688795_20260810_UTD9.pdf",
+      "locator": {
+        "section": "经营情况讨论",
+        "page": 10
+      },
+      "quote": "营业收入较上年同期大幅增长，主要系报告期内得益于人工智能产业的蓬勃发展及市场对全功能GPU的强劲需求，叠加公司夸娥智算集群商业化加速，产品性能获得客户高度认可，并实现稳定供货",
+      "quote_hash": "sha256:814ee61d53a58bb3a758ff885885fcfc625d0c9a7b25b8cb9e7dfdc07d388d0d",
+      "published_at": "2026-08-09",
+      "available_at": "2026-08-10",
+      "source_sha256": "8fd50e971e9a72042aed6debf5bfbb158f16205f503adf5ffe58113ba2d81a26",
+      "is_estimate": false,
+      "derived_from": []
+    },
+    {
+      "evidence_id": "EV-000036",
+      "catalog_id": "C-H1-ARCH",
+      "source_id": "SRC-H1-2026-01",
+      "doc_type": "semi_annual_report",
+      "fiscal_period": "2026H1",
+      "origin": "public",
+      "source_url": "https://static.sse.com.cn/disclosure/listedinfo/announcement/c/new/2026-08-10/688795_20260810_UTD9.pdf",
+      "locator": {
+        "section": "产品与技术",
+        "page": 13
+      },
+      "quote": "自2020年成立以来，公司先后推出五代GPU芯片架构（苏堤、春晓、曲院、平湖、花港），构建起覆盖云端、边缘与终端的完整产品矩阵。",
+      "quote_hash": "sha256:0e4af2c1fd9c6d7545892b3f44e7939d84cace677b3ffb0c43f41318f3343187",
+      "published_at": "2026-08-09",
+      "available_at": "2026-08-10",
+      "source_sha256": "8fd50e971e9a72042aed6debf5bfbb158f16205f503adf5ffe58113ba2d81a26",
+      "is_estimate": false,
+      "derived_from": []
+    },
+    {
+      "evidence_id": "EV-000037",
+      "catalog_id": "C-H1-CHIPS",
+      "source_id": "SRC-H1-2026-01",
+      "doc_type": "semi_annual_report",
+      "fiscal_period": "2026H1",
+      "origin": "public",
+      "source_url": "https://static.sse.com.cn/disclosure/listedinfo/announcement/c/new/2026-08-10/688795_20260810_UTD9.pdf",
+      "locator": {
+        "section": "产品与技术",
+        "page": 14
+      },
+      "quote": "公司成功实现五颗芯片量产，构建了自主研发的全功能GPU技术路线与完整的MUSA软件栈",
+      "quote_hash": "sha256:21eda07b8a9828753b1e7906421886377cb089808981504f689ba7d2d6da722b",
+      "published_at": "2026-08-09",
+      "available_at": "2026-08-10",
+      "source_sha256": "8fd50e971e9a72042aed6debf5bfbb158f16205f503adf5ffe58113ba2d81a26",
+      "is_estimate": false,
+      "derived_from": []
+    },
+    {
+      "evidence_id": "EV-000038",
+      "catalog_id": "C-H1-RD-FLOWER",
+      "source_id": "SRC-H1-2026-01",
+      "doc_type": "semi_annual_report",
+      "fiscal_period": "2026H1",
+      "origin": "public",
+      "source_url": "https://static.sse.com.cn/disclosure/listedinfo/announcement/c/new/2026-08-10/688795_20260810_UTD9.pdf",
+      "locator": {
+        "section": "研发投入",
+        "page": 25
+      },
+      "quote": "公司在强化原有架构芯片相关研发工作的同时，重点研发投入新一代“花港”架构下的华山、庐山芯片及相关应用，使得本期研发费用金额相比于上年同期增加21,241.98万元，同比增长38.16%。",
+      "quote_hash": "sha256:47e9518eb4ddd61fad1e3630028c63e41b4fc99142e45e3275309b45cd72f62a",
+      "published_at": "2026-08-09",
+      "available_at": "2026-08-10",
+      "source_sha256": "8fd50e971e9a72042aed6debf5bfbb158f16205f503adf5ffe58113ba2d81a26",
+      "is_estimate": false,
+      "derived_from": []
+    },
+    {
+      "evidence_id": "EV-000039",
+      "catalog_id": "C-IPO-LIST",
+      "source_id": "SRC-IPO-2025-01",
+      "doc_type": "listing_announcement",
+      "fiscal_period": "IPO-2025",
+      "origin": "public",
+      "source_url": "https://static.sse.com.cn/disclosure/listedinfo/announcement/c/new/2025-12-04/688795_20251204_22F1.pdf",
+      "locator": {
+        "section": "上市公告书",
+        "paragraph": "上市日期"
+      },
+      "quote": "公司股票将于2025年12月5日在上海证券交易所科创板上市",
+      "quote_hash": "sha256:31328b683083ea635579b9d4a2823a19231279b642944360d4a4077e327f786e",
+      "published_at": "2025-12-04",
+      "available_at": "2025-12-04",
+      "source_sha256": "5c89d21e5e8353a92c99d2bfdd18abe14c91273d5a05445797ea27061eee8dcd",
+      "is_estimate": false,
+      "derived_from": []
+    },
+    {
+      "evidence_id": "EV-000040",
+      "catalog_id": "C-IPO-PRICE",
+      "source_id": "SRC-IPO-2025-02",
+      "doc_type": "news_article",
+      "fiscal_period": "IPO-2025",
+      "origin": "public",
+      "source_url": "https://stcn.com/article/detail/3526561.html",
+      "locator": {
+        "section": "文章段落（发行与股本）"
+      },
+      "quote": "本次科创板上市，摩尔线程发行价114.28元/股，为A股近一年来上市新股最高价。本次公开发行7000万股新股，均为新股，无老股转让，发行后总股本为4.7亿股。",
+      "quote_hash": "sha256:d7f57f3d51683c95751a9435f81a455d853078b1a14e1c3c835936e07f75ae4c",
+      "published_at": "2025-12-05",
+      "available_at": "2025-12-05",
+      "source_sha256": "409dafd9b050eb02836239528026a75630c578ccb178136ebfdd812539754510",
+      "is_estimate": false,
+      "derived_from": []
+    },
+    {
+      "evidence_id": "EV-000041",
+      "catalog_id": "C-HUAGANG",
+      "source_id": "SRC-PRODUCT-2025-01",
+      "doc_type": "news_article",
+      "fiscal_period": "2025-12（产品发布）",
+      "origin": "public",
+      "source_url": "https://finance.sina.com.cn/tech/roll/2025-12-20/doc-inhcmstf4668793.shtml",
+      "locator": {
+        "section": "文章段落（花港架构）"
+      },
+      "quote": "1、新架构“花港”亮相：全功能GPU架构“花港”，支持FP4到FP64的全精度计算，算力密度提升50%，效能提升10倍。",
+      "quote_hash": "sha256:05a766b5a908365b04c04c8c67a658a0b8241a39f8f873770f87f7d8d6c51ba5",
+      "published_at": "2025-12-20",
+      "available_at": "2025-12-20",
+      "source_sha256": "ad07ab4ffdafcbb1cc509360671e367f84a13de0475e8caa0ea53a47843f0f13",
+      "is_estimate": false,
+      "derived_from": []
+    },
+    {
+      "evidence_id": "EV-000042",
+      "catalog_id": "C-PROSPECTUS",
+      "source_id": "SRC-PROSPECTUS-2025-01",
+      "doc_type": "prospectus",
+      "fiscal_period": "IPO-2025 / FY2024",
+      "origin": "public",
+      "source_url": "https://dataclouds.cninfo.com.cn/shgonggao/2025/2025-11-28/8154dc9dcb8011f086a1fa163e957f7a.pdf",
+      "locator": {
+        "section": "招股说明书段落"
+      },
+      "quote": "近年来，摩尔线程把握市场发展机遇，专注于技术研发和产品创新，持续推出具有行业竞争力的全功能GPU产品。",
+      "quote_hash": "sha256:4f240d69fea1a3024bf41436c616f6ef8ff42112613ae82b413eefacbd59f6e7",
+      "published_at": "2025-11-28",
+      "available_at": "2025-11-28",
+      "source_sha256": "09f70cbe05d00d2a301d9880b19989f0f46f79846cff3ceb397bca176d2d432d",
+      "is_estimate": false,
+      "derived_from": []
+    },
+    {
+      "evidence_id": "EV-000043",
+      "catalog_id": "C-MKT-CAP",
+      "source_id": "SRC-MKT-2026-09-30-C",
+      "doc_type": "market_data_news",
+      "fiscal_period": "2026-09-30",
+      "origin": "public",
+      "source_url": "https://www.sohu.com/a/1082759902_122014422",
+      "locator": {
+        "section": "文章段落（2026-09-30 收盘行情）"
+      },
+      "quote": "总市值1851.63亿元",
+      "quote_hash": "sha256:b35faa67008213bf65f61597bc47d955f474e1006f0e298270eb75baa4e4cc57",
+      "published_at": "2026-09-30",
+      "available_at": "2026-09-30",
+      "source_sha256": "74073f47a38c49e88a1f500ca045c9f706b587c3ba28b484918652edbf113e5b",
+      "is_estimate": false,
+      "derived_from": []
+    },
+    {
+      "evidence_id": "EV-000044",
+      "catalog_id": "C-Q3-REV",
+      "source_id": "SRC-Q3-2026-01",
+      "doc_type": "quarterly_report",
+      "fiscal_period": "2026Q3",
+      "origin": "public",
+      "source_url": "https://static.sse.com.cn/disclosure/listedinfo/announcement/c/new/2026-10-29/688795_20261029_M0YT.pdf",
+      "locator": {
+        "section": "主要会计数据（本报告期/年初至报告期末）",
+        "page": 1
+      },
+      "quote": "营业收入 1,552,307,664.26 1,773.92 3,288,616,730.51 319.15",
+      "quote_hash": "sha256:50e7201e0d6f4bb44cf083aa42adab0503d7bee388181b090d3127f9e0894883",
+      "published_at": "2026-10-28",
+      "available_at": "2026-10-29",
+      "source_sha256": "0cb9d533fb55bd1cc3271961ec7a5f4be2aa604f6ff6b7fcfe2f60b71367eea7",
+      "is_estimate": false,
+      "derived_from": []
+    },
+    {
+      "evidence_id": "EV-000045",
+      "catalog_id": "C-Q3-NET",
+      "source_id": "SRC-Q3-2026-01",
+      "doc_type": "quarterly_report",
+      "fiscal_period": "2026Q3",
+      "origin": "public",
+      "source_url": "https://static.sse.com.cn/disclosure/listedinfo/announcement/c/new/2026-10-29/688795_20261029_M0YT.pdf",
+      "locator": {
+        "section": "主要会计数据",
+        "page": 1
+      },
+      "quote": "归属于上市公司股东的净利润 49,260,412.76 不适用 37,697,317.32 不适用",
+      "quote_hash": "sha256:df72f502dc286308616190ef93b2de118a30f8d6adced7e9b4c3330abf132699",
+      "published_at": "2026-10-28",
+      "available_at": "2026-10-29",
+      "source_sha256": "0cb9d533fb55bd1cc3271961ec7a5f4be2aa604f6ff6b7fcfe2f60b71367eea7",
+      "is_estimate": false,
+      "derived_from": []
+    },
+    {
+      "evidence_id": "EV-000046",
+      "catalog_id": "C-Q3-DEDUCT",
+      "source_id": "SRC-Q3-2026-01",
+      "doc_type": "quarterly_report",
+      "fiscal_period": "2026Q3",
+      "origin": "public",
+      "source_url": "https://static.sse.com.cn/disclosure/listedinfo/announcement/c/new/2026-10-29/688795_20261029_M0YT.pdf",
+      "locator": {
+        "section": "主要会计数据",
+        "page": 1
+      },
+      "quote": "归属于上市公司股东的扣除非经常性损益的净利润 20,072,415.99 不适用 -130,749,384.30 不适用",
+      "quote_hash": "sha256:d58a4ba26f93634d4e3103e43eee9f70001355d7a40ab8fedcab2fcae3ab9eb3",
+      "published_at": "2026-10-28",
+      "available_at": "2026-10-29",
+      "source_sha256": "0cb9d533fb55bd1cc3271961ec7a5f4be2aa604f6ff6b7fcfe2f60b71367eea7",
+      "is_estimate": false,
+      "derived_from": []
+    },
+    {
+      "evidence_id": "EV-000047",
+      "catalog_id": "C-Q3-OCF",
+      "source_id": "SRC-Q3-2026-01",
+      "doc_type": "quarterly_report",
+      "fiscal_period": "2026Q3",
+      "origin": "public",
+      "source_url": "https://static.sse.com.cn/disclosure/listedinfo/announcement/c/new/2026-10-29/688795_20261029_M0YT.pdf",
+      "locator": {
+        "section": "主要会计数据",
+        "page": 1
+      },
+      "quote": "经营活动产生的现金流量净额 不适用 不适用 -3,309,197,894.09 不适用",
+      "quote_hash": "sha256:45e81b929186ecf7ac70ffe9c92c54037017b28620dc22b6b80d272d5fad43e0",
+      "published_at": "2026-10-28",
+      "available_at": "2026-10-29",
+      "source_sha256": "0cb9d533fb55bd1cc3271961ec7a5f4be2aa604f6ff6b7fcfe2f60b71367eea7",
+      "is_estimate": false,
+      "derived_from": []
+    },
+    {
+      "evidence_id": "EV-000048",
+      "catalog_id": "C-Q3-EPS",
+      "source_id": "SRC-Q3-2026-01",
+      "doc_type": "quarterly_report",
+      "fiscal_period": "2026Q3",
+      "origin": "public",
+      "source_url": "https://static.sse.com.cn/disclosure/listedinfo/announcement/c/new/2026-10-29/688795_20261029_M0YT.pdf",
+      "locator": {
+        "section": "主要会计数据",
+        "page": 1
+      },
+      "quote": "基本每股收益（元/股） 0.10 不适用 0.08 不适用",
+      "quote_hash": "sha256:b0c11c253f7ed47e7fa011493f28e57db726c6d7fea9f5aee9c8754fc927351d",
+      "published_at": "2026-10-28",
+      "available_at": "2026-10-29",
+      "source_sha256": "0cb9d533fb55bd1cc3271961ec7a5f4be2aa604f6ff6b7fcfe2f60b71367eea7",
+      "is_estimate": false,
+      "derived_from": []
+    },
+    {
+      "evidence_id": "EV-000049",
+      "catalog_id": "C-Q3-RD",
+      "source_id": "SRC-Q3-2026-01",
+      "doc_type": "quarterly_report",
+      "fiscal_period": "2026Q3",
+      "origin": "public",
+      "source_url": "https://static.sse.com.cn/disclosure/listedinfo/announcement/c/new/2026-10-29/688795_20261029_M0YT.pdf",
+      "locator": {
+        "section": "主要会计数据",
+        "page": 2
+      },
+      "quote": "研发投入合计 571,110,565.82 87.89 1,340,258,673.60 55.72",
+      "quote_hash": "sha256:8155eee519f510892f6a4f79d88e33772790e76f69db28ee266c0bb35b22c4a1",
+      "published_at": "2026-10-28",
+      "available_at": "2026-10-29",
+      "source_sha256": "0cb9d533fb55bd1cc3271961ec7a5f4be2aa604f6ff6b7fcfe2f60b71367eea7",
+      "is_estimate": false,
+      "derived_from": []
+    },
+    {
+      "evidence_id": "EV-000050",
+      "catalog_id": "C-Q3-ASSETS",
+      "source_id": "SRC-Q3-2026-01",
+      "doc_type": "quarterly_report",
+      "fiscal_period": "2026Q3",
+      "origin": "public",
+      "source_url": "https://static.sse.com.cn/disclosure/listedinfo/announcement/c/new/2026-10-29/688795_20261029_M0YT.pdf",
+      "locator": {
+        "section": "主要会计数据",
+        "page": 2
+      },
+      "quote": "总资产 17,743,486,683.92 15,338,632,663.40 15.68",
+      "quote_hash": "sha256:63ed119616d6fb3d0117befc529e70a2f64e048c73d185848a9c3ea63c08a2b5",
+      "published_at": "2026-10-28",
+      "available_at": "2026-10-29",
+      "source_sha256": "0cb9d533fb55bd1cc3271961ec7a5f4be2aa604f6ff6b7fcfe2f60b71367eea7",
+      "is_estimate": false,
+      "derived_from": []
+    },
+    {
+      "evidence_id": "EV-000051",
+      "catalog_id": "C-Q3-EQUITY",
+      "source_id": "SRC-Q3-2026-01",
+      "doc_type": "quarterly_report",
+      "fiscal_period": "2026Q3",
+      "origin": "public",
+      "source_url": "https://static.sse.com.cn/disclosure/listedinfo/announcement/c/new/2026-10-29/688795_20261029_M0YT.pdf",
+      "locator": {
+        "section": "主要会计数据",
+        "page": 2
+      },
+      "quote": "归属于上市公司股东的所有者权益 11,986,216,854.20 11,459,014,260.38 4.60",
+      "quote_hash": "sha256:e3f2649e4e2d9e5fdfe32b4fb90da2448d29e73a61ba640f758b5c8706a90a99",
+      "published_at": "2026-10-28",
+      "available_at": "2026-10-29",
+      "source_sha256": "0cb9d533fb55bd1cc3271961ec7a5f4be2aa604f6ff6b7fcfe2f60b71367eea7",
+      "is_estimate": false,
+      "derived_from": []
+    },
+    {
+      "evidence_id": "EV-000052",
+      "catalog_id": "C-Q3-TURN",
+      "source_id": "SRC-Q3-2026-01",
+      "doc_type": "quarterly_report",
+      "fiscal_period": "2026Q3",
+      "origin": "public",
+      "source_url": "https://static.sse.com.cn/disclosure/listedinfo/announcement/c/new/2026-10-29/688795_20261029_M0YT.pdf",
+      "locator": {
+        "section": "变动原因",
+        "page": 3
+      },
+      "quote": "主要系营业收入较上年同期大幅增长，利润总额、归属于上市公司股东的净利润扭亏为盈。本报告期内归属于上市公司股东的扣除非经常性损益的净利润扭亏为盈。",
+      "quote_hash": "sha256:d3adcef2079ae97649fd79ff82758973f0d90f0e239b718dade03f7b7cfbb04e",
+      "published_at": "2026-10-28",
+      "available_at": "2026-10-29",
+      "source_sha256": "0cb9d533fb55bd1cc3271961ec7a5f4be2aa604f6ff6b7fcfe2f60b71367eea7",
+      "is_estimate": false,
+      "derived_from": []
+    },
+    {
+      "evidence_id": "EV-000053",
+      "catalog_id": "C-Q3-CASH-REASON",
+      "source_id": "SRC-Q3-2026-01",
+      "doc_type": "quarterly_report",
+      "fiscal_period": "2026Q3",
+      "origin": "public",
+      "source_url": "https://static.sse.com.cn/disclosure/listedinfo/announcement/c/new/2026-10-29/688795_20261029_M0YT.pdf",
+      "locator": {
+        "section": "变动原因",
+        "page": 3
+      },
+      "quote": "主要系为应对市场需求增长及保障供应链韧性，公司扩大生产规模，实施战略性备货，对应经营性采购支出增加所致。",
+      "quote_hash": "sha256:ea38534a11a056821596313e617b50b91c6627da070de582a64c2f3a0ae296e1",
+      "published_at": "2026-10-28",
+      "available_at": "2026-10-29",
+      "source_sha256": "0cb9d533fb55bd1cc3271961ec7a5f4be2aa604f6ff6b7fcfe2f60b71367eea7",
+      "is_estimate": false,
+      "derived_from": []
+    },
+    {
+      "evidence_id": "EV-000054",
+      "catalog_id": "C-Q3-NEWS-SINGLE",
+      "source_id": "SRC-Q3-2026-02",
+      "doc_type": "news_article",
+      "fiscal_period": "2026Q3",
+      "origin": "public",
+      "source_url": "https://finance.sina.com.cn/stock/t/2026-10-28/doc-iniwuqvs6598801.shtml",
+      "locator": {
+        "section": "文章段落（Q3单季）"
+      },
+      "quote": "第三季度，公司实现营收15.5亿元，同比增长1773.9%，环比增长55.4%；实现归母净利润4926万元，扣非归母净利润2007.2万元，单季实现扣非盈利，较此前提出的2027年盈利目标提前。",
+      "quote_hash": "sha256:afaabf94886dcbcb67c74ba238458b2eafd58e7d4a9e7002fafbadb62c295414",
+      "published_at": "2026-10-28",
+      "available_at": "2026-10-28",
+      "source_sha256": "9e4371c8cc2d95b7e086e482d07caa36929c55eab11aa566749cd9eca7cbdb67",
+      "is_estimate": false,
+      "derived_from": []
+    },
+    {
+      "evidence_id": "EV-000055",
+      "catalog_id": "C-Q3-NEWS-9M",
+      "source_id": "SRC-Q3-2026-03",
+      "doc_type": "news_article",
+      "fiscal_period": "2026Q3",
+      "origin": "public",
+      "source_url": "https://finance.sina.com.cn/stock/aiassist/yjbg/2026-10-28/doc-iniwuqvs6599069.shtml",
+      "locator": {
+        "section": "文章段落（前三季度）"
+      },
+      "quote": "公司前三季度营业收入为32.89亿元，同比增长319.15%；归母净利润为3769.73万元，同比增长105.21%；扣非归母净利润为-1.31亿元，同比增长83.37%；基本每股收益0.08元。",
+      "quote_hash": "sha256:028fa7a9480ae0e62904007f6c736856c9290e148dba65ac8f80fd2718efccb0",
+      "published_at": "2026-10-28",
+      "available_at": "2026-10-28",
+      "source_sha256": "21acccab03d7f8a2ab3b071400cfc9b0bf3a01e5d6b24fddd1d7323c84ef25e6",
+      "is_estimate": false,
+      "derived_from": []
+    },
+    {
+      "evidence_id": "EV-000056",
+      "catalog_id": "C-Q3-NEWS-CMT",
+      "source_id": "SRC-Q3-2026-04",
+      "doc_type": "news_article",
+      "fiscal_period": "2026Q3",
+      "origin": "public",
+      "source_url": "https://news.qq.com/rain/a/20261029A05JFK00",
+      "locator": {
+        "section": "文章段落（三季报点评）"
+      },
+      "quote": "前三季度累计收入32.89亿元（+319.15%），归母净利润0.38亿元（同比扭亏），扣非归母-1.31亿元（亏损大幅收窄）。",
+      "quote_hash": "sha256:7233489c61d30d483a91e528b0fbb2d57ecab978c985a48e7120c0622af39fa5",
+      "published_at": "2026-10-29",
+      "available_at": "2026-10-29",
+      "source_sha256": "a31c25f72cd2f7a4d2cf440b2082426f931be451bde09ad6f0b7480ee7165b31",
+      "is_estimate": false,
+      "derived_from": []
+    }
+  ]
+}

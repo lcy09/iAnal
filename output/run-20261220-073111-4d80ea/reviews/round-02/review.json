@@ -1,0 +1,77 @@
+{
+  "report_id": "REV-R2-01",
+  "reviewer_role": "reviewer",
+  "run_id": "run-20261220-073111-4d80ea",
+  "round": 2,
+  "candidate_id": "cand-161bd620",
+  "candidate_hash": "sha256:161bd6205374866943588fd2992d67dc42016fa176b1b3bcfd2c5629bfb863a4",
+  "evidence_set_hash": "sha256:60514f12c6fd82b5c6173c5e4477f098fd523eb0ac110ec8fc00df98c68c4460",
+  "input_version": {
+    "data_manifest_hash": "734c2a448a803cbd87fb334cbd30805e5257f9e3ac4979f3ef92b2f9543eb5ba",
+    "config_hash": "34ed9ddc44d3e1b64c177496adde6ec81f99fd35a01ab03a66dda16d4f44a041",
+    "brief_hash": "f88d8bcbc059a21e6a59ca479d41821910ca8e3c7be691b9130bfb370df58d0a"
+  },
+  "verdict": "clean",
+  "findings": [
+    {
+      "finding_id": "F-R2-001",
+      "severity": "MINOR",
+      "category": "wording",
+      "language": "both",
+      "location": {
+        "artifact": "draft.zh.md",
+        "anchor": "§risks ¶1"
+      },
+      "observation": "风险章节首句将演示性目标价与期末总市值并列，并写明“演示性目标价较该市值隐含每股价值低 {{FIG:FIG-TP-VS-MKTCAP-GAP}}”。该句已附“不构成价格预测/不构成任何方向性建议”及演示性标注，但“较…低”的表述在语义上仍可能被读作对目标价与市值的相对方向性比较；英文版对应句为“the illustrative target price is {{FIG:FIG-TP-VS-MKTCAP-GAP}} below that market-implied per-share value”，同样存在该读法。",
+      "evidence_refs": [
+        "EV-000043"
+      ],
+      "required_fix": "将“较该市值隐含每股价值低 X%”改为纯披露性表述，例如“两者绝对差异为 X%（按较大值计），仅为演示性模型输出与市场隐含每股价值的并列披露，不构成任何方向性判断或建议”，英文版同步改为“the absolute difference between the two is X% (as a percentage of the larger value), disclosed for context only and implying no directional view or recommendation”。",
+      "acceptance_check": "两版 risks 章节不再出现“低/低于/below”等方向性比较措辞；FIG-TP-VS-MKTCAP-GAP 仍被引用且旁有演示性/不构成建议标注；中英文表述一致。"
+    },
+    {
+      "finding_id": "F-R2-002",
+      "severity": "NOTE",
+      "category": "valuation",
+      "language": "both",
+      "location": {
+        "artifact": "draft.zh.md",
+        "anchor": "§valuation ¶2"
+      },
+      "observation": "估值章节已披露三情景 WACC、永续增长率、五年 FCF 路径、情景权重、净现金按零处理、总股本不变及未使用可比公司倍数，并说明 FCF 路径为直接设定的演示性数值、未逐项建模。但未说明为何选择 25%/50%/25% 权重及 9%/10%/11% 敏感性网格轴，读者无法判断这些设定与公司风险特征的对应关系。",
+      "evidence_refs": [
+        "EV-000001",
+        "EV-000002"
+      ],
+      "required_fix": "在 ASM-02 或估值章节补一句说明：权重与敏感性网格轴为课程演示性设定，未基于统计估计或公司特定风险校准，仅用于展示情景与敏感性结构。",
+      "acceptance_check": "ASM-02 或 valuation 章节出现对权重/网格轴设定依据的显式说明，且两版一致。"
+    },
+    {
+      "finding_id": "F-R2-003",
+      "severity": "NOTE",
+      "category": "citation",
+      "language": "both",
+      "location": {
+        "artifact": "draft.zh.md",
+        "anchor": "§summary ¶1"
+      },
+      "observation": "摘要首句“截至 as_of=2026-09-30，本演示稿依据冻结公开资料与登记证据整理 [EV-000001]”引用 EV-000001（FY2025 年报营业收入摘录）作为“依据冻结公开资料”的支撑，语义上仅为示例性引用，未直接支持 as_of 时点声明；该句本身为方法性陈述，不构成事实错误。",
+      "evidence_refs": [
+        "EV-000001"
+      ],
+      "required_fix": "可将该句改为不绑定具体证据编号的方法性陈述，或保留引用但在附录说明 EV-000001 为证据索引示例。",
+      "acceptance_check": "摘要首句不再以单一财务数据证据支撑 as_of 方法性声明，或附录有对应说明。"
+    }
+  ],
+  "checked_scope": [
+    "citation",
+    "pit",
+    "numeric",
+    "valuation",
+    "target_price",
+    "bilingual",
+    "wording",
+    "risks"
+  ],
+  "summary": "抽查 20+ 关键事实/数字句：全部 [EV-xxxxxx] 存在于证据索引且 quote 可在冻结摘录匹配，available_at 均 ≤ 2026-09-30（最新为 2026-09-30 市值 EV-000043），无 2026Q3 季报或 cutoff 后信息；两版数字均以 {{FIG:...}} 引用 registry，独立重算 DCF/敏感性/目标价（18.01/82.60/231.27 加权 25/50/25 = 103.62）与 registry 一致，WACC>g 成立，目标价 is_illustrative=true、rating=null、assumption_ids 齐全且旁有演示性标注；必需章节齐全、无 catalysts、无买卖评级词；中英文数字/日期/结论/免责声明一致；risks 覆盖持续亏损与现金流、客户集中、研发强度、非经常性项目、存货与假设下行。仅余 1 项 MINOR 措辞与 2 项 NOTE，无未解决 BLOCKER/MAJOR，verdict=clean。"
+}

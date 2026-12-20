@@ -273,6 +273,8 @@ class TestCatalogAndValidators(AgentTestBase):
         # build a state binding manually
         state = {
             "run_id": "run-20261220-000000-abc123",
+            "run_type": "update",
+            "as_of": "2026-10-29",
             "round": 1,
             "candidate": {"candidate_id": "cand-01234567", "candidate_hash": "sha256:" + "a" * 64, "evidence_set_hash": "sha256:" + "b" * 64},
             "data_manifest_hash": "dm", "config_hash": "ch", "brief_hash": "bh",
@@ -283,6 +285,15 @@ class TestCatalogAndValidators(AgentTestBase):
         self.assertEqual(task, "reviewer_review")
         payload = json.loads(user)
         self.assertEqual(payload["run_id"], state["run_id"])
+        self.assertEqual(payload["run_type"], "update")
+        self.assertEqual(payload["as_of"], "2026-10-29")
+        self.assertTrue(any("UPDATE run" in r and "2026-10-29" in r and "2026-09-30 cutoff" in r for r in payload["rules"]))
+        state_init = dict(state, run_type="initiation", as_of="2026-09-30")
+        _, user_init, _ = rev.review_request(inp, state_init, candidate)
+        payload_init = json.loads(user_init)
+        self.assertEqual(payload_init["run_type"], "initiation")
+        self.assertEqual(payload_init["as_of"], "2026-09-30")
+        self.assertTrue(any("INITIAL run" in r for r in payload_init["rules"]))
         mock = MockLLMClient()
         obj, _ = mock.complete_json(system, user, task=task)
         rev.validate_review(obj, inp, state)
@@ -472,6 +483,8 @@ class TestMockPipeline(AgentTestBase):
         self.assertEqual(out["resume_state"], "GENERATING")
         st = self.ctrl.get_state(rid)
         self.assertEqual(st["state"], "PAUSED")
+        self.assertEqual(st["next_step"], "draft")
+        self.assertEqual([e for e in self.ctrl.store.read_trace(rid) if e.get("event") == "error_recorded"], [])
         wdir = self.root / "runs" / rid / "work" / "round-01"
         self.assertTrue((wdir / "model" / "outputs.json").is_file())
         self.assertFalse((wdir / "draft.zh.md").is_file())

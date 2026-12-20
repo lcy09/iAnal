@@ -1,0 +1,197 @@
+{
+  "schema_version": "1.0",
+  "kind": "verification-evidence-record",
+  "exported_at": "2026-12-20T07:35:37+00:00",
+  "run_id": "run-20261220-073111-4d80ea",
+  "manifest_sha256": "7451d0e12709dda43164dd6a60d199ec5f33e94420dcfeb1b7106cd4f8e86fcb",
+  "verification": {
+    "gate": "G-MAN-01",
+    "status": "pass",
+    "finding_count": 0,
+    "findings": []
+  },
+  "mode": "LIVE",
+  "request_type": "initiation",
+  "parent_run_id": null,
+  "event_id": null,
+  "as_of": "2026-09-30",
+  "workflow_outcome": "DELIVERED",
+  "candidate": {
+    "candidate_id": "cand-161bd620",
+    "candidate_hash": "sha256:161bd6205374866943588fd2992d67dc42016fa176b1b3bcfd2c5629bfb863a4"
+  },
+  "evidence": {
+    "count": 43,
+    "set_hash": "sha256:60514f12c6fd82b5c6173c5e4477f098fd523eb0ac110ec8fc00df98c68c4460",
+    "origin": "public",
+    "items_in_export": 43
+  },
+  "model": {
+    "figures": 82,
+    "tables": [
+      "valuation_scenarios",
+      "sensitivity_wacc_g",
+      "valuation_weights",
+      "assumption_inputs",
+      "sensitivity_axes",
+      "reported_figures"
+    ],
+    "target_price_figure": "FIG-TARGET-PRICE",
+    "rating": null,
+    "target_price_display": "¥103.62",
+    "target_price_value": 103.62,
+    "target_price_is_illustrative": true,
+    "target_price_rating": null,
+    "target_price_method": "加权情景 DCF 每股价值（演示性模型输出，DCF 主导；未使用可比公司倍数）"
+  },
+  "reviews": [
+    {
+      "round": 2,
+      "report_id": "REV-R2-01",
+      "verdict": "clean",
+      "clean": true
+    }
+  ],
+  "clean_review_streak": 1,
+  "owner_signoff": {
+    "required": true,
+    "status": "approved",
+    "signed_by": "Owner",
+    "signed_at": "2026-12-20T07:35:14+00:00",
+    "decision_ref": "owner-approve:run-20261220-073111-4d80ea:rev18"
+  },
+  "checks": [
+    {
+      "gate_id": "G-IN-01",
+      "status": "pass"
+    },
+    {
+      "gate_id": "G-EVD-01",
+      "status": "pass"
+    },
+    {
+      "gate_id": "G-PIT-01",
+      "status": "pass"
+    },
+    {
+      "gate_id": "G-CIT-01",
+      "status": "pass"
+    },
+    {
+      "gate_id": "G-NUM-01",
+      "status": "pass"
+    },
+    {
+      "gate_id": "G-NUM-02",
+      "status": "pass"
+    },
+    {
+      "gate_id": "G-CMP-01",
+      "status": "pass"
+    },
+    {
+      "gate_id": "G-RPT-01",
+      "status": "pass"
+    },
+    {
+      "gate_id": "G-MAN-01",
+      "status": "pass"
+    },
+    {
+      "gate_id": "G-UPD-01",
+      "status": "pass"
+    }
+  ],
+  "known_limitations_count": 3,
+  "open_findings": [
+    {
+      "finding_id": "F-R2-001",
+      "severity": "MINOR",
+      "observation": "风险章节首句将演示性目标价与期末总市值并列，并写明“演示性目标价较该市值隐含每股价值低 {{FIG:FIG-TP-VS-MKTCAP-GAP}}”。该句已附“不构成价格预测/不构成任何方向性建议”及演示性标注，但“较…低”的表述在语义上仍可能被读作对目标价与市值的相对方向性比较；英文版对应句为“the illustrative target price is {{FIG:FIG-TP-VS-MKTCAP-GAP}} below that market-implied per-share value”，同样存在该读法。"
+    },
+    {
+      "finding_id": "F-R2-002",
+      "severity": "NOTE",
+      "observation": "估值章节已披露三情景 WACC、永续增长率、五年 FCF 路径、情景权重、净现金按零处理、总股本不变及未使用可比公司倍数，并说明 FCF 路径为直接设定的演示性数值、未逐项建模。但未说明为何选择 25%/50%/25% 权重及 9%/10%/11% 敏感性网格轴，读者无法判断这些设定与公司风险特征的对应关系。"
+    },
+    {
+      "finding_id": "F-R2-003",
+      "severity": "NOTE",
+      "observation": "摘要首句“截至 as_of=2026-09-30，本演示稿依据冻结公开资料与登记证据整理 [EV-000001]”引用 EV-000001（FY2025 年报营业收入摘录）作为“依据冻结公开资料”的支撑，语义上仅为示例性引用，未直接支持 as_of 时点声明；该句本身为方法性陈述，不构成事实错误。"
+    }
+  ],
+  "artifacts": [
+    {
+      "path": "candidate.json",
+      "role": "candidate",
+      "sha256": "5061ddd920324319cb9deaa746bce088efdbbce4b6b4b91899815c1fa8998460",
+      "bytes": 1092
+    },
+    {
+      "path": "evidence/index.json",
+      "role": "evidence_index",
+      "sha256": "29c6ba46e50c6555d7c2cac042fd43902bdcbdc6af79b5ba21e628e07d27f2c7",
+      "bytes": 37539
+    },
+    {
+      "path": "memo.en.html",
+      "role": "memo_en",
+      "sha256": "3d1f59e465adf225c6928fa73181874e816d91aad2858219f0c071df8c23c21d",
+      "bytes": 58729
+    },
+    {
+      "path": "memo.zh.html",
+      "role": "memo_zh",
+      "sha256": "f752f57b6e2b7d529d3d02022cf064d4a264ff14054d6c02cae76ed1046664b7",
+      "bytes": 56214
+    },
+    {
+      "path": "model/outputs.json",
+      "role": "model_outputs",
+      "sha256": "602f5edd819d9356dba9316516b4437c9b617fb7dc280d6103f4f4318a7edbba",
+      "bytes": 59343
+    },
+    {
+      "path": "model/tables/assumption_inputs.csv",
+      "role": "model_table",
+      "sha256": "0d0a2b45b885843835a3429ba93481bf9c2ef0f5b93d6dc651250150d0e25a87",
+      "bytes": 243
+    },
+    {
+      "path": "model/tables/reported_figures.csv",
+      "role": "model_table",
+      "sha256": "506af78900def73b0a314099205deb462cab2a1a2b3b513c0295345277be7785",
+      "bytes": 1667
+    },
+    {
+      "path": "model/tables/sensitivity_axes.csv",
+      "role": "model_table",
+      "sha256": "c2fed6814a59fe7f306877745aa454739de2105df6546b84d5588837fcfdec93",
+      "bytes": 79
+    },
+    {
+      "path": "model/tables/sensitivity_wacc_g.csv",
+      "role": "model_table",
+      "sha256": "82b5973ed2db7e028cd6de98309c9d2508a9dd1d352cd9c57da3deafbc14ce0c",
+      "bytes": 163
+    },
+    {
+      "path": "model/tables/valuation_scenarios.csv",
+      "role": "model_table",
+      "sha256": "90e8796c7ce3d3fd8f0549cf2eea7de0897af090c01d2895f7d36ee1121161d1",
+      "bytes": 124
+    },
+    {
+      "path": "model/tables/valuation_weights.csv",
+      "role": "model_table",
+      "sha256": "bcd20bc30bb241c3863e5b066e53c14a0a918269a2ec592ede6cf19a59bc8c0e",
+      "bytes": 53
+    },
+    {
+      "path": "reviews/round-02/review.json",
+      "role": "review",
+      "sha256": "7f5cb612d0de26b91c3e91fec45e72113f5f7e06e06ae8d0f77396e2537b85e2",
+      "bytes": 5141
+    }
+  ]
+}

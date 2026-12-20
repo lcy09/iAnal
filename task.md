@@ -1,6 +1,6 @@
 # task.md — iAnal / evident-research 实施计划与契约（P1，H2 审阅稿）
 
-> 版本：v1.0｜日期：2026-12-20｜阶段：P0/P1 已 push；P2 后端内核/工具/API 已 push（`82889df`）；**P3 Agents 与中英文 Web 界面已完成（370 项自动化测试通过；本地提交待 Owner push）**；P4–P5 待执行
+> 版本：v1.0｜日期：2026-12-20｜阶段：P0–P3 已 push（P3 = `6e8f83a`）；**P4 真实 Live 交付、暂停/重启恢复与 2026Q3 更新幂等已完成（两个 run 均 `DELIVERED`；本地提交待 Owner push）**；P5 待执行
 > 配套：`docs/company-brief.md`、`docs/architecture.md`、`docs/roles-and-workflow.md`、`docs/owner-log.md`
 > 适用范围：课程作业级 Demo（3 个 LLM Agent + Python Controller + 确定性门禁；本地 Live + GitHub Pages 静态回放；不做公网 Live 托管）
 
@@ -37,7 +37,7 @@ Evident Research/
     updates/moore_2026q3/       # manifest.json, sources/*.md
     recorded/                   # P3/P5：RECORDED-REFERENCE 只读快照（scripts/make_recorded.py 从真实已交付 run 生成；当前空）
     raw/                        # 本地完整 PDF（gitignored，不入库）
-  output/                       # P4：真实 Live run 导出 output/<run_id>/（当前空）
+  output/                       # P4：真实 Live 交付导出（run-20261220-073111-4d80ea 首次覆盖 / run-20261220-074031-050f5c 2026Q3 更新，均 DELIVERED）
   docs/                         # company-brief / architecture / roles-and-workflow / verification / owner-log / screenshots/
   scripts/                      # smoke_llm.py、build_manifests.py（P1）；make_recorded.py、export_evidence.py（P3）
   tests/                        # P1 契约测试 + P2/P3 测试
@@ -218,11 +218,11 @@ state 字段：`schema_version`、`project_id`、`run_id`、`request_id`、`pare
 
 ---
 
-## 11. 构建顺序（H1/H2 已通过；P2 已完成；P3 → P5）
+## 11. 构建顺序（H1/H2 已通过；P2–P4 已完成并 push/待 push；P5 待执行）
 
 - **P2 后端内核与工具** — ✅ **已完成（2026-12-20）**：`app/core/*`（state/budget/store/artifacts/inputs/gates/manifest/recovery/updates/controller/errors）、`app/tools/*`（finance 含 CLI、evidence、pit、citations、wording、report、docparse）、`app/api/routes.py`、`app/main.py`；测试 fixture（`tests/p2_fixtures.py`）与单测；退出条件：**280 tests OK（unittest + pytest；合成 fixture，无真实 LLM 调用）**。新增文件清单与结果见 `docs/verification.md` §2.6–§2.7；`.gitignore` 增补忽略 `data/experiences.json`。已由 Owner 手工 `git push`（`82889df`）。
-- **P3 Agents 与中英文 Web 界面** — ✅ **已完成（2026-12-20）**：`app/agents/*`（`llm_client`/`orchestrator`/`researcher`/`reviewer`/`pipeline`/`catalog`/`mock_llm`/`common`）、Jinja2 页面（首页/工作台/about/回放）与原生 JS/CSS（轮询、按钮、中英文切换、引用弹窗）、`app/core/recorded.py` 与只读回放端点、`scripts/make_recorded.py`/`export_evidence.py`；**370 项自动化测试通过（P1 21 + P2 259 + P3 90）**；mock LLM 初始/更新干跑与真实 LLM 小样冒烟结果见 `docs/verification.md` §2.8。退出：页面/接口对接完整链路（mock 级）、双语/目标价渲染正确、回放只读、无 key 提示正确。本地提交待 Owner `git push`；P4 起为真实 Live 交付与演练。
-- **P4 真实 Live run、恢复与更新（约 1 天）**：安装/启动本地 `uvicorn`；`E-07` 冒烟；Live run 至 `DELIVERED`；E-08 批准；E-09 暂停/重启恢复；E-10 2026Q3 更新幂等；截图与 `output/<run_id>/`；`docs/verification.md` 更新。
+- **P3 Agents 与中英文 Web 界面** — ✅ **已完成（2026-12-20）**：`app/agents/*`（`llm_client`/`orchestrator`/`researcher`/`reviewer`/`pipeline`/`catalog`/`mock_llm`/`common`）、Jinja2 页面（首页/工作台/about/回放）与原生 JS/CSS（轮询、按钮、中英文切换、引用弹窗）、`app/core/recorded.py` 与只读回放端点、`scripts/make_recorded.py`/`export_evidence.py`；**370 项自动化测试通过（P1 21 + P2 259 + P3 90）**；mock LLM 初始/更新干跑与真实 LLM 小样冒烟结果见 `docs/verification.md` §2.8。退出：页面/接口对接完整链路（mock 级）、双语/目标价渲染正确、回放只读、无 key 提示正确。已由 Owner 手工 `git push`（`6e8f83a`）；P4 真实 Live 交付与演练已完成。
+- **P4 真实 Live run、恢复与更新** — ✅ **已完成（2026-12-20）**：本地 `uvicorn` + 真实 `.env`；E-07 复跑 OK；首次覆盖 `run-20261220-073111-4d80ea` 经“暂停→停止服务→重启→对账恢复→从检查点继续”后到 `AWAITING_APPROVAL`（round 2 clean，10 次真实 LLM 调用，9 组门禁 pass），由 **Owner 本人在页面点击「批准交付」** → `DELIVERED`；2026Q3 linked update `run-20261220-074031-050f5c`（parent=上述 run，as_of=2026-10-29）重复触发返回同一 run（仅 1 个 linked run），round 1 clean 后由 Owner 页面批准 → `DELIVERED`；`output/<run_id>/` 各 14 个文件、`G-MAN-01` 0 findings、审计 JSON 与 10 张截图齐全；修复暂停 checkpoint 竞态与 Reviewer update 时点规则（详见 `docs/verification.md` §2.9）。本地提交待 Owner `git push`；P5 待执行。
 - **P5 文档、GitHub Pages 静态回放与提交（约 0.5–1 天）**：`docs/` 完善；`RECORDED-REFERENCE` 快照；`.github/workflows/ci.yml`/`pages.yml`，启用 Pages（Settings → Pages = GitHub Actions）并匿名验证；最终本地 commit（AI）→ 手工 push（Owner）；ZIP 按需。
 - 每阶段 AI 完成本地 commit（不 push），Owner 按 `Manual&Guideline\Manual\Git手工Push操作指南.md` 手工 `git push`（首次 `git push -u origin main`，输入 passphrase）。
 

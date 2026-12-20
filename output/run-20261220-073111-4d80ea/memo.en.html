@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>iAnal Research Memo — Moore Threads (688795.SH) — as_of 2026-09-30</title>
+<style>
+:root {
+  --ink: #1f2933;
+  --muted: #5f6b7a;
+  --line: #d9dee5;
+  --soft: #f5f7fa;
+  --accent: #0f4c81;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  padding: 32px 20px 48px;
+  background: #eef1f5;
+  color: var(--ink);
+  font-family: "Segoe UI", "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Helvetica Neue", Arial, sans-serif;
+  font-size: 15.5px;
+  line-height: 1.72;
+}
+.memo-page {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 40px 56px 44px;
+  background: #ffffff;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  box-shadow: 0 2px 10px rgba(15, 23, 42, 0.06);
+}
+.memo-header {
+  padding-bottom: 18px;
+  margin-bottom: 28px;
+  border-bottom: 2px solid var(--accent);
+}
+.memo-project {
+  margin-bottom: 6px;
+  font-size: 12.5px;
+  letter-spacing: 0.04em;
+  color: var(--muted);
+  text-transform: uppercase;
+}
+.memo-title {
+  margin: 0 0 8px;
+  font-size: 27px;
+  line-height: 1.3;
+  color: #102a43;
+}
+.memo-meta {
+  margin: 0 0 12px;
+  font-size: 15px;
+  font-weight: 600;
+  color: #334e68;
+}
+.badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 10px;
+}
+.badge {
+  display: inline-block;
+  padding: 2px 10px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--soft);
+  color: #334e68;
+  font-size: 12.5px;
+  font-weight: 600;
+  line-height: 1.6;
+}
+.badge-disclosure {
+  background: #fff4e5;
+  border-color: #f0b429;
+  color: #7c4a03;
+}
+.badge-mode {
+  background: #e6f0fa;
+  border-color: #9cc3e6;
+  color: var(--accent);
+}
+.badge-mode-live {
+  background: #e7f6ec;
+  border-color: #8fd3a5;
+  color: #166534;
+}
+.badge-mode-static,
+.badge-mode-recorded-reference {
+  background: #eef2f6;
+  border-color: #b8c4d0;
+  color: #334e68;
+}
+.badge-status {
+  background: #f3e8ff;
+  border-color: #c4a5e8;
+  color: #553c9a;
+}
+.header-disclaimer {
+  margin: 14px 0 0;
+  padding: 10px 14px;
+  background: var(--soft);
+  border-left: 4px solid var(--accent);
+  color: #334e68;
+  font-size: 13.5px;
+}
+.memo-section { margin-top: 30px; }
+h1, h2, h3, h4, h5, h6 { line-height: 1.35; color: #102a43; }
+h2 {
+  margin: 0 0 12px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid var(--line);
+  font-size: 21px;
+}
+h3 { margin: 20px 0 8px; font-size: 17px; }
+p { margin: 10px 0; }
+ul, ol { margin: 10px 0; padding-left: 24px; }
+li { margin: 4px 0; }
+blockquote {
+  margin: 14px 0;
+  padding: 8px 16px;
+  background: var(--soft);
+  border-left: 4px solid #9fb3c8;
+  color: #486581;
+}
+blockquote p { margin: 0; }
+hr { margin: 24px 0; border: 0; border-top: 1px solid var(--line); }
+code {
+  padding: 1px 5px;
+  border-radius: 4px;
+  background: #f0f4f8;
+  font-family: Consolas, "SFMono-Regular", Menlo, monospace;
+  font-size: 0.92em;
+}
+pre {
+  margin: 14px 0;
+  padding: 12px 14px;
+  overflow-x: auto;
+  background: #f0f4f8;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+}
+pre code { padding: 0; background: transparent; }
+table.figure-table {
+  width: 100%;
+  margin: 16px 0;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+table.figure-table th,
+table.figure-table td {
+  padding: 7px 10px;
+  border: 1px solid var(--line);
+  text-align: left;
+  vertical-align: top;
+}
+table.figure-table thead th {
+  background: #eef2f6;
+  color: #243b53;
+  font-weight: 600;
+}
+table.figure-table tbody tr:nth-child(even) { background: #f8fafc; }
+.figure {
+  display: inline-block;
+  padding: 0 5px;
+  border-bottom: 1px dotted var(--accent);
+  border-radius: 3px;
+  background: #f0f7ff;
+  color: var(--accent);
+  font-weight: 600;
+}
+a.citation {
+  color: #0b5cad;
+  font-size: 0.86em;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+  border-bottom: 1px dotted #0b5cad;
+}
+a.citation:hover { background: #e6f0fa; }
+.evidence-index {
+  margin-top: 40px;
+  padding-top: 8px;
+  border-top: 2px solid var(--line);
+}
+.evidence-index h2 { border-bottom: 0; }
+.evidence-index li { margin: 8px 0; scroll-margin-top: 12px; }
+.evidence-index li:target { background: #fff8e1; }
+.evidence-quote { color: #243b53; }
+.evidence-meta { color: var(--muted); font-size: 12.5px; }
+a.evidence-source { margin-left: 6px; font-size: 12.5px; color: #0b5cad; }
+.memo-footer {
+  margin-top: 36px;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 12.5px;
+}
+.memo-footer .disclaimer { margin: 6px 0; }
+@media print {
+  @page { margin: 16mm; }
+  body {
+    padding: 0;
+    background: #ffffff;
+    color: #000000;
+    font-size: 11pt;
+  }
+  .memo-page {
+    max-width: none;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+  }
+  .badge { border-color: #666666; }
+  a.citation, a.evidence-source { color: #000000; }
+  h2, h3, h4 { break-after: avoid; page-break-after: avoid; }
+  table.figure-table, blockquote, pre, .figure, tr {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+}
+
+</style>
+</head>
+<body>
+<div class="memo-page">
+<header class="memo-header">
+<div class="memo-project">Project: evident-research</div>
+<h1 class="memo-title">Evidence-Anchored Company Research Memo</h1>
+<p class="memo-meta">Moore Threads · 688795.SH · as_of=2026-09-30</p>
+<div class="badges"><span class="badge badge-language">English (en)</span><span class="badge badge-disclosure">Course demo · Not investment advice</span><span class="badge badge-mode badge-mode-live">LIVE</span><span class="badge badge-round">Round 2</span><span class="badge badge-status">Status: DELIVERED</span></div>
+<p class="header-disclaimer">For course/research demonstration only. Not investment advice or an offer. Not affiliated with or commissioned by Moore Threads (688795.SH). Based on public information available as of the stated as_of date; refer to official disclosures. The target price is an illustrative model output based on explicit assumptions, not investment advice.</p>
+</header>
+<main class="memo-body">
+<h1>iAnal Evidence-Anchored Company Research Memo — Moore Threads</h1>
+<section class="memo-section" id="summary"><h2>Summary</h2>
+<p>As of 2026-09-30, this demo memo relies only on frozen public sources and registered evidence <a class="citation" href="#ev-000001" data-evidence-id="EV-000001">[EV-000001]</a>. Moore Threads (688795.SH) listed on the STAR Market of the Shanghai Stock Exchange in 2025; per its annual report, FY2025 revenue was <span class="figure" data-figure-id="FIG-REV-FY2025">1,505.53 百万元</span>, up <span class="figure" data-figure-id="FIG-REV-GROWTH-FY2025">243.37%</span> year over year, with an overall gross margin of <span class="figure" data-figure-id="FIG-GM-FY2025">65.57%</span> <a class="citation" href="#ev-000001" data-evidence-id="EV-000001">[EV-000001]</a> <a class="citation" href="#ev-000005" data-evidence-id="EV-000005">[EV-000005]</a> <a class="citation" href="#ev-000039" data-evidence-id="EV-000039">[EV-000039]</a>. The company remains in a heavy-investment phase: FY2025 net profit attributable to shareholders was <span class="figure" data-figure-id="FIG-NETLOSS-FY2025">-1,000.79 百万元</span> and net profit excluding non-recurring items was <span class="figure" data-figure-id="FIG-NETLOSS-DEDUCT-FY2025">-1,088.03 百万元</span>, while R&amp;D spending equaled <span class="figure" data-figure-id="FIG-RD-INTENSITY-FY2025">86.68%</span> of revenue <a class="citation" href="#ev-000002" data-evidence-id="EV-000002">[EV-000002]</a> <a class="citation" href="#ev-000003" data-evidence-id="EV-000003">[EV-000003]</a>. For 2026H1, revenue was <span class="figure" data-figure-id="FIG-REV-H1-2026">1,736.31 百万元</span>, up <span class="figure" data-figure-id="FIG-REV-GROWTH-H1-2026">147.42%</span> year over year; net profit attributable to shareholders was <span class="figure" data-figure-id="FIG-NETLOSS-H1-2026">-11.56 百万元</span> and net profit excluding non-recurring items was <span class="figure" data-figure-id="FIG-NETLOSS-DEDUCT-H1-2026">-150.82 百万元</span>, with an overall gross margin of <span class="figure" data-figure-id="FIG-GM-H1-2026">56.95%</span> <a class="citation" href="#ev-000026" data-evidence-id="EV-000026">[EV-000026]</a> <a class="citation" href="#ev-000027" data-evidence-id="EV-000027">[EV-000027]</a> <a class="citation" href="#ev-000028" data-evidence-id="EV-000028">[EV-000028]</a> <a class="citation" href="#ev-000029" data-evidence-id="EV-000029">[EV-000029]</a>. This report uses a DCF-led illustrative model with key assumptions ASM-01 to ASM-03; scenario and sensitivity results appear in the valuation section, and the target price is an illustrative model output for course demonstration only, not investment advice <a class="citation" href="#ev-000001" data-evidence-id="EV-000001">[EV-000001]</a> <a class="citation" href="#ev-000002" data-evidence-id="EV-000002">[EV-000002]</a> <a class="citation" href="#ev-000019" data-evidence-id="EV-000019">[EV-000019]</a>. Under explicit illustrative assumptions ASM-01, ASM-02, ASM-03, the illustrative target price is <span class="figure" data-figure-id="FIG-TARGET-PRICE">¥103.62</span> (Illustrative model output for course demonstration only; not investment advice).</p>
+</section>
+<section class="memo-section" id="business"><h2>Business &amp; Products</h2>
+<p>Per the company's annual report, its main product lines comprise cloud products and edge/terminal products, with the cloud line covering cloud intelligent-computing boards, all-in-one intelligent-computing machines and intelligent-computing clusters <a class="citation" href="#ev-000014" data-evidence-id="EV-000014">[EV-000014]</a> <a class="citation" href="#ev-000015" data-evidence-id="EV-000015">[EV-000015]</a>. Per company disclosure, its self-developed MUSA architecture enables a single-chip architecture to support AI computing acceleration, graphics rendering, physical simulation and scientific computing, and ultra-high-definition video codec simultaneously; the company has launched five generations of GPU chip architectures and built a full product matrix spanning cloud, edge and terminal <a class="citation" href="#ev-000016" data-evidence-id="EV-000016">[EV-000016]</a> <a class="citation" href="#ev-000036" data-evidence-id="EV-000036">[EV-000036]</a> <a class="citation" href="#ev-000037" data-evidence-id="EV-000037">[EV-000037]</a>. Per company disclosure, the flagship MTT S5000 AI training-and-inference card targets large-model training, inference and high-performance computing, and a Kuae ten-thousand-card-class cluster built on it has been deployed and put into service <a class="citation" href="#ev-000017" data-evidence-id="EV-000017">[EV-000017]</a> <a class="citation" href="#ev-000018" data-evidence-id="EV-000018">[EV-000018]</a>. Per company disclosure, the company continues R&amp;D on the Huashan and Lushan chips under the next-generation Huagang architecture and related applications, and has filed a large number of intellectual-property rights, with invention patents accounting for a high share <a class="citation" href="#ev-000020" data-evidence-id="EV-000020">[EV-000020]</a> <a class="citation" href="#ev-000038" data-evidence-id="EV-000038">[EV-000038]</a> <a class="citation" href="#ev-000041" data-evidence-id="EV-000041">[EV-000041]</a>.</p>
+</section>
+<section class="memo-section" id="industry"><h2>Industry &amp; Competition</h2>
+<p>Per the 2026 interim report, the sharp revenue increase was mainly driven by growth in the AI industry and strong market demand for full-function GPUs, together with accelerated commercialization of Kuae intelligent-computing clusters, customer recognition of product performance and stable supply <a class="citation" href="#ev-000035" data-evidence-id="EV-000035">[EV-000035]</a>. Per the annual report, the company describes itself as a leading domestic GPU player and continues to launch competitive full-function GPU products; these are company self-descriptions and this report has not cross-validated market share with independent third-party data <a class="citation" href="#ev-000016" data-evidence-id="EV-000016">[EV-000016]</a> <a class="citation" href="#ev-000042" data-evidence-id="EV-000042">[EV-000042]</a>. Per the annual report, customer concentration has been high over the past three years, with the top five customers accounting for <span class="figure" data-figure-id="FIG-TOP5-CUSTOMER-SHARE-FY2025">91.36%</span> of FY2025 total sales, indicating demand concentrated in a few large accounts <a class="citation" href="#ev-000010" data-evidence-id="EV-000010">[EV-000010]</a> <a class="citation" href="#ev-000011" data-evidence-id="EV-000011">[EV-000011]</a>. This report did not obtain comparable third-party market-share, competitor financial or industry shipment data, so the competitive-landscape assessment relies mainly on company disclosure and public demand descriptions, which is a known limitation <a class="citation" href="#ev-000035" data-evidence-id="EV-000035">[EV-000035]</a> <a class="citation" href="#ev-000042" data-evidence-id="EV-000042">[EV-000042]</a>.</p>
+</section>
+<section class="memo-section" id="financials"><h2>Financial Analysis</h2>
+<p>FY2025 revenue was <span class="figure" data-figure-id="FIG-REV-FY2025">1,505.53 百万元</span>, up <span class="figure" data-figure-id="FIG-REV-GROWTH-FY2025">243.37%</span> year over year, with gross profit of <span class="figure" data-figure-id="FIG-GROSSPROFIT-FY2025">987.19 百万元</span> and an overall gross margin of <span class="figure" data-figure-id="FIG-GM-FY2025">65.57%</span> <a class="citation" href="#ev-000001" data-evidence-id="EV-000001">[EV-000001]</a> <a class="citation" href="#ev-000005" data-evidence-id="EV-000005">[EV-000005]</a>. FY2025 net profit attributable to shareholders was <span class="figure" data-figure-id="FIG-NETLOSS-FY2025">-1,000.79 百万元</span> and net profit excluding non-recurring items was <span class="figure" data-figure-id="FIG-NETLOSS-DEDUCT-FY2025">-1,088.03 百万元</span>; the company disclosed net profit excluding share-based payment effects of <span class="figure" data-figure-id="FIG-ADJ-NETLOSS-FY2025">-648.11 百万元</span> and stated that the loss on this comparable basis narrowed year over year <a class="citation" href="#ev-000002" data-evidence-id="EV-000002">[EV-000002]</a> <a class="citation" href="#ev-000012" data-evidence-id="EV-000012">[EV-000012]</a>. FY2025 R&amp;D spending equaled <span class="figure" data-figure-id="FIG-RD-INTENSITY-FY2025">86.68%</span> of revenue, amounting to <span class="figure" data-figure-id="FIG-RD-EXPENSE-FY2025">1,305.03 百万元</span>; the company states it remains in a critical period for core technology and high-performance products <a class="citation" href="#ev-000003" data-evidence-id="EV-000003">[EV-000003]</a> <a class="citation" href="#ev-000004" data-evidence-id="EV-000004">[EV-000004]</a>. FY2025 net cash flow from operating activities was <span class="figure" data-figure-id="FIG-OCF-FY2025">-2,956.39 百万元</span>; period-end total assets were <span class="figure" data-figure-id="FIG-TOTALASSETS-FY2025">15,338.63 百万元</span>, equity attributable to shareholders was <span class="figure" data-figure-id="FIG-EQUITY-FY2025">11,459.01 百万元</span>, and inventory carrying value was <span class="figure" data-figure-id="FIG-INVENTORY-FY2025">1,332.07 百万元</span>, or <span class="figure" data-figure-id="FIG-INVENTORY-RATIO-FY2025">8.68%</span> of total assets <a class="citation" href="#ev-000006" data-evidence-id="EV-000006">[EV-000006]</a> <a class="citation" href="#ev-000007" data-evidence-id="EV-000007">[EV-000007]</a> <a class="citation" href="#ev-000008" data-evidence-id="EV-000008">[EV-000008]</a> <a class="citation" href="#ev-000009" data-evidence-id="EV-000009">[EV-000009]</a>. For 2026Q1, revenue was <span class="figure" data-figure-id="FIG-REV-Q1-2026">737.60 百万元</span>, up <span class="figure" data-figure-id="FIG-REV-GROWTH-Q1-2026">155.35%</span> year over year; net profit attributable to shareholders was <span class="figure" data-figure-id="FIG-NETPROFIT-Q1-2026">29.36 百万元</span>, whereas net profit excluding non-recurring items was <span class="figure" data-figure-id="FIG-NETLOSS-DEDUCT-Q1-2026">-54.28 百万元</span>, reflecting different disclosure bases, with the former including non-recurring items <a class="citation" href="#ev-000021" data-evidence-id="EV-000021">[EV-000021]</a> <a class="citation" href="#ev-000022" data-evidence-id="EV-000022">[EV-000022]</a> <a class="citation" href="#ev-000023" data-evidence-id="EV-000023">[EV-000023]</a>. For 2026Q1, net cash flow from operating activities was <span class="figure" data-figure-id="FIG-OCF-Q1-2026">-1,486.68 百万元</span> and R&amp;D spending equaled <span class="figure" data-figure-id="FIG-RD-INTENSITY-Q1-2026">50.03%</span> of revenue <a class="citation" href="#ev-000024" data-evidence-id="EV-000024">[EV-000024]</a> <a class="citation" href="#ev-000025" data-evidence-id="EV-000025">[EV-000025]</a>. For 2026H1, revenue was <span class="figure" data-figure-id="FIG-REV-H1-2026">1,736.31 百万元</span>, up <span class="figure" data-figure-id="FIG-REV-GROWTH-H1-2026">147.42%</span> year over year, with an overall gross margin of <span class="figure" data-figure-id="FIG-GM-H1-2026">56.95%</span>; net profit attributable to shareholders was <span class="figure" data-figure-id="FIG-NETLOSS-H1-2026">-11.56 百万元</span> and net profit excluding non-recurring items was <span class="figure" data-figure-id="FIG-NETLOSS-DEDUCT-H1-2026">-150.82 百万元</span> <a class="citation" href="#ev-000026" data-evidence-id="EV-000026">[EV-000026]</a> <a class="citation" href="#ev-000027" data-evidence-id="EV-000027">[EV-000027]</a> <a class="citation" href="#ev-000028" data-evidence-id="EV-000028">[EV-000028]</a> <a class="citation" href="#ev-000029" data-evidence-id="EV-000029">[EV-000029]</a>. For 2026H1, net cash flow from operating activities was <span class="figure" data-figure-id="FIG-OCF-H1-2026">-2,168.99 百万元</span>, period-end inventory carrying value was <span class="figure" data-figure-id="FIG-INVENTORY-H1-2026">3,549.70 百万元</span> or <span class="figure" data-figure-id="FIG-INVENTORY-RATIO-H1-2026">20.97%</span> of total assets, and R&amp;D spending equaled <span class="figure" data-figure-id="FIG-RD-INTENSITY-H1-2026">44.30%</span> of revenue <a class="citation" href="#ev-000030" data-evidence-id="EV-000030">[EV-000030]</a> <a class="citation" href="#ev-000031" data-evidence-id="EV-000031">[EV-000031]</a> <a class="citation" href="#ev-000032" data-evidence-id="EV-000032">[EV-000032]</a>. For 2026H1, net profit excluding share-based payment effects was <span class="figure" data-figure-id="FIG-ADJ-NETPROFIT-H1-2026">83.53 百万元</span>, while government subsidies recognized in profit or loss were <span class="figure" data-figure-id="FIG-GOVTSUBSIDY-H1-2026">88.23 百万元</span>, indicating that profit measures are materially affected by non-recurring items such as share-based payments and subsidies <a class="citation" href="#ev-000033" data-evidence-id="EV-000033">[EV-000033]</a> <a class="citation" href="#ev-000034" data-evidence-id="EV-000034">[EV-000034]</a>. The company proposes no profit distribution for FY2025, including no cash dividend, no bonus shares and no capitalization of capital reserves <a class="citation" href="#ev-000013" data-evidence-id="EV-000013">[EV-000013]</a>.</p>
+</section>
+<section class="memo-section" id="valuation"><h2>Valuation &amp; Target Price</h2>
+<p>Illustrative DCF scenario references (explicit assumptions ASM-01, ASM-02, ASM-03): bear case <span class="figure" data-figure-id="FIG-DCF-BEAR">¥18.01</span>, base case <span class="figure" data-figure-id="FIG-DCF-BASE">¥82.60</span> and bull case <span class="figure" data-figure-id="FIG-DCF-BULL">¥231.27</span>, with target-price weights <span class="figure" data-figure-id="FIG-WEIGHT-BEAR">25.0%</span> / <span class="figure" data-figure-id="FIG-WEIGHT-BASE">50.0%</span> / <span class="figure" data-figure-id="FIG-WEIGHT-BULL">25.0%</span> (Illustrative model output for course demonstration only; not investment advice). Explicit illustrative scenario inputs (not company guidance): discount rates (WACC) are <span class="figure" data-figure-id="FIG-WACC-BEAR">11.5%</span> / <span class="figure" data-figure-id="FIG-WACC-BASE">10.0%</span> / <span class="figure" data-figure-id="FIG-WACC-BULL">8.8%</span>, terminal growth rates are <span class="figure" data-figure-id="FIG-G-BEAR">2.0%</span> / <span class="figure" data-figure-id="FIG-G-BASE">3.0%</span> / <span class="figure" data-figure-id="FIG-G-BULL">3.5%</span>; forecast-period free cash flow paths are bear: <span class="figure" data-figure-id="FIG-FCF-BEAR-Y1">80.0 百万元</span>, <span class="figure" data-figure-id="FIG-FCF-BEAR-Y2">200.0 百万元</span>, <span class="figure" data-figure-id="FIG-FCF-BEAR-Y3">400.0 百万元</span>, <span class="figure" data-figure-id="FIG-FCF-BEAR-Y4">700.0 百万元</span>, <span class="figure" data-figure-id="FIG-FCF-BEAR-Y5">1,100.0 百万元</span>; base: <span class="figure" data-figure-id="FIG-FCF-BASE-Y1">300.0 百万元</span>, <span class="figure" data-figure-id="FIG-FCF-BASE-Y2">800.0 百万元</span>, <span class="figure" data-figure-id="FIG-FCF-BASE-Y3">1,500.0 百万元</span>, <span class="figure" data-figure-id="FIG-FCF-BASE-Y4">2,400.0 百万元</span>, <span class="figure" data-figure-id="FIG-FCF-BASE-Y5">3,600.0 百万元</span>; bull: <span class="figure" data-figure-id="FIG-FCF-BULL-Y1">600.0 百万元</span>, <span class="figure" data-figure-id="FIG-FCF-BULL-Y2">1,500.0 百万元</span>, <span class="figure" data-figure-id="FIG-FCF-BULL-Y3">3,000.0 百万元</span>, <span class="figure" data-figure-id="FIG-FCF-BULL-Y4">5,000.0 百万元</span>, <span class="figure" data-figure-id="FIG-FCF-BULL-Y5">7,500.0 百万元</span>; net cash is treated as zero (no adjustment for cash or interest-bearing debt, a stated illustrative simplification) and total shares use <span class="figure" data-figure-id="FIG-SHARES-2025">470,028,217 股</span> assumed unchanged over the forecast period (Illustrative model output for course demonstration only; not investment advice). Net-cash simplification note: treating net cash as zero may understate per-share value because cash and interest-bearing debt are not separately reflected; FY2025 book value per share of <span class="figure" data-figure-id="FIG-BVPS-FY2025">¥24.38</span> is about <span class="figure" data-figure-id="FIG-BVPS-TO-TARGET-PCT">23.5%</span> of the illustrative target price, which is a book-value scale reference only, not net cash, and is not an adjustment to the target price (Illustrative model output for course demonstration only; not investment advice). Cash-flow bridge: historical operating cash flow was negative (FY2025 <span class="figure" data-figure-id="FIG-OCF-FY2025">-2,956.39 百万元</span>, 2026H1 <span class="figure" data-figure-id="FIG-OCF-H1-2026">-2,168.99 百万元</span>), while FY2025 revenue was <span class="figure" data-figure-id="FIG-REV-FY2025">1,505.53 百万元</span> (growth <span class="figure" data-figure-id="FIG-REV-GROWTH-FY2025">243.37%</span>), gross margin was <span class="figure" data-figure-id="FIG-GM-FY2025">65.57%</span> and the R&amp;D expense ratio was <span class="figure" data-figure-id="FIG-RD-INTENSITY-FY2025">86.68%</span>; the turn to positive forecast-period free cash flow along the path above reflects explicit illustrative assumptions of revenue growth, gross-margin and expense-ratio improvement and stable capital expenditure and working-capital needs (consistent with explicit assumptions ASM-01, ASM-02, ASM-03); it is not mechanically derived from historical data and is not company guidance or a factual forecast (Illustrative model output for course demonstration only; not investment advice). Target-price derivation: the three scenario per-share values are weighted as <span class="figure" data-figure-id="FIG-WEIGHT-BEAR">25.0%</span> × <span class="figure" data-figure-id="FIG-DCF-BEAR">¥18.01</span> + <span class="figure" data-figure-id="FIG-WEIGHT-BASE">50.0%</span> × <span class="figure" data-figure-id="FIG-DCF-BASE">¥82.60</span> + <span class="figure" data-figure-id="FIG-WEIGHT-BULL">25.0%</span> × <span class="figure" data-figure-id="FIG-DCF-BULL">¥231.27</span> = <span class="figure" data-figure-id="FIG-TARGET-PRICE">¥103.62</span> (Illustrative model output for course demonstration only; not investment advice). Sensitivity grid: holding base-case cash flows, WACC values are <span class="figure" data-figure-id="FIG-SENS-WACC-LOW">9.0%</span> / <span class="figure" data-figure-id="FIG-SENS-WACC-BASE">10.0%</span> / <span class="figure" data-figure-id="FIG-SENS-WACC-HIGH">11.0%</span> and terminal growth rates are <span class="figure" data-figure-id="FIG-SENS-G-LOW">2.0%</span> / <span class="figure" data-figure-id="FIG-SENS-G-BASE">3.0%</span> / <span class="figure" data-figure-id="FIG-SENS-G-HIGH">4.0%</span>, with per-share values in the sensitivity table (base grid point <span class="figure" data-figure-id="FIG-SENS-W1-G1">¥82.60</span>; Illustrative model output for course demonstration only; not investment advice). Sensitivity grid (base-case cash flows, illustrative DCF value per share): <span class="figure" data-figure-id="FIG-SENS-W0-G0">¥85.61</span> (WACC lower, terminal growth lower), <span class="figure" data-figure-id="FIG-SENS-W0-G1">¥98.53</span> (WACC lower, terminal growth base), <span class="figure" data-figure-id="FIG-SENS-W0-G2">¥116.62</span> (WACC lower, terminal growth higher), <span class="figure" data-figure-id="FIG-SENS-W1-G0">¥73.26</span> (WACC base, terminal growth lower), <span class="figure" data-figure-id="FIG-SENS-W1-G1">¥82.60</span> (WACC base, terminal growth base), <span class="figure" data-figure-id="FIG-SENS-W1-G2">¥95.06</span> (WACC base, terminal growth higher), <span class="figure" data-figure-id="FIG-SENS-W2-G0">¥63.71</span> (WACC higher, terminal growth lower), <span class="figure" data-figure-id="FIG-SENS-W2-G1">¥70.72</span> (WACC higher, terminal growth base), <span class="figure" data-figure-id="FIG-SENS-W2-G2">¥79.73</span> (WACC higher, terminal growth higher) (Illustrative model output for course demonstration only; not investment advice). This report uses a DCF-led method supplemented by scenario and sensitivity analysis; the forecast-period free cash flow path is a directly specified illustrative series, and revenue growth, gross-margin and expense-ratio improvement, capex and working-capital stabilization are directional drivers only and are not modeled item by item, as detailed in ASM-01 <a class="citation" href="#ev-000001" data-evidence-id="EV-000001">[EV-000001]</a> <a class="citation" href="#ev-000005" data-evidence-id="EV-000005">[EV-000005]</a>. Discount rates and terminal growth rates are set separately for the three scenarios, and the target price is a simple-rule weighted average of the bear, base and bull scenarios; the weights are illustrative settings rather than statistically optimal, as detailed in ASM-02 <a class="citation" href="#ev-000002" data-evidence-id="EV-000002">[EV-000002]</a> <a class="citation" href="#ev-000012" data-evidence-id="EV-000012">[EV-000012]</a>. Net cash is treated as zero, total shares use the latest disclosed basis and are assumed unchanged over the forecast period, and no comparable-company multiples are used because comparable data are unavailable, as detailed in ASM-03 <a class="citation" href="#ev-000019" data-evidence-id="EV-000019">[EV-000019]</a> <a class="citation" href="#ev-000040" data-evidence-id="EV-000040">[EV-000040]</a>. The target price above is an illustrative model output for course demonstration only and is not investment advice; the IPO issue price of <span class="figure" data-figure-id="FIG-IPO-PRICE">¥114.28</span> is a historical disclosed fact and has no derivation relationship with the illustrative target price <a class="citation" href="#ev-000039" data-evidence-id="EV-000039">[EV-000039]</a> <a class="citation" href="#ev-000040" data-evidence-id="EV-000040">[EV-000040]</a>. Under explicit illustrative assumptions ASM-01, ASM-02, ASM-03, the target price is a model output, not a disclosed fact: <span class="figure" data-figure-id="FIG-TARGET-PRICE">¥103.62</span> (Illustrative model output for course demonstration only; not investment advice).</p>
+</section>
+<section class="memo-section" id="risks"><h2>Risks &amp; Counterarguments</h2>
+<p>Valuation downside note: the illustrative target price <span class="figure" data-figure-id="FIG-TARGET-PRICE">¥103.62</span> is a model output based on explicit assumptions, shown alongside period-end market capitalization <span class="figure" data-figure-id="FIG-MARKETCAP-2026-09-30">185,163.00 百万元</span> (about <span class="figure" data-figure-id="FIG-MKTCAP-PER-SHARE-2026-09-30">¥393.94</span> per share based on total shares), not as a price forecast; the illustrative target price is <span class="figure" data-figure-id="FIG-TP-VS-MKTCAP-GAP">73.70%</span> below that market-implied per-share value; the difference mainly reflects illustrative DCF assumptions, zero net-cash treatment and the absence of comparable-company multiples, and implies no directional recommendation; if a higher discount rate coincides with lower terminal growth, the sensitivity value <span class="figure" data-figure-id="FIG-SENS-W2-G0">¥63.71</span> is materially below the base-case per-share value <span class="figure" data-figure-id="FIG-DCF-BASE">¥82.60</span> (Illustrative model output for course demonstration only; not investment advice). Profitability and cash-flow risk: FY2025 net profit attributable to shareholders was <span class="figure" data-figure-id="FIG-NETLOSS-FY2025">-1,000.79 百万元</span> and net profit excluding non-recurring items was <span class="figure" data-figure-id="FIG-NETLOSS-DEDUCT-FY2025">-1,088.03 百万元</span>, with net cash flow from operating activities of <span class="figure" data-figure-id="FIG-OCF-FY2025">-2,956.39 百万元</span>; in 2026H1 net profit excluding non-recurring items was still <span class="figure" data-figure-id="FIG-NETLOSS-DEDUCT-H1-2026">-150.82 百万元</span> and operating cash flow was <span class="figure" data-figure-id="FIG-OCF-H1-2026">-2,168.99 百万元</span>, so persistent losses and cash outflows are a core uncertainty <a class="citation" href="#ev-000002" data-evidence-id="EV-000002">[EV-000002]</a> <a class="citation" href="#ev-000006" data-evidence-id="EV-000006">[EV-000006]</a> <a class="citation" href="#ev-000028" data-evidence-id="EV-000028">[EV-000028]</a> <a class="citation" href="#ev-000030" data-evidence-id="EV-000030">[EV-000030]</a>. Customer concentration risk: the company discloses high customer concentration over the past three years, with the top five customers accounting for <span class="figure" data-figure-id="FIG-TOP5-CUSTOMER-SHARE-FY2025">91.36%</span> of FY2025 total sales; changes in large customers' demand or procurement timing could materially affect revenue <a class="citation" href="#ev-000010" data-evidence-id="EV-000010">[EV-000010]</a> <a class="citation" href="#ev-000011" data-evidence-id="EV-000011">[EV-000011]</a>. R&amp;D intensity and expense rigidity risk: R&amp;D spending equaled <span class="figure" data-figure-id="FIG-RD-INTENSITY-FY2025">86.68%</span> of revenue in FY2025 and <span class="figure" data-figure-id="FIG-RD-INTENSITY-H1-2026">44.30%</span> in 2026H1, and the company states it remains in a critical period for core technology and high-performance products; rising R&amp;D expenses will weigh on near-term profit <a class="citation" href="#ev-000003" data-evidence-id="EV-000003">[EV-000003]</a> <a class="citation" href="#ev-000004" data-evidence-id="EV-000004">[EV-000004]</a> <a class="citation" href="#ev-000032" data-evidence-id="EV-000032">[EV-000032]</a> <a class="citation" href="#ev-000038" data-evidence-id="EV-000038">[EV-000038]</a>. Non-recurring items and earnings-quality risk: 2026H1 net profit excluding share-based payment effects was <span class="figure" data-figure-id="FIG-ADJ-NETPROFIT-H1-2026">83.53 百万元</span> while government subsidies recognized in profit or loss were <span class="figure" data-figure-id="FIG-GOVTSUBSIDY-H1-2026">88.23 百万元</span>; for 2026Q1, net profit attributable to shareholders was <span class="figure" data-figure-id="FIG-NETPROFIT-Q1-2026">29.36 百万元</span> whereas net profit excluding non-recurring items was <span class="figure" data-figure-id="FIG-NETLOSS-DEDUCT-Q1-2026">-54.28 百万元</span>, reflecting different bases, and profit is materially affected by non-recurring items such as share-based payments and government subsidies <a class="citation" href="#ev-000022" data-evidence-id="EV-000022">[EV-000022]</a> <a class="citation" href="#ev-000023" data-evidence-id="EV-000023">[EV-000023]</a> <a class="citation" href="#ev-000033" data-evidence-id="EV-000033">[EV-000033]</a> <a class="citation" href="#ev-000034" data-evidence-id="EV-000034">[EV-000034]</a>. Inventory and working-capital risk: 2026H1 period-end inventory carrying value was <span class="figure" data-figure-id="FIG-INVENTORY-H1-2026">3,549.70 百万元</span>, or <span class="figure" data-figure-id="FIG-INVENTORY-RATIO-H1-2026">20.97%</span> of total assets, up from <span class="figure" data-figure-id="FIG-INVENTORY-RATIO-FY2025">8.68%</span> at end-FY2025; inventory absorption and impairment risk warrant continued monitoring <a class="citation" href="#ev-000009" data-evidence-id="EV-000009">[EV-000009]</a> <a class="citation" href="#ev-000031" data-evidence-id="EV-000031">[EV-000031]</a>. Valuation-assumption downside risk: the illustrative target price rests on the explicit assumptions ASM-01 to ASM-03; if the forecast-period free cash flow path or discount-rate assumptions do not hold, valuation results would be materially lower; the target price is an illustrative model output for course demonstration only and is not investment advice <a class="citation" href="#ev-000001" data-evidence-id="EV-000001">[EV-000001]</a> <a class="citation" href="#ev-000002" data-evidence-id="EV-000002">[EV-000002]</a> <a class="citation" href="#ev-000019" data-evidence-id="EV-000019">[EV-000019]</a>. Counterargument: the company's disclosed high revenue growth and gross margin support the growth narrative, but persistent operating cash outflows, high customer concentration and high R&amp;D intensity mean the earnings inflection still depends on scaled delivery and expense absorption; this report did not obtain third-party share data to verify the competitive position <a class="citation" href="#ev-000005" data-evidence-id="EV-000005">[EV-000005]</a> <a class="citation" href="#ev-000011" data-evidence-id="EV-000011">[EV-000011]</a> <a class="citation" href="#ev-000035" data-evidence-id="EV-000035">[EV-000035]</a> <a class="citation" href="#ev-000042" data-evidence-id="EV-000042">[EV-000042]</a>.</p>
+</section>
+<section class="memo-section" id="appendix"><h2>Appendix</h2>
+<p>Sources: public disclosures registered in the evidence index; full third-party documents are not redistributed <a class="citation" href="#ev-000001" data-evidence-id="EV-000001">[EV-000001]</a>. Known limitations: this memo is for course testing only; model values come from explicit assumptions and public-information and point-in-time limits apply <a class="citation" href="#ev-000002" data-evidence-id="EV-000002">[EV-000002]</a>. All evidence in this report comes from frozen public excerpts, with evidence IDs and sources listed in the evidence index; all numbers are generated by deterministic calculation tools and registered as figures, and are referenced in the text via placeholders <a class="citation" href="#ev-000001" data-evidence-id="EV-000001">[EV-000001]</a> <a class="citation" href="#ev-000019" data-evidence-id="EV-000019">[EV-000019]</a> <a class="citation" href="#ev-000043" data-evidence-id="EV-000043">[EV-000043]</a>. Known limitations include: no comparable-company multiples or third-party market-share data were obtained; the forecast-period free cash flow path is a directly specified illustrative series without item-by-item modeling of revenue, gross margin, expenses, capex and working capital; and net cash is treated as zero <a class="citation" href="#ev-000002" data-evidence-id="EV-000002">[EV-000002]</a> <a class="citation" href="#ev-000042" data-evidence-id="EV-000042">[EV-000042]</a>. For course/research demonstration only. Not investment advice or an offer. Not affiliated with or commissioned by Moore Threads (688795.SH). Based on public information available as of the stated as_of date; refer to official disclosures. The target price is an illustrative model output based on explicit assumptions, not investment advice.</p>
+</section>
+<section class="evidence-index" id="evidence-index"><h2>Evidence Index (auto-generated)</h2><ol>
+<li id="ev-000001"><strong>[EV-000001]</strong> <span class="evidence-quote">报告期内，公司实现营业收入150,552.51万元，较上年同期增长243.37%。</span> <span class="evidence-meta">SRC-AR2025-01 · {"section":"近三年主要会计数据和财务指标","page":13} · 2026-04-27</span> <a class="evidence-source" href="http://static.sse.com.cn/disclosure/listedinfo/announcement/c/new/2026-04-27/688795_20260427_CUNP.pdf" rel="noopener noreferrer">Source link</a></li>
+<li id="ev-000002"><strong>[EV-000002]</strong> <span class="evidence-quote">报告期内，公司归属于母公司股东的净利润、归属于母公司股东的扣除非经常性损益后的净利润分别为-100,078.65万元、-108,802.99万元，均为负值。</span> <span class="evidence-meta">SRC-AR2025-01 · {"section":"重要提示","page":2} · 2026-04-27</span> <a class="evidence-source" href="http://static.sse.com.cn/disclosure/listedinfo/announcement/c/new/2026-04-27/688795_20260427_CUNP.pdf" rel="noopener noreferrer">Source link</a></li>
+<li id="ev-000003"><strong>[EV-000003]</strong> <span class="evidence-quote">公司持续保持高强度的研发投入，研发投入占营业收入的比例为86.68%。</span> <span class="evidence-meta">SRC-AR2025-01 · {"section":"重要提示","page":2} · 2026-04-27</span> <a class="evidence-source" href="http://static.sse.com.cn/disclosure/listedinfo/announcement/c/new/2026-04-27/688795_20260427_CUNP.pdf" rel="noopener noreferrer">Source link</a></li>
+<li id="ev-000004"><strong>[EV-000004]</strong> <span class="evidence-quote">公司目前仍处于核心技术和高性能产品的攻坚期，2025年研发投入高达13.05亿元。</span> <span class="evidence-meta">SRC-AR2025-01 · {"section":"经营情况讨论","page":4} · 2026-04-27</span> <a class="evidence-source" href="http://static.sse.com.cn/disclosure/listedinfo/announcement/c/new/2026-04-27/688795_20260427_CUNP.pdf" rel="noopener noreferrer">Source link</a></li>
+<li id="ev-000005"><strong>[EV-000005]</strong> <span class="evidence-quote">2025年，公司实现营业收入150,552.51万元，较上年同期增长243.37%。公司毛利总额达到98,718.61万元，较上年同期增长218.43%。整体毛利率水平达到65.57%。</span> <span class="evidence-meta">SRC-AR2025-01 · {"section":"经营情况讨论","page":23} · 2026-04-27</span> <a class="evidence-source" href="http://static.sse.com.cn/disclosure/listedinfo/announcement/c/new/2026-04-27/688795_20260427_CUNP.pdf" rel="noopener noreferrer">Source link</a></li>
+<li id="ev-000006"><strong>[EV-000006]</strong> <span class="evidence-quote">经营活动产生的现金流量净额 -2,956,389,729.92 -1,954,508,849.62 不适用</span> <span class="evidence-meta">SRC-AR2025-01 · {"section":"近三年主要会计数据","page":13} · 2026-04-27</span> <a class="evidence-source" href="http://static.sse.com.cn/disclosure/listedinfo/announcement/c/new/2026-04-27/688795_20260427_CUNP.pdf" rel="noopener noreferrer">Source link</a></li>
+<li id="ev-000007"><strong>[EV-000007]</strong> <span class="evidence-quote">总资产 15,338,632,663.40 7,082,396,352.66 116.57</span> <span class="evidence-meta">SRC-AR2025-01 · {"section":"近三年主要会计数据","page":13} · 2026-04-27</span> <a class="evidence-source" href="http://static.sse.com.cn/disclosure/listedinfo/announcement/c/new/2026-04-27/688795_20260427_CUNP.pdf" rel="noopener noreferrer">Source link</a></li>
+<li id="ev-000008"><strong>[EV-000008]</strong> <span class="evidence-quote">归属于上市公司股东的净资产 11,459,014,260.38 4,489,976,325.04 155.21</span> <span class="evidence-meta">SRC-AR2025-01 · {"section":"近三年主要会计数据","page":13} · 2026-04-27</span> <a class="evidence-source" href="http://static.sse.com.cn/disclosure/listedinfo/announcement/c/new/2026-04-27/688795_20260427_CUNP.pdf" rel="noopener noreferrer">Source link</a></li>
+<li id="ev-000009"><strong>[EV-000009]</strong> <span class="evidence-quote">报告期末，公司存货账面价值为133,206.85万元，占总资产的比重为8.68%。</span> <span class="evidence-meta">SRC-AR2025-01 · {"section":"风险因素","page":34} · 2026-04-27</span> <a class="evidence-source" href="http://static.sse.com.cn/disclosure/listedinfo/announcement/c/new/2026-04-27/688795_20260427_CUNP.pdf" rel="noopener noreferrer">Source link</a></li>
+<li id="ev-000010"><strong>[EV-000010]</strong> <span class="evidence-quote">前五名客户销售额137,549.38万元，占年度销售总额91.36%；其中前五名客户销售额中关联方销售额0万元，占年度销售总额0%。</span> <span class="evidence-meta">SRC-AR2025-01 · {"section":"主要销售客户情况","page":38} · 2026-04-27</span> <a class="evidence-source" href="http://static.sse.com.cn/disclosure/listedinfo/announcement/c/new/2026-04-27/688795_20260427_CUNP.pdf" rel="noopener noreferrer">Source link</a></li>
+<li id="ev-000011"><strong>[EV-000011]</strong> <span class="evidence-quote">近三年公司客户集中度处于较高水平。</span> <span class="evidence-meta">SRC-AR2025-01 · {"section":"风险因素","page":34} · 2026-04-27</span> <a class="evidence-source" href="http://static.sse.com.cn/disclosure/listedinfo/announcement/c/new/2026-04-27/688795_20260427_CUNP.pdf" rel="noopener noreferrer">Source link</a></li>
+<li id="ev-000012"><strong>[EV-000012]</strong> <span class="evidence-quote">扣除股份支付影响因素后，公司2025年净利润为亏损64,810.98万元，较上年同期同口径净利润亏损收窄84,691.22万元，收窄比例达56.65%。</span> <span class="evidence-meta">SRC-AR2025-01 · {"section":"重要提示","page":2} · 2026-04-27</span> <a class="evidence-source" href="http://static.sse.com.cn/disclosure/listedinfo/announcement/c/new/2026-04-27/688795_20260427_CUNP.pdf" rel="noopener noreferrer">Source link</a></li>
+<li id="ev-000013"><strong>[EV-000013]</strong> <span class="evidence-quote">公司2025年度拟不进行利润分配（包括不派发现金红利，不送红股，不以资本公积金转增股本及其他形式的分配）。</span> <span class="evidence-meta">SRC-AR2025-01 · {"section":"重要提示","page":2} · 2026-04-27</span> <a class="evidence-source" href="http://static.sse.com.cn/disclosure/listedinfo/announcement/c/new/2026-04-27/688795_20260427_CUNP.pdf" rel="noopener noreferrer">Source link</a></li>
+<li id="ev-000014"><strong>[EV-000014]</strong> <span class="evidence-quote">目前，公司的主要产品线包括云端产品线、边缘与终端产品线。</span> <span class="evidence-meta">SRC-AR2025-01 · {"section":"业务与产品线","page":18} · 2026-04-27</span> <a class="evidence-source" href="http://static.sse.com.cn/disclosure/listedinfo/announcement/c/new/2026-04-27/688795_20260427_CUNP.pdf" rel="noopener noreferrer">Source link</a></li>
+<li id="ev-000015"><strong>[EV-000015]</strong> <span class="evidence-quote">云端产品线目前主要包括云端智算板卡、智算一体机以及智算集群。</span> <span class="evidence-meta">SRC-AR2025-01 · {"section":"业务与产品线","page":18} · 2026-04-27</span> <a class="evidence-source" href="http://static.sse.com.cn/disclosure/listedinfo/announcement/c/new/2026-04-27/688795_20260427_CUNP.pdf" rel="noopener noreferrer">Source link</a></li>
+<li id="ev-000016"><strong>[EV-000016]</strong> <span class="evidence-quote">摩尔线程在国内GPU领域处于领先地位，基于自主研发的MUSA架构，公司率先实现了单芯片架构同时支持AI计算加速、图形渲染、物理仿真和科学计算、超高清视频编解码的技术突破</span> <span class="evidence-meta">SRC-AR2025-01 · {"section":"业务与产品线","page":18} · 2026-04-27</span> <a class="evidence-source" href="http://static.sse.com.cn/disclosure/listedinfo/announcement/c/new/2026-04-27/688795_20260427_CUNP.pdf" rel="noopener noreferrer">Source link</a></li>
+<li id="ev-000017"><strong>[EV-000017]</strong> <span class="evidence-quote">云端方面，公司旗舰级AI训推一体智算卡MTT S5000面向大模型训练、推理及高性能计算等场景设计，单卡稠密AI算力最高可达1,000 TFLOPS，具备全精度、全功能通用计算能力。</span> <span class="evidence-meta">SRC-AR2025-01 · {"section":"经营情况讨论","page":4} · 2026-04-27</span> <a class="evidence-source" href="http://static.sse.com.cn/disclosure/listedinfo/announcement/c/new/2026-04-27/688795_20260427_CUNP.pdf" rel="noopener noreferrer">Source link</a></li>
+<li id="ev-000018"><strong>[EV-000018]</strong> <span class="evidence-quote">基于MTT S5000搭建的夸娥万卡级集群已完成部署并实现上线服务，集群浮点运算能力达10 Exa-Flops。</span> <span class="evidence-meta">SRC-AR2025-01 · {"section":"经营情况讨论","page":4} · 2026-04-27</span> <a class="evidence-source" href="http://static.sse.com.cn/disclosure/listedinfo/announcement/c/new/2026-04-27/688795_20260427_CUNP.pdf" rel="noopener noreferrer">Source link</a></li>
+<li id="ev-000019"><strong>[EV-000019]</strong> <span class="evidence-quote">本次公开发行后的总股本为470,028,217股。</span> <span class="evidence-meta">SRC-AR2025-01 · {"section":"股份变动","page":109} · 2026-04-27</span> <a class="evidence-source" href="http://static.sse.com.cn/disclosure/listedinfo/announcement/c/new/2026-04-27/688795_20260427_CUNP.pdf" rel="noopener noreferrer">Source link</a></li>
+<li id="ev-000020"><strong>[EV-000020]</strong> <span class="evidence-quote">截至2025年12月31日，摩尔线程累计已申请2014项知识产权，其中发明专利1743项，累计获得知识产权806项，发明专利590项。</span> <span class="evidence-meta">SRC-AR2025-03 · {"section":"文章段落（知识产权）"} · 2026-04-27</span> <a class="evidence-source" href="https://news.cn/finance/20260427/1d72c60dd1074cbdb137500fe312e6c1/c.html" rel="noopener noreferrer">Source link</a></li>
+<li id="ev-000021"><strong>[EV-000021]</strong> <span class="evidence-quote">营业收入 737,595,528.38 288,858,580.67 155.35</span> <span class="evidence-meta">SRC-Q1-2026-01 · {"section":"主要会计数据","page":1} · 2026-04-27</span> <a class="evidence-source" href="http://static.cninfo.com.cn/finalpage/2026-04-27/1225197642.PDF" rel="noopener noreferrer">Source link</a></li>
+<li id="ev-000022"><strong>[EV-000022]</strong> <span class="evidence-quote">归属于上市公司股东的净利润 29,359,218.61 -112,487,912.42 不适用</span> <span class="evidence-meta">SRC-Q1-2026-01 · {"section":"主要会计数据","page":1} · 2026-04-27</span> <a class="evidence-source" href="http://static.cninfo.com.cn/finalpage/2026-04-27/1225197642.PDF" rel="noopener noreferrer">Source link</a></li>
+<li id="ev-000023"><strong>[EV-000023]</strong> <span class="evidence-quote">归属于上市公司股东的扣除非经常性损益的净利润 -54,282,163.01 -136,051,621.86 不适用</span> <span class="evidence-meta">SRC-Q1-2026-01 · {"section":"主要会计数据","page":1} · 2026-04-27</span> <a class="evidence-source" href="http://static.cninfo.com.cn/finalpage/2026-04-27/1225197642.PDF" rel="noopener noreferrer">Source link</a></li>
+<li id="ev-000024"><strong>[EV-000024]</strong> <span class="evidence-quote">经营活动产生的现金流量净额 -1,486,677,155.05 -751,828,091.55 不适用</span> <span class="evidence-meta">SRC-Q1-2026-01 · {"section":"主要会计数据","page":1} · 2026-04-27</span> <a class="evidence-source" href="http://static.cninfo.com.cn/finalpage/2026-04-27/1225197642.PDF" rel="noopener noreferrer">Source link</a></li>
+<li id="ev-000025"><strong>[EV-000025]</strong> <span class="evidence-quote">研发投入占营业收入的比例（%） 50.03 85.20 减少35.17个百分点</span> <span class="evidence-meta">SRC-Q1-2026-01 · {"section":"主要会计数据","page":1} · 2026-04-27</span> <a class="evidence-source" href="http://static.cninfo.com.cn/finalpage/2026-04-27/1225197642.PDF" rel="noopener noreferrer">Source link</a></li>
+<li id="ev-000026"><strong>[EV-000026]</strong> <span class="evidence-quote">营业收入 1,736,309,066.25 701,761,937.72 147.42</span> <span class="evidence-meta">SRC-H1-2026-01 · {"section":"主要会计数据","page":10} · 2026-08-10</span> <a class="evidence-source" href="https://static.sse.com.cn/disclosure/listedinfo/announcement/c/new/2026-08-10/688795_20260810_UTD9.pdf" rel="noopener noreferrer">Source link</a></li>
+<li id="ev-000027"><strong>[EV-000027]</strong> <span class="evidence-quote">归属于上市公司股东的净利润 -11,563,095.44 -270,942,340.80 不适用</span> <span class="evidence-meta">SRC-H1-2026-01 · {"section":"主要会计数据","page":10} · 2026-08-10</span> <a class="evidence-source" href="https://static.sse.com.cn/disclosure/listedinfo/announcement/c/new/2026-08-10/688795_20260810_UTD9.pdf" rel="noopener noreferrer">Source link</a></li>
+<li id="ev-000028"><strong>[EV-000028]</strong> <span class="evidence-quote">归属于上市公司股东的扣除非经常性损益的净利润 -150,821,800.29 -316,684,573.85 不适用</span> <span class="evidence-meta">SRC-H1-2026-01 · {"section":"主要会计数据","page":10} · 2026-08-10</span> <a class="evidence-source" href="https://static.sse.com.cn/disclosure/listedinfo/announcement/c/new/2026-08-10/688795_20260810_UTD9.pdf" rel="noopener noreferrer">Source link</a></li>
+<li id="ev-000029"><strong>[EV-000029]</strong> <span class="evidence-quote">整体毛利率水平达到56.95%。</span> <span class="evidence-meta">SRC-H1-2026-01 · {"section":"经营情况讨论","page":17} · 2026-08-10</span> <a class="evidence-source" href="https://static.sse.com.cn/disclosure/listedinfo/announcement/c/new/2026-08-10/688795_20260810_UTD9.pdf" rel="noopener noreferrer">Source link</a></li>
+<li id="ev-000030"><strong>[EV-000030]</strong> <span class="evidence-quote">经营活动产生的现金流量净额 -2,168,986,796.01 -1,164,254,274.78 不适用</span> <span class="evidence-meta">SRC-H1-2026-01 · {"section":"主要会计数据","page":10} · 2026-08-10</span> <a class="evidence-source" href="https://static.sse.com.cn/disclosure/listedinfo/announcement/c/new/2026-08-10/688795_20260810_UTD9.pdf" rel="noopener noreferrer">Source link</a></li>
+<li id="ev-000031"><strong>[EV-000031]</strong> <span class="evidence-quote">报告期末，公司存货账面价值为354,970.30万元，占总资产的比重为20.97%。</span> <span class="evidence-meta">SRC-H1-2026-01 · {"section":"风险因素","page":28} · 2026-08-10</span> <a class="evidence-source" href="https://static.sse.com.cn/disclosure/listedinfo/announcement/c/new/2026-08-10/688795_20260810_UTD9.pdf" rel="noopener noreferrer">Source link</a></li>
+<li id="ev-000032"><strong>[EV-000032]</strong> <span class="evidence-quote">研发投入占营业收入的比例（%） 44.30 79.33 减少35.03个百分点</span> <span class="evidence-meta">SRC-H1-2026-01 · {"section":"主要会计数据","page":10} · 2026-08-10</span> <a class="evidence-source" href="https://static.sse.com.cn/disclosure/listedinfo/announcement/c/new/2026-08-10/688795_20260810_UTD9.pdf" rel="noopener noreferrer">Source link</a></li>
+<li id="ev-000033"><strong>[EV-000033]</strong> <span class="evidence-quote">扣除股份支付影响后的净利润 83,531,641.86 -165,770,206.69</span> <span class="evidence-meta">SRC-H1-2026-01 · {"section":"股份支付影响","page":11} · 2026-08-10</span> <a class="evidence-source" href="https://static.sse.com.cn/disclosure/listedinfo/announcement/c/new/2026-08-10/688795_20260810_UTD9.pdf" rel="noopener noreferrer">Source link</a></li>
+<li id="ev-000034"><strong>[EV-000034]</strong> <span class="evidence-quote">计入当期损益的政府补助，但与公司正常经营业务密切相关、符合国家政策规定、按照确定的标准享有、对公司损益产生持续影响的政府补助除外 88,231,303.25</span> <span class="evidence-meta">SRC-H1-2026-01 · {"section":"非经常性损益","page":11} · 2026-08-10</span> <a class="evidence-source" href="https://static.sse.com.cn/disclosure/listedinfo/announcement/c/new/2026-08-10/688795_20260810_UTD9.pdf" rel="noopener noreferrer">Source link</a></li>
+<li id="ev-000035"><strong>[EV-000035]</strong> <span class="evidence-quote">营业收入较上年同期大幅增长，主要系报告期内得益于人工智能产业的蓬勃发展及市场对全功能GPU的强劲需求，叠加公司夸娥智算集群商业化加速，产品性能获得客户高度认可，并实现稳定供货</span> <span class="evidence-meta">SRC-H1-2026-01 · {"section":"经营情况讨论","page":10} · 2026-08-10</span> <a class="evidence-source" href="https://static.sse.com.cn/disclosure/listedinfo/announcement/c/new/2026-08-10/688795_20260810_UTD9.pdf" rel="noopener noreferrer">Source link</a></li>
+<li id="ev-000036"><strong>[EV-000036]</strong> <span class="evidence-quote">自2020年成立以来，公司先后推出五代GPU芯片架构（苏堤、春晓、曲院、平湖、花港），构建起覆盖云端、边缘与终端的完整产品矩阵。</span> <span class="evidence-meta">SRC-H1-2026-01 · {"section":"产品与技术","page":13} · 2026-08-10</span> <a class="evidence-source" href="https://static.sse.com.cn/disclosure/listedinfo/announcement/c/new/2026-08-10/688795_20260810_UTD9.pdf" rel="noopener noreferrer">Source link</a></li>
+<li id="ev-000037"><strong>[EV-000037]</strong> <span class="evidence-quote">公司成功实现五颗芯片量产，构建了自主研发的全功能GPU技术路线与完整的MUSA软件栈</span> <span class="evidence-meta">SRC-H1-2026-01 · {"section":"产品与技术","page":14} · 2026-08-10</span> <a class="evidence-source" href="https://static.sse.com.cn/disclosure/listedinfo/announcement/c/new/2026-08-10/688795_20260810_UTD9.pdf" rel="noopener noreferrer">Source link</a></li>
+<li id="ev-000038"><strong>[EV-000038]</strong> <span class="evidence-quote">公司在强化原有架构芯片相关研发工作的同时，重点研发投入新一代“花港”架构下的华山、庐山芯片及相关应用，使得本期研发费用金额相比于上年同期增加21,241.98万元，同比增长38.16%。</span> <span class="evidence-meta">SRC-H1-2026-01 · {"section":"研发投入","page":25} · 2026-08-10</span> <a class="evidence-source" href="https://static.sse.com.cn/disclosure/listedinfo/announcement/c/new/2026-08-10/688795_20260810_UTD9.pdf" rel="noopener noreferrer">Source link</a></li>
+<li id="ev-000039"><strong>[EV-000039]</strong> <span class="evidence-quote">公司股票将于2025年12月5日在上海证券交易所科创板上市</span> <span class="evidence-meta">SRC-IPO-2025-01 · {"section":"上市公告书","paragraph":"上市日期"} · 2025-12-04</span> <a class="evidence-source" href="https://static.sse.com.cn/disclosure/listedinfo/announcement/c/new/2025-12-04/688795_20251204_22F1.pdf" rel="noopener noreferrer">Source link</a></li>
+<li id="ev-000040"><strong>[EV-000040]</strong> <span class="evidence-quote">本次科创板上市，摩尔线程发行价114.28元/股，为A股近一年来上市新股最高价。本次公开发行7000万股新股，均为新股，无老股转让，发行后总股本为4.7亿股。</span> <span class="evidence-meta">SRC-IPO-2025-02 · {"section":"文章段落（发行与股本）"} · 2025-12-05</span> <a class="evidence-source" href="https://stcn.com/article/detail/3526561.html" rel="noopener noreferrer">Source link</a></li>
+<li id="ev-000041"><strong>[EV-000041]</strong> <span class="evidence-quote">1、新架构“花港”亮相：全功能GPU架构“花港”，支持FP4到FP64的全精度计算，算力密度提升50%，效能提升10倍。</span> <span class="evidence-meta">SRC-PRODUCT-2025-01 · {"section":"文章段落（花港架构）"} · 2025-12-20</span> <a class="evidence-source" href="https://finance.sina.com.cn/tech/roll/2025-12-20/doc-inhcmstf4668793.shtml" rel="noopener noreferrer">Source link</a></li>
+<li id="ev-000042"><strong>[EV-000042]</strong> <span class="evidence-quote">近年来，摩尔线程把握市场发展机遇，专注于技术研发和产品创新，持续推出具有行业竞争力的全功能GPU产品。</span> <span class="evidence-meta">SRC-PROSPECTUS-2025-01 · {"section":"招股说明书段落"} · 2025-11-28</span> <a class="evidence-source" href="https://dataclouds.cninfo.com.cn/shgonggao/2025/2025-11-28/8154dc9dcb8011f086a1fa163e957f7a.pdf" rel="noopener noreferrer">Source link</a></li>
+<li id="ev-000043"><strong>[EV-000043]</strong> <span class="evidence-quote">总市值1851.63亿元</span> <span class="evidence-meta">SRC-MKT-2026-09-30-C · {"section":"文章段落（2026-09-30 收盘行情）"} · 2026-09-30</span> <a class="evidence-source" href="https://www.sohu.com/a/1082759902_122014422" rel="noopener noreferrer">Source link</a></li>
+</ol></section>
+</main>
+<footer class="memo-footer">
+<p class="disclaimer disclaimer-config">For course/research demonstration only. Not investment advice or an offer. Not affiliated with or commissioned by Moore Threads (688795.SH). Based on public information available as of the stated as_of date; refer to official disclosures. The target price is an illustrative model output based on explicit assumptions, not investment advice.</p>
+</footer>
+</div>
+</body>
+</html>

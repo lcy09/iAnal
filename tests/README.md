@@ -32,7 +32,7 @@ python -X utf8 -m pytest -q                        # 370 passed（可选）
 | `test_recovery.py` | 9 | 安全边界暂停、暂停时间不计 active、READY/AWAITING 立即暂停、取消终态、备份回退（半写 state）、半写 trace/临时文件忽略、候选篡改/断链/输入变化/状态缺失拒绝恢复 |
 | `test_api.py` | 6 | 健康检查/占位页、无 key 409、`.env` 守卫、手动生命周期、延迟产物 409/路径穿越拦截、反馈只记录、同步 fake pipeline 全流程与 update 幂等、并发批准 200/409 |
 | `test_llm_client.py` | 49 | P3：Opencode Go 客户端（`LLMClient.from_env`/`complete_json`）：base_url/模型/90s 超时、`x-opencode-session` 与 `User-Agent` 头、`thinking={"type":"disabled"}`、JSON 提取/代码围栏/非 JSON 报错、HTTP 错误分类与提示、`LLMParseError`、usage（含 `opencode` 字段）归一化、API key 脱敏、配置校验与占位 key 拒绝（全部 `MockTransport`，无网络） |
-| `test_agents_pipeline.py` | 12 | P3：证据目录（初始 43 条 / 默认 30；更新 56 条 / 默认 40）、Orchestrator 计划/修复校验、Researcher 取证/模型/结构化草稿与图 ID 归一化（含缺失/重复 `FIG:`/`FIG-` 前缀）、显式输入/逐年 FCF/敏感性 9 格/估值下行提示 scaffold、日期/期间/ASM 代码容忍与裸数字拒绝、引用/禁用词校验、Reviewer 校验、mock LLM 初始+更新端到端 `DELIVERED`、重试/耗尽、暂停恢复、候选冻结 |
+| `test_agents_pipeline.py` | 12 | P3：证据目录（初始 43 条 / 默认 30；更新 56 条 / 默认 40）、Orchestrator 计划/修复校验、Researcher 取证/模型/结构化草稿与图 ID 归一化（含缺失/重复 `FIG:`/`FIG-` 前缀）、显式输入/逐年 FCF/敏感性 9 格/估值下行提示 scaffold、日期/期间/ASM 代码容忍与裸数字拒绝、引用/禁用词校验、Reviewer 校验（含 initial/update 的 `run_type`/`as_of` 时点规则 payload）、mock LLM 初始+更新端到端 `DELIVERED`、重试/耗尽、暂停恢复（`checkpoint` 转 `PAUSED` 后不进入下一步、无 `error_recorded`）、候选冻结 |
 | `test_scripts_p3.py` | 6 | P3：`scripts/make_recorded.py` 只读快照生成/幂等/未交付与篡改拒绝/路径穿越防护；`scripts/export_evidence.py` 审计 JSON/G-MAN-01/篡改失败 |
 | `test_web_ui_templates.py` | 18 | P3：Jinja2 模板渲染契约、上下文缺失容忍、HTML 转义（XSS）、只读回放页无写控件/轮询、静态 CSS/JS 关键 token（纯 Jinja2 渲染，无 FastAPI/浏览器） |
 | `test_web_p3.py` | 5 | P3：Web 页面与静态资源、无 key 提示/409、经 API 的 mock 流水线（initiation + update）、中英文预览与目标价渲染、证据/模型/最新评审只读端点、一次性反馈仅记录、Owner 批准交付、`/recorded` 只读回放页与快照产物、404/422 边界 |

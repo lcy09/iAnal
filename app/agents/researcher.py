@@ -818,7 +818,10 @@ class Researcher:
             scenario_line += f"（{label}）。"
             bridge_line = ""
             if "FIG-OCF-FY2025" in fig_ids and "FIG-OCF-H1-2026" in fig_ids:
-                hist_zh = f"历史经营现金流为负（FY2025 为 {ph('FIG-OCF-FY2025')}，2026H1 为 {ph('FIG-OCF-H1-2026')}）"
+                hist_zh = f"历史经营现金流为负（FY2025 为 {ph('FIG-OCF-FY2025')}，2026H1 为 {ph('FIG-OCF-H1-2026')}"
+                if "FIG-OCF-9M-2026" in fig_ids:
+                    hist_zh += f"，2026 年前三季度为 {ph('FIG-OCF-9M-2026')}"
+                hist_zh += "）"
                 if all(fid in fig_ids for fid in ("FIG-REV-FY2025", "FIG-REV-GROWTH-FY2025", "FIG-GM-FY2025", "FIG-RD-INTENSITY-FY2025")):
                     hist_zh += (
                         f"，同期营业收入为 {ph('FIG-REV-FY2025')}（同比 {ph('FIG-REV-GROWTH-FY2025')}）、毛利率为 {ph('FIG-GM-FY2025')}、研发费用率为 {ph('FIG-RD-INTENSITY-FY2025')}"
@@ -921,7 +924,10 @@ class Researcher:
             scenario_line += f" ({label})."
             bridge_line = ""
             if "FIG-OCF-FY2025" in fig_ids and "FIG-OCF-H1-2026" in fig_ids:
-                hist_en = f"historical operating cash flow was negative (FY2025 {ph('FIG-OCF-FY2025')}, 2026H1 {ph('FIG-OCF-H1-2026')})"
+                hist_en = f"historical operating cash flow was negative (FY2025 {ph('FIG-OCF-FY2025')}, 2026H1 {ph('FIG-OCF-H1-2026')}"
+                if "FIG-OCF-9M-2026" in fig_ids:
+                    hist_en += f", 2026 first nine months {ph('FIG-OCF-9M-2026')}"
+                hist_en += ")"
                 if all(fid in fig_ids for fid in ("FIG-REV-FY2025", "FIG-REV-GROWTH-FY2025", "FIG-GM-FY2025", "FIG-RD-INTENSITY-FY2025")):
                     hist_en += (
                         f", while FY2025 revenue was {ph('FIG-REV-FY2025')} (growth {ph('FIG-REV-GROWTH-FY2025')}), gross margin was {ph('FIG-GM-FY2025')} and the R&D expense ratio was {ph('FIG-RD-INTENSITY-FY2025')}"

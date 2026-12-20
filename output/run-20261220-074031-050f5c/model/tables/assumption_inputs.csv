@@ -1,0 +1,4 @@
+Scenario,WACC,Terminal growth,Target-price weight,FCF years 1-5 (CNY_m)
+Bear,11.5%,2.0%,25.0%,FIG-FCF-BEAR-Y1 ~ FIG-FCF-BEAR-Y5
+Base,10.0%,3.0%,50.0%,FIG-FCF-BASE-Y1 ~ FIG-FCF-BASE-Y5
+Bull,8.8%,3.5%,25.0%,FIG-FCF-BULL-Y1 ~ FIG-FCF-BULL-Y5

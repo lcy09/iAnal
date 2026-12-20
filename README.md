@@ -2,7 +2,7 @@
 
 > **公司**：iAnal ｜ **项目名**：`evident-research` ｜ **仓库**：https://github.com/lcy09/iAnal （public）
 > **项目定位**：AI Coding in Finance 课程作业级 Demo —— 用一支 3 角色 Agent 团队，在公开披露信息上产出**中英文各一份**、可回查证据、可复算数字、经独立评审的公司研究备忘录（含估值区间与目标价，不含催化剂、不含评级）。
-> **当前进度**：**P0/P1 已完成并获 H1/H2 通过（2026-12-20）；E-07 冒烟 OK；P0/P1/P2 均已手工 push 至 `origin/main`（P2 = `82889df`）；P3 3 个 LLM Agent + 中英文 Web 界面已完成（370 项自动化测试通过 + mock LLM 干跑 + 真实小样冒烟；本地提交待 Owner push）**；**P4–P5 待执行**（真实 Live run 交付、暂停/重启恢复与 2026Q3 更新演练、GitHub Pages 静态回放）。
+> **当前进度**：**P0–P3 已全部完成并手工 push 至 `origin/main`（P3 = `6e8f83a`；E-07 冒烟通过；H1/H2 通过；370 项自动化测试）；P4 真实 Live 交付、暂停/重启恢复与 2026Q3 更新幂等已完成**（首次覆盖 `run-20261220-073111-4d80ea` 与更新 `run-20261220-074031-050f5c` 均经 Owner 页面点击「批准交付」并 `DELIVERED`，导出在 `output/<run_id>/`，截图在 `docs/screenshots/`，详见 `docs/verification.md` §2.9；P4 本地提交待 Owner push）。**P5 待执行**（RECORDED-REFERENCE 快照、GitHub Pages 静态回放、最终文档与 H3/H4 收尾）。
 
 ### P0/P1 验证快照（2026-12-20）
 
@@ -11,8 +11,8 @@
 - **官方原件核对**：2025 年报（230 页）、2026Q1（11 页）、2026H1（178 页）、2026Q3（12 页）完整 PDF 已本地存于 `data/raw/`，摘录中的关键数字与引文已按官方 PDF 页码核对。
 - **更新事件**：`trigger_key = 2328f3927ef2c5b856b66d728389d1beddbfa3e1740779bc889961c3c6ef73c4`（算法与输入见 `data/updates/moore_2026q3/manifest.json`）；重复触发将幂等返回同一 linked run。
 - **签核与冒烟**：**H1/H2 于 2026-12-20 由 Owner 确认通过**；Owner 在本地创建并填写 `.env` 后运行 `python scripts/smoke_llm.py` → **OK**（只记录脱敏结果，未记录 key）。
-- **Git 基线（SHA-256）**：远端 `lcy09/iAnal` 为 SHA-256 仓库（GitHub `Initial commit` `93f26e4e…`）；P0/P1 基线 `b4c3c9d…`、签核/迁移记录 `6d37799`、P2 提交 `82889df` 均已由 Owner 手工 push 至 `origin/main`（2026-12-20）。后续 P3 本地提交由 AI 创建，仍由 Owner 手工 `git push`（AI 不 push、不使用 force）。
-- **已执行**：Owner 已完成 H1/H2 确认、`.env` + 冒烟、多次手工 push；P2/P3 代码与测试已完成（见下）。
+- **Git 基线（SHA-256）**：远端 `lcy09/iAnal` 为 SHA-256 仓库（GitHub `Initial commit` `93f26e4e…`）；P0/P1 基线 `b4c3c9d…`、签核/迁移记录 `6d37799`、P2 `82889df`、P3 `6e8f83a` 均已由 Owner 手工 push 至 `origin/main`（2026-12-20）。P4 本地提交由 AI 创建，仍由 Owner 手工 `git push`（AI 不 push、不使用 force）。
+- **已执行**：Owner 已完成 H1/H2 确认、`.env` + 冒烟、多次手工 push、两次页面点击「批准交付」；P2/P3/P4 已完成（见下）。
 
 ### P2 验证快照（2026-12-20）
 
@@ -29,7 +29,17 @@
 - **只读视图与回放**：`app/core/recorded.py`（快照生成/索引/路径穿越防护）；`Controller.preview_html` / `get_evidence_view` / `get_model_view` / `get_latest_review`；`scripts/make_recorded.py`（从真实已交付 `output/<run_id>/` 生成只读快照到 `data/recorded/<run_id>/`，须通过 `G-MAN-01`）；`scripts/export_evidence.py`（已交付导出审计 JSON）。
 - **自动化测试**：`python -X utf8 -m unittest discover -s tests` → **370 tests OK**；`python -X utf8 -m pytest -q` → **370 passed**（P1 21 + P2 259 + P3 90：`test_llm_client` 49、`test_agents_pipeline` 12、`test_scripts_p3` 6、`test_web_ui_templates` 18、`test_web_p3` 5）。全部使用临时目录、`MockLLMClient` 或 `httpx.MockTransport`，**不调用真实 LLM、不读取真实 `.env`、不写真实 `runs/`/`output/`/`data/recorded/`**。
 - **mock LLM 干跑**：`run_mock_pipeline` 在临时根目录完成首次覆盖与 2026Q3 更新两条链路：均到 `AWAITING_APPROVAL`（clean review、9 组门禁通过），Owner 批准后 `DELIVERED` 并生成 `output/<run_id>/`（中英文报告、证据库、模型/目标价、评审、manifest）；Web 测试通过 FastAPI `TestClient` 验证页面、双语预览、只读端点与只读回放。
-- **真实小样冒烟（2026-12-20，最终代码）**：临时根目录副本 + 本地 `.env` 的真实 `LLMClient` 驱动 `run_pipeline`：**103.8s → `AWAITING_APPROVAL`**（round 2；10 次真实 LLM 调用；round 1 Reviewer 5 条 findings → round 2 修复后 `clean`；9 组门禁全部 pass；43 条证据、82 个 figures、6 张模型表；目标价 `¥103.62 = 25%×¥18.01 + 50%×¥82.60 + 25%×¥231.27`）；同一临时副本另验证 `approve → DELIVERED`（`G-MAN-01` 0 findings、12 个导出产物）、`make_recorded.py` 快照与 `export_evidence.py` 审计均通过。**仅为临时目录小样，不构成真实 Live 交付**；真实 Live 交付、Owner 点击「批准交付」、暂停/重启恢复、2026Q3 更新幂等与截图留待 P4（详见 `docs/verification.md` §2.8）。
+- **真实小样冒烟（2026-12-20，最终代码）**：临时根目录副本 + 本地 `.env` 的真实 `LLMClient` 驱动 `run_pipeline`：**103.8s → `AWAITING_APPROVAL`**（round 2；10 次真实 LLM 调用；round 1 Reviewer 5 条 findings → round 2 修复后 `clean`；9 组门禁全部 pass；43 条证据、82 个 figures、6 张模型表；目标价 `¥103.62 = 25%×¥18.01 + 50%×¥82.60 + 25%×¥231.27`）；同一临时副本另验证 `approve → DELIVERED`（`G-MAN-01` 0 findings、12 个导出产物）、`make_recorded.py` 快照与 `export_evidence.py` 审计均通过。**仅为临时目录小样，不构成真实 Live 交付**；真实 Live 交付已由 P4 完成（见下）。
+- **P3 push（2026-12-20）**：Owner 回报“p3上传成功”；`origin/main` 指向 `6e8f83a`。
+
+### P4 验证快照（2026-12-20）
+
+- **环境 / E-07**：Python 3.13.1 + `uvicorn 0.58.0` 本地 `127.0.0.1:8000`；`scripts/smoke_llm.py` 复跑 **OK**（`deepseek-v4.1-flash`，1.76s，usage 56/25/81）。
+- **真实 Live 首次覆盖（E-08 / E-09）**：`run-20261220-073111-4d80ea`（`as_of=2026-09-30`，LIVE）。在 orchestrator 调用中请求暂停 → 安全边界 `PAUSED`（active 8.046s、`work/round-01/plan.json` 已落盘、`error_recorded=0`）→ 停止 uvicorn（端口无监听）→ 重新启动 → 状态仍 `PAUSED` 且 active 不变 → `resume` 对账恢复（恢复报告已生成）→ 从检查点继续：round 1（5 findings / 3 阻塞）→ round 2 修复后 **clean** → `AWAITING_APPROVAL`（round 2，`clean_streak=1`，10 次真实 LLM 调用，9 组门禁全部 pass，43 条证据、82 figures、6 表，目标价 `¥103.62`）。**Owner 本人在浏览器页面点击「批准交付」** → `DELIVERED`（`owner_signoff.signed_by=Owner`，`decision_ref=owner-approve:run-20261220-073111-4d80ea:rev18`，07:35:14 UTC）。导出 `output/<run_id>/` 14 个文件（中英文 memo、证据、模型与 6 张表、评审、candidate、manifest + sha256）；`G-MAN-01` 0 findings、10 项 checks 全 pass；审计 `docs/verification-evidence/run-20261220-073111-4d80ea.json`。
+- **2026Q3 更新与幂等（E-10）**：`run-20261220-074031-050f5c`（`run_type=update`，parent `run-20261220-073111-4d80ea`，`as_of=2026-10-29`，event `UPD-MOORE-2026Q3-01`）。第一次 `POST /api/runs` 返回 201 新 run；用不同 `request_id` 重复触发同一事件返回 **200 `existing=true` 同一 run_id**，`GET /api/runs` 中 linked update run 仅 1 个。真实执行中 draft 第 1 次调用 JSON 截断（`LLMParseError`）→ 第 2 次重试成功；round 1 Reviewer **clean**（as_of=2026-10-29 时点合规；2 MINOR + 1 NOTE）→ `AWAITING_APPROVAL`（6 次 LLM 调用，56 条证据、97 figures、6 表，目标价 `¥103.62`）→ **Owner 本人在浏览器页面点击「批准交付」** → `DELIVERED`（07:42:50 UTC；`G-MAN-01` 0 findings、10 项 checks 全 pass；`output/run-20261220-074031-050f5c/` 14 个文件；审计 JSON 已生成）。
+- **P4 修复的真实缺陷**：① 暂停检查点在 `checkpoint()` 转 `PAUSED` 后仍进入下一步导致多余 `error_recorded`（修复 `pipeline._run_step` 并补测试）；② 首次 update 演练（`run-20261220-073604-10598e`）因 Reviewer payload 缺少 `run_type`/`as_of`，反复套用初始 2026-09-30 cutoff，3 轮耗尽 `EXHAUSTED_REVIEW_FINDINGS`（修复 `reviewer.py` 并在 `researcher.py` 现金流衔接中加入 `FIG-OCF-9M-2026`；失败 run 备份项目外后清理并重跑成功）。
+- **截图（10 张，`docs/screenshots/p4_*.png`）**：首页已交付、暂停工作台、待批准工作台、已交付工作台、中英文首次覆盖 memo、首页两条已交付、update 已交付工作台、中英文 update memo。
+- **测试**：P4 修复后复跑 `unittest` **370 tests OK**、`pytest` **370 passed（574 subtests）**；无回归。
 
 ---
 
@@ -53,7 +63,7 @@
 - **语言**：中文 + 英文各一份（`memo.zh.html`、`memo.en.html`）
 - **公开资料**：公开披露财报、招股/上市文件、公告及公开新闻/行业资料；`data/` 只收录必要短摘录与来源链接，完整第三方 PDF 放本地 `data/raw/`（gitignored，不入库）
 
-## 3. 当前状态（P0–P3）
+## 3. 当前状态（P0–P4）
 
 | 内容 | 状态 | 位置 |
 |---|---|---|
@@ -66,13 +76,13 @@
 | 清单重建脚本 | ✅ P1（重算 sha256/size 并写 manifest + trigger_key） | `scripts/build_manifests.py` |
 | LLM 冒烟脚本 | ✅ P1（2026-12-20 真实冒烟 **OK**；仅记录脱敏结果） | `scripts/smoke_llm.py` |
 | 本地完整 PDF 原件 | ✅ 4 份已存本地（gitignored，不入库） | `data/raw/` |
-| Git 远端推送 | ✅ P0/P1/P2 已 push（`origin/main` @ `82889df`，P2）；⏳ P3 本地提交待 Owner `git push` | `main` → `origin/main` |
+| Git 远端推送 | ✅ P0–P3 均已 push（`origin/main` @ `6e8f83a`，P3）；⏳ P4 本地提交待 Owner `git push` | `main` → `origin/main` |
 | **P2 后端内核、工具、10 组门禁、manifest、恢复/更新、API** | ✅ **已 push（280 tests OK；合成 fixture，无真实 LLM 调用）** | `app/core/`、`app/tools/`、`app/api/routes.py`、`app/main.py` |
-| **P3 Agents（Orchestrator/Researcher/Reviewer）+ LLM 客户端 + 中英文 Web 界面 + 回放/审计脚本** | ✅ **已完成（370 tests OK；mock 干跑 + 真实小样冒烟；本地提交待 push）** | `app/agents/`、`app/templates/`、`app/static/`、`app/core/recorded.py`、`scripts/make_recorded.py`、`scripts/export_evidence.py` |
-| P4 真实 Live run、暂停/重启恢复演练、2026Q3 更新幂等、截图 | ⏳ 待执行 | `output/<run_id>/`、`docs/screenshots/` |
+| **P3 Agents（Orchestrator/Researcher/Reviewer）+ LLM 客户端 + 中英文 Web 界面 + 回放/审计脚本** | ✅ **已 push（`6e8f83a`；370 tests OK；mock 干跑 + 真实小样冒烟）** | `app/agents/`、`app/templates/`、`app/static/`、`app/core/recorded.py`、`scripts/make_recorded.py`、`scripts/export_evidence.py` |
+| **P4 真实 Live 交付（首次覆盖 + 2026Q3 linked update）、暂停/停服/重启/恢复、更新幂等、截图与审计** | ✅ **已完成（本地提交待 push）**：两个 run 均 `DELIVERED`（`run-20261220-073111-4d80ea`、`run-20261220-074031-050f5c`）；`output/<run_id>/` 各 14 文件、`G-MAN-01` 0 findings、审计/截图齐全；修复暂停 checkpoint 竞态与 Reviewer update 时点规则 | `output/run-20261220-073111-4d80ea/`、`output/run-20261220-074031-050f5c/`、`docs/screenshots/p4_*.png`、`docs/verification-evidence/`、`docs/verification.md` §2.9 |
 | P5 RECORDED-REFERENCE 快照发布、GitHub Pages 静态回放、最终文档 | ⏳ 待执行 | `data/recorded/`、`.github/workflows/` |
 
-## 4. 快速开始（P3：完整 Web 界面、Agents、回放/审计脚本与本地 API 均已可用）
+## 4. 快速开始（P4 已完成：真实 Live 交付、恢复与更新演练已可复现；P5 待执行）
 
 ### 4.1 环境
 
@@ -134,9 +144,10 @@ python -m uvicorn app.main:app --host 127.0.0.1 --port 8000
 - 页面：`/` 首页（首次覆盖/2026Q3 季报更新预设任务、历史 runs；未检测到有效 `.env` 时显示配置提示并禁用相关提示说明）；`/runs/{run_id}` 工作台（1.5s 轮询、步骤/预算、暂停/恢复/取消/批准交付/要求修改、反馈仅记录、中英文报告预览 + `[EV-…]` 引用弹窗、证据库、模型与目标价、评审与门禁、交付清单）；`/about`；`/recorded` 与 `/recorded/{run_id}` 只读回放（RECORDED-REFERENCE，非实时，无写操作）。
 - 创建 `LIVE` run 前检查本地 `.env` 是否有有效 LLM 配置；缺失时 `POST /api/runs` 返回 **409** `llm_not_configured`（不会泄露 key）。
 - `app = create_app(pipeline=run_pipeline)` 接入真实 Agents 流水线（Opencode Go）；测试/离线可通过 `create_app(..., pipeline=run_mock_pipeline, launch=..., require_key=False)` 注入确定性 mock。
-- **P4 待做**：用本机真实 `.env` 跑一次完整 Live run 至 `DELIVERED`、Owner 在页面点「批准交付」、暂停/重启恢复演练、2026Q3 linked update、截图与 `output/<run_id>/`。P3 只做了 mock 干跑与临时目录小样冒烟，尚未生成真实交付物。
+- **P4 已完成（2026-12-20）**：真实 Live 首次覆盖 `run-20261220-073111-4d80ea`（暂停→停服→重启→恢复后完成；Owner 页面点击「批准交付」→ `DELIVERED`）与 2026Q3 linked update `run-20261220-074031-050f5c`（重复触发幂等；Owner 页面点击批准 → `DELIVERED`）均已导出到 `output/<run_id>/`，审计 JSON 在 `docs/verification-evidence/`，10 张截图在 `docs/screenshots/`，完整记录见 `docs/verification.md` §2.9。要重新演示：按 §4.2 配好本地 `.env` 后运行上面的 `uvicorn` 命令，Edge 打开 `http://127.0.0.1:8000`，用页面按钮创建、暂停/恢复、批准交付与触发更新；本地 `runs/`/`output/` 可保留作交付证据（不写回真实 `.env`）。
+- **P5 待做**：`scripts/make_recorded.py` 生成 `data/recorded/<run_id>/` 只读回放快照、配置 GitHub Actions 工作流并由 Owner 在 GitHub `Settings → Pages` 选择 `GitHub Actions`，匿名验证静态回放（E-13）与最终文档/签核。
 
-### 4.5 API 与页面一览（P2 + P3）
+### 4.5 API 与页面一览（P2–P4）
 
 | 方法与路径 | 作用 |
 |---|---|
@@ -198,15 +209,18 @@ Evident Research/
       sources/               # 4 个更新来源摘录（Q3 季报 + 3 篇媒体）
     recorded/                # P3/P5：RECORDED-REFERENCE 回放快照（scripts/make_recorded.py 生成；当前为空）
     raw/                     # 本地完整 PDF 原件（gitignored，不入库；检查时可按需保留/删除）
-  output/                    # P4：真实 Live run 已验证交付导出（当前为空）
+  output/                    # P4：真实 Live 交付导出（各 14 个文件）
+    run-20261220-073111-4d80ea/  # 首次覆盖（as_of 2026-09-30，DELIVERED，round 2 clean）
+    run-20261220-074031-050f5c/  # 2026Q3 linked update（as_of 2026-10-29，DELIVERED，round 1 clean）
   audit/                     # P3+：export_evidence.py 自定义输出目录（默认写 docs/verification-evidence/）
   docs/
     company-brief.md         # 公司/产品简报（Final §1）
     architecture.md          # 架构与设计说明（Final §2 配套）
     roles-and-workflow.md    # 团队与工作流图/角色契约（Final §2）
-    verification.md          # P0–P3 验证记录与后续证据索引
-    owner-log.md             # D/E/H 决策、执行确认与签核记录
-    screenshots/             # P4+：演示截图
+    verification.md          # P0–P4 验证记录与后续 P5 证据索引（含 §2.9 真实 Live 交付）
+    owner-log.md             # D/E/H 决策、执行确认与签核记录（含 E-08/E-09/E-10）
+    screenshots/             # P4：10 张真实交付/暂停/待批准/更新截图（p4_*.png）
+    verification-evidence/   # P4：两个已交付 run 的 export_evidence 审计 JSON
   scripts/
     build_manifests.py       # P1：从摘录元数据表重建 manifest（sha256/size/payload/trigger_key）
     smoke_llm.py             # P1：仅用标准库的 Opencode Go 连通性冒烟脚本
@@ -254,11 +268,11 @@ Evident Research/
 ## 7. 文档
 
 - `docs/company-brief.md` — 公司/产品/客户/质量判定（Final §1）
-- `docs/architecture.md` — 系统架构、组件、状态机/门禁/恢复/Evo 说明（已更新 P3）
+- `docs/architecture.md` — 系统架构、组件、状态机/门禁/恢复/Evo 说明（已更新 P3/P4）
 - `docs/roles-and-workflow.md` — 团队图与角色契约（P1 草稿）
-- `docs/verification.md` — P0–P3 验证记录与后续 P4/P5 证据索引
-- `docs/owner-log.md` — Owner 决策、签核与执行记录
-- `task.md` — 实施计划、精确契约、构建顺序（P0–P3 完成；P4–P5 待执行）
+- `docs/verification.md` — P0–P4 验证记录与后续 P5 证据索引（§2.9 为 P4 真实 Live 交付）
+- `docs/owner-log.md` — Owner 决策、签核与执行记录（§2 E-08/E-09/E-10、§4 P4）
+- `task.md` — 实施计划、精确契约、构建顺序（P0–P4 完成；P5 待执行）
 - 工作区手册：`..\Manual&Guideline\Manual\Git手工Push操作指南.md`、`..\Manual&Guideline\Manual\Opencode接入操作手册.md`
 
 ## 8. 免责声明与许可

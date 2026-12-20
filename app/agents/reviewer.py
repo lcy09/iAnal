@@ -45,6 +45,8 @@ class Reviewer:
         payload = {
             "task": "reviewer_review",
             "run_id": state["run_id"],
+            "run_type": state.get("run_type") or "initiation",
+            "as_of": state.get("as_of"),
             "round": state["round"],
             "candidate_id": cand["candidate_id"],
             "candidate_hash": cand["candidate_hash"],
@@ -77,12 +79,20 @@ class Reviewer:
             },
             "rules": [
                 "You are the independent Reviewer: use ONLY the frozen candidate bundle above and the review rules; do not assume access to any working drafts.",
+                (
+                    f"This review is a Controller-authorized linked UPDATE run (run_type='update') with as_of={state.get('as_of')} "
+                    f"(the update event available_at; e.g. 2026-10-29). Evidence with available_at <= {state.get('as_of')} — including the 2026Q3 report and 2026-10-28/29 media — is in scope and valid. "
+                    f"Do NOT apply the initial-run 2026-09-30 cutoff and do NOT claim this run's as_of is 2026-09-30. "
+                    f"Check instead that the candidate reflects the authorized as_of={state.get('as_of')} and that no evidence with available_at > {state.get('as_of')} is used."
+                    if (state.get("run_type") or "initiation") == "update"
+                    else f"This review is an INITIAL run (run_type='initiation') with as_of={state.get('as_of')} (Controller-authorized cutoff 2026-09-30). Evidence or draft claims based on information available after as_of are point-in-time violations."
+                ),
                 "Check citation existence & semantic support, point-in-time, numbers/valuation/target-price assumptions, bilingual zh/en consistency, risks/counterarguments, structure/disclosures/wording.",
                 "All figures were independently recomputed by Python `finance.verify_registry` with tolerance 0 (G-NUM-02 passed). Unit convention for DCF figures: `fcf_forecast` is in CNY million per year, `shares` is in MILLIONS of shares (e.g. 470.028217 means 470,028,217 shares), `net_cash` is in CNY million, and `dcf_per_share` = (PV(FCF years 1..N at WACC) + PV(FCF_N*(1+g)/(WACC-g) at year N) + net_cash) / shares in CNY per share. Example: base FCF [300,800,1500,2400,3600], WACC 10%, g 3%, shares 470.028217 million => equity value about 38,824 CNY million => about ¥82.60 per share. Do NOT treat `shares` as a share count and do NOT flag DCF/sensitivity arithmetic as inconsistent unless you can show a concrete formula error under these conventions; verify disclosure of assumptions, consistency, semantic citation support, period attribution, bilingual parity and risks.",
                 "Only raise a finding when a concrete, verifiable requirement is violated; do not require content that the frozen candidate or evidence does not support.",
                 "Return verdict 'clean' ONLY if there are zero unresolved BLOCKER/MAJOR findings (MINOR/NOTE allowed); otherwise verdict 'findings' with at least one finding.",
                 "Each finding must be locatable and have observation, required_fix and a verifiable acceptance_check.",
-                "Echo run_id, round, candidate_id, candidate_hash, evidence_set_hash and input_version EXACTLY as provided; include all checked_scope categories; output one JSON object only.",
+                    "Echo run_id, round, candidate_id, candidate_hash, evidence_set_hash and input_version EXACTLY as provided; include all checked_scope categories; output one JSON object only.",
             ],
         }
         return system, json_user(payload), "reviewer_review"

@@ -99,7 +99,9 @@ class ResearchPipeline:
                 obj = self._invoke_llm(run_id, system, user, task)
                 value = validate(obj)
                 persisted = persist(value)
-                self.controller.checkpoint(run_id, next_step=next_step)
+                summary = self.controller.checkpoint(run_id, next_step=next_step)
+                if isinstance(summary, dict) and summary.get("state") == "PAUSED":
+                    return "paused", None
                 return "ok", persisted if persisted is not None else value
             except (AgentOutputError, StepAttemptError, LLMError) as exc:
                 detail = f"{type(exc).__name__}: {exc}" if isinstance(exc, LLMError) else str(exc)

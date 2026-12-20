@@ -1,7 +1,7 @@
 # 验证与证据索引（Verification）
 
 > 本文件持续追加 P0–P5 的验证证据；明确区分 `LIVE`（真实调用）、`RECORDED-REFERENCE`（真实 run 快照）、`fixture/契约测试` 与 `pending`。
-> 最近更新：2026-12-20（P0/P1/P2 均已由 Owner 手工 push 至 `origin/main`，P2 = `82889df`；**P3 3 个 LLM Agent + 中英文 Web 界面 + 回放/审计脚本完成（370 项自动化测试通过；mock 干跑 + 真实小样冒烟见 §2.8）**，本地提交待 Owner push；P4–P5 待执行）。
+> 最近更新：2026-12-20（P0–P3 均已由 Owner 手工 push 至 `origin/main`，P3 = `6e8f83a`；**P4 真实 Live 交付（首次覆盖 + 2026Q3 更新）、暂停/重启恢复与更新幂等演练完成**，本地提交待 Owner push；P5（RECORDED-REFERENCE 快照 / GitHub Pages / 最终文档）待执行）。
 
 ## 1. 环境与输入确认（2026-12-20）
 
@@ -12,13 +12,14 @@
 | 浏览器 | Microsoft Edge | Owner 确认 |
 | Git | git 2.54.0.windows.1；分支 `main`；本地与远端均为 **SHA-256** 对象格式（`git rev-parse --show-object-format` → `sha256`） | 环境检查；迁移见 §2.5 |
 | Git 身份 | `lcy09` / `61619408+lcy09@users.noreply.github.com` | `git config --global` |
-| remote | `origin` → `git@github.com:lcy09/iAnal.git`（fetch/push，SSH）；远端 `main` 当前为 `82889df`（P2 提交，64 位 SHA-256）；**P3 本地提交待 Owner push** | `git remote -v` / `git ls-remote` / `git log` |
-| 提交状态 | P0/P1 提交（`b4c3c9d`、`6d37799`）与 P2 提交（`82889df`）均已由 Owner 手工 push 成功（2026-12-20）；P3 提交为本地 commit，待 Owner `git push` | `docs/owner-log.md` §4 |
+| remote | `origin` → `git@github.com:lcy09/iAnal.git`（fetch/push，SSH）；远端 `main` 当前为 `6e8f83a`（P3 提交，64 位 SHA-256）；**P4 本地提交待 Owner push** | `git remote -v` / `git ls-remote` / `git log` |
+| 提交状态 | P0–P3 提交（`b4c3c9d`、`6d37799`、`82889df`、`6e8f83a`）均已由 Owner 手工 push 成功（2026-12-20）；P4 提交为本地 commit，待 Owner `git push` | `docs/owner-log.md` §4 |
 | SSH 状态 | RSA 4096 公钥 GitHub 已接受；`known_hosts` 已配；私钥带 passphrase；`ssh-agent` 停用（Owner 手工 push 时输入 passphrase 成功） | `.ssh` 检查；Owner 回报“push成功” |
 | LLM | Opencode Go 订阅；`deepseek-v4.1-flash`；`LLM_BASE_URL=https://opencode.ai/inference/go/openai/v1`；key 由 Owner 写入本地 `.env`（gitignored，不入库）；Region Global 已设 | D-06/E-07；**冒烟通过（OK）** |
 | Owner 签核 | **H1 通过、H2 通过（2026-12-20）**；E-07 冒烟 OK；H3/H4 待后续 | `docs/owner-log.md` §3 |
 | P2 后端 | ✅ `app/core/`、`app/tools/`、`app/api/`、`app/main.py` 已实现并经 Owner push（`82889df`）；**280 项测试 OK**（合成 fixture，无真实 LLM 调用） | 见 §2.6–§2.7、§3 |
-| P3 Agents + Web | ✅ `app/agents/`（3 个 LLM Agent + `LLMClient` + `pipeline` + `catalog` + `mock_llm`）、`app/templates/`、`app/static/`、`app/core/recorded.py`、`scripts/make_recorded.py`/`export_evidence.py`；**370 项自动化测试 OK**；mock 干跑 + 真实小样冒烟见 §2.8 | 见 §2.8、§3 |
+| P3 Agents + Web | ✅ `app/agents/`（3 个 LLM Agent + `LLMClient` + `pipeline` + `catalog` + `mock_llm`）、`app/templates/`、`app/static/`、`app/core/recorded.py`、`scripts/make_recorded.py`/`export_evidence.py`；**370 项自动化测试 OK**；mock 干跑 + 真实小样冒烟见 §2.8；已由 Owner push（`6e8f83a`） | 见 §2.8、§3 |
+| P4 真实 Live 交付 | ✅ 首次覆盖 `run-20261220-073111-4d80ea` 与 2026Q3 更新 `run-20261220-074031-050f5c` 均经 Owner 页面批准 `DELIVERED`；`output/` 导出、manifest/审计、暂停→停服→重启→恢复、更新幂等与 10 张截图见 §2.9 | 见 §2.9、§3 |
 | GitHub Pages | 已确认启用（E-13，待首次真实 Live run 后发布） | Owner 确认 (D-07)；尚未发布 |
 | 本地完整 PDF | `data/raw/`：2025 年报（230 页）、2026Q1（11 页）、2026H1（178 页）、2026Q3（12 页） | 已下载并提取文本核对；`data/raw/` 被 `.gitignore` 忽略，不入库 |
 
@@ -79,7 +80,7 @@ python -X utf8 -m unittest discover -s tests -v
 
 > 说明：本次测试全部为确定性契约/fixture 测试（使用仓库内冻结摘录与配置），**不包含任何真实 LLM 调用**；`pytest` 尚未安装，测试用标准库 `unittest` 运行，安装 `pytest` 后可直接 `pytest`。真实 LLM 冒烟（`scripts/smoke_llm.py`）由 Owner 在本地执行并回报 `OK`，结果见 §3（未记录 key）。
 
-### 2.5 Git 历史与 SHA-256 迁移（P0–P2 已 push；P3 本地提交待 push）
+### 2.5 Git 历史与 SHA-256 迁移（P0–P3 已 push；P4 本地提交待 push）
 
 - **远端**：`origin` → `git@github.com:lcy09/iAnal.git`（SSH）。远端仓库为 **SHA-256** 仓库（GitHub 自动创建 `Initial commit` `93f26e4ebd600a834e6fff79a57360639aea64729bea2cbcc9299e7fe04c251c`）。
 - **迁移原因**：首次 push 报 `fatal: the receiving end does not support this repository's hash algorithm`（本地原为 SHA-1、远端为 SHA-256；非 SSH/key 问题）。按 Owner 确认：旧 `.git` 备份至 `C:\Users\11810\AppData\Local\Temp\opencode\EvidentResearch-git-sha1-backup-20261220`（项目外，不入库）；本地以 `git init --object-format=sha256 -b main` 重建，取回远端 `main` 并接到 `Initial commit` 之上；用本项目 `README.md`/`.gitignore` 覆盖远端占位/模板；**未 force push**。
@@ -90,7 +91,8 @@ python -X utf8 -m unittest discover -s tests -v
   - 旧 SHA-1 本地提交 `02258a7`、`0ac9ba0` 从未推送、已废弃（备份于上方临时目录）。
 - **push 结果（2026-12-20）**：Owner 手工执行 push 成功（回报“push成功”）；`origin/main` 现指向 `6d37799`，仓库进入 P2。**AI 从不执行 push**；后续每个阶段由 AI 本地 commit，Owner 手工 `git push`。
 - **P2 提交**：`82889df`（P2 后端/工具/10 组门禁/API/测试/文档）；Owner 于 2026-12-20 回报“已push成功”，`origin/main` 已指向该提交。
-- **P3 提交**：P3 Agents/LLM 客户端/Web 界面/回放与审计脚本/测试/文档已在本地 commit（hash 见 `git log --oneline`，待 Owner `git push`）。
+- **P3 提交**：`6e8f83a`（P3 Agents/LLM 客户端/Web 界面/回放与审计脚本/测试/文档）；Owner 于 2026-12-20 回报“p3上传成功”，`origin/main` 已指向该提交。
+- **P4 提交**：P4 真实交付导出（`output/<run_id>/`）、截图、审计、修复（`pipeline.py`/`reviewer.py`/`researcher.py`/测试）与文档已在本地 commit（hash 见 `git log --oneline`，待 Owner `git push`）。
 - **工作区**：`.env`、`data/raw/`、`runs/`、`data/experiences.json` 等均被 `.gitignore` 忽略，未进入任何提交。
 
 ### 2.6 P2 后端内核、确定性工具与 API 实现（2026-12-20）
@@ -199,6 +201,53 @@ node --check app/static/app.js
   - 调试期间观测并处理：真实模型在 `max_tokens=8000` 时偶发 JSON 截断（`LLMParseError`）→ 草稿步上限提高到 12000；结构化草稿新增确定性占位符归一化、日期/期间/ASM 代码白名单、裸数字句确定性丢弃与估值脚手架（显式 FCF 路径/敏感性 9 格/推导/下行提示/净现金量级说明），Reviewer payload 明确 DCF 单位与公式约定（`shares` 单位为百万股），使真实链路两轮内收敛到 clean。
   - 说明：此小样仅证明 P3 Agents/LLM 客户端/门禁/导出链路可在真实模型上跑通；**P4 仍需 Owner 在本地页面点击「批准交付」并完成真实 Live 交付、暂停/重启恢复、2026Q3 更新幂等与截图**（见 §4 未勾选项）。
 
+### 2.9 P4 真实 Live 交付、暂停/重启恢复与 2026Q3 更新（2026-12-20）
+
+**环境与 E-07 冒烟**
+
+- 环境：Python 3.13.1；`fastapi 0.168.3`、`uvicorn 0.58.0`、`Jinja2 3.1.6`、`httpx 0.28.1`、`pydantic 2.12.5`、`python-dotenv 1.2.2`（已安装）。
+- 本地服务：`python -X utf8 -m uvicorn app.main:app --host 127.0.0.1 --port 8000`；`GET /api/health` → `{"status":"ok","service":"ianal-evident-research","api_version":"p3","package_version":"0.3.0"}`；`GET /` 200 且无 `llm-warning`（本地 `.env` 生效；未打印/未记录 key）。
+- E-07：`python -X utf8 scripts/smoke_llm.py` → **OK** status=200，`deepseek-v4.1-flash`，1.76s，`content_len=12`，usage `prompt_tokens=56 / completion_tokens=25 / total_tokens=81`，`billing_source=go`，preview `{"ok": true}`。
+
+**P4 演练中发现并修复的真实缺陷（含于本阶段本地提交）**
+
+1. **暂停检查点竞态**：`ResearchPipeline._run_step` 在 `checkpoint()` 触发 `PAUSED` 后曾继续进入下一个子步骤的 `begin_step`，产生一条多余的非致命 `error_recorded: StateTransitionError: step evidence requires GENERATING, got PAUSED`。修复：检查 `checkpoint()` 返回 `state=="PAUSED"` 时立即返回 `paused`、不进入下一步；`test_pause_at_safe_boundary_then_resume_continues_pipeline` 增加断言：暂停 run 的 trace 中无 `error_recorded` 且 `next_step=="draft"`。首次演练 run `run-20261220-073002-c6f936` 因该缺陷取消并清理（备份于项目外临时目录），随后重新执行得到干净的最终 run。
+2. **更新 run 的 Reviewer 时点误判**：首次 2026Q3 update 演练 `run-20261220-073604-10598e` 在 round 3 以 `EXHAUSTED_REVIEW_FINDINGS` 耗尽（`rounds_exhausted:next_round=4>max=3`；15 次 LLM 调用）。定位：`app/agents/reviewer.py` 的 payload 未携带 `run_type`/`as_of`，Reviewer 反复对 update run 套用“初始 run cutoff=2026-09-30”（F-R2-001/F-R3-001 等）。修复：`Reviewer.review_request` payload 增加 `run_type`、`as_of`，rules 明确区分 update run（`as_of=event.available_at=2026-10-29`，`available_at <= as_of` 的 2026Q3 证据有效，不得套用 2026-09-30 cutoff）与 initial run（2026-09-30）；`researcher.py` 现金流衔接句在存在 `FIG-OCF-9M-2026` 时纳入 2026 前三季度经营现金流；补充单测断言 payload/rules。失败 run 备份到项目外临时目录后从本地 `runs/` 移除并清理 `_trigger_index.json` 中对应 trigger key，以对同一更新事件重新演练。
+
+**真实 Live run（首次覆盖 · E-08 / E-09）**
+
+- **run**：`run-20261220-073111-4d80ea`（`initiation`，`as_of=2026-09-30`，`LIVE`；2026-12-20 07:31:11 UTC 创建）。
+- **E-09 暂停 / 停止后端 / 重启 / 恢复**：
+  - 07:31:13 UTC 发出 `POST /api/runs/{id}/pause`；orchestrator 真实 LLM 调用完成后于 07:31:19 在安全边界进入 `PAUSED`（trace：`pause_requested` → `llm_call` → `paused`；state rev 3；`resume_state=GENERATING`、`next_step=evidence`；`llm_calls=1`、`active_seconds=8.046`、`step_attempts={orchestrator:1}`、`error_recorded=0`；计划文件 `work/round-01/plan.json` 已落盘）。
+  - 截图：`docs/screenshots/p4_02_paused_workbench.png`（界面显示“已暂停 · PAUSED”，仅「恢复 / 取消」操作，active 8.0s）。
+  - 停止 uvicorn（端口 8000 监听数=0，后端离线），等待后重新启动 uvicorn（新进程）；`GET /api/runs/{id}` 仍为 `PAUSED`，`active_seconds` 仍为 `8.046`（暂停期间不计 active）。
+  - `POST /api/runs/{id}/resume` → 07:31:56 UTC 完成对账并恢复（trace `resumed`；恢复报告 `runs/<id>/recovery/recovery-20261220T073156590733Z.json`；`state=GENERATING`，rev 4）；从检查点继续（`llm_calls` 仍为 1，不重跑 orchestrator）→ evidence → model → draft → freeze → Reviewer。
+- **生成与评审**：round 1 冻结 `cand-4eeb6d8d` → Reviewer `findings`（5 条，3 条 BLOCKER/MAJOR）→ round 2 修复 → 冻结 `cand-161bd620`（`candidate_hash=sha256:161bd6205374866943588fd2992d67dc42016fa176b1b3bcfd2c5629bfb863a4`）→ Reviewer `clean`（0 BLOCKER/MAJOR；1 MINOR + 2 NOTE 记入 known limitations）→ 07:33:40 UTC `AWAITING_APPROVAL`（rev 17；round 2；`clean_streak=1`；`llm_calls=10`、`llm_seconds=110.884`、`active_seconds=111.822`；每步尝试 1；`error_recorded=0`）。9 组门禁全部 `pass`。最终候选 43 条证据、82 figures、6 张模型表；目标价 `¥103.62`（`is_illustrative=true`、`rating=null`）。
+  - 截图：`docs/screenshots/p4_03_awaiting_approval_workbench.png`（页面显示「批准交付」按钮与 0 阻塞 findings）。
+- **E-08 Owner 批准**：Owner 本人在 Edge 页面点击「批准交付」（AI 未代替点击）；Controller 于 07:35:14 UTC 记录 `owner_signoff={"status":"approved","signed_by":"Owner","decision_ref":"owner-approve:run-20261220-073111-4d80ea:rev18"}`，`G-MAN-01` 通过，状态 `DELIVERED`（rev 18，outcome `DELIVERED`）。
+- **交付导出**：`output/run-20261220-073111-4d80ea/`（14 个文件：`memo.zh.html` 56,214 B、`memo.en.html` 58,729 B、`evidence/index.json`、`model/outputs.json`、6 个 `model/tables/*.csv`、`reviews/round-02/review.json`、`candidate.json`、`delivery-manifest.json`、`delivery-manifest.sha256`）；manifest `workflow_outcome=DELIVERED`，10 项 checks 全 `pass`（含 `G-MAN-01`、`G-UPD-01`），`check_manifest` 0 findings，manifest sha256 `7451d0e12709dda43164dd6a60d199ec5f33e94420dcfeb1b7106cd4f8e86fcb`；审计 JSON `docs/verification-evidence/run-20261220-073111-4d80ea.json`（`scripts/export_evidence.py` → ok，`evidence_count=43`，`target_price_display=¥103.62`，`clean_review_streak=1`）。中英文 memo 均含 `¥103.62`，无“催化剂/catalysts”章节或评级词。`.gitattributes` 增加 `output/** -text`（P4），确保导出 CSV/JSON/HTML 字节不被 Git EOL 规范化，交付 manifest 的 sha256 绑定在检出后仍一致。
+- **截图**：`p4_01_home_delivered.png`、`p4_04_delivered_workbench.png`、`p4_05_memo_zh.png`、`p4_06_memo_en.png`。
+
+**2026Q3 季报 linked update（E-10）**
+
+- 首次演练失败与修复见上（`run-20261220-073604-10598e`，3 轮后 `EXHAUSTED_REVIEW_FINDINGS`；日志备份项目外后清理）。
+- **最终 update run**：`run-20261220-074031-050f5c`（`run_type=update`，`parent_run_id=run-20261220-073111-4d80ea`，`as_of=2026-10-29`，event `UPD-MOORE-2026Q3-01`，`trigger_key=2328f392…`，创建于 07:40:31 UTC）。
+- **幂等**：第一次 `POST /api/runs`（`request_type=update, parent_run_id=…, request_id=p4-live-update-20261220-3`）→ **201** 新 run；第二次使用**不同** `request_id` 重复触发同一事件 → **200** `existing=true`，返回相同 `run_id`；`GET /api/runs` 中 `run_type=update` 且 `parent_run_id=init` 的 linked run 仅 **1** 个。
+- **执行**：round 1；draft 第 1 次真实调用出现 JSON 截断（`LLMParseError`，非致命 `error_recorded`），第 2 次重试成功；56 条证据、97 figures、6 张表、目标价 `¥103.62`（`is_illustrative=true`、`rating=null`）；冻结 `cand-c9a9ff62`（`candidate_hash=sha256:c9a9ff62de27d8659538b41973f8ec3ff30112dd99b8aad1f9ba712314b32eda`）；Reviewer `clean`（round 1，0 BLOCKER/MAJOR；2 MINOR + 1 NOTE；摘要确认 `as_of=2026-10-29` 时点合规）→ 07:41:44 UTC `AWAITING_APPROVAL`；9 组门禁 pass；`llm_calls=6`（draft 尝试 2 次，其余 1 次）、`llm_seconds=71.992`、`active_seconds=72.570`。
+- **E-08**：Owner 本人在 Edge 页面点击 update run 的「批准交付」→ 07:42:50 UTC `DELIVERED`（rev 10；`owner-approve:run-20261220-074031-050f5c:rev10`）。
+- **交付导出**：`output/run-20261220-074031-050f5c/`（14 个文件；`memo.zh.html` 48,350 B、`memo.en.html` 57,250 B，均含 `2026-10-29`，中文含“前三季度”，无“催化剂”）；`delivery-manifest.json` `request_type=update`、`as_of=2026-10-29`、`parent_run_id=…4d80ea`、10 项 checks 全 `pass`（含 `G-UPD-01`）、`check_manifest` 0 findings、manifest sha256 `64c270233e7c9aac9cd067da060bdfac34e85f276211e739ea1d0e263f9b827e`、`inputs.update_manifest_hash=f3ae96b0…`；审计 JSON `docs/verification-evidence/run-20261220-074031-050f5c.json`。
+- **截图**：`p4_07_home_two_delivered.png`（历史运行 2 条均已交付；首页 linked update 已存在）、`p4_08_update_delivered_workbench.png`（update 页显示父运行、2026Q3 事件条、as_of 2026-10-29、DELIVERED）、`p4_09_update_memo_zh.png`、`p4_10_update_memo_en.png`。
+- **说明**：update run 的 `last_error` 字段保留那次非致命 draft 截断错误文本（用于审计）；状态、门禁、Reviewer clean 与交付导出均不受影响，`GET /api/runs/{id}` 摘要是 `DELIVERED`。本地 `runs/` 只保留上述两个已交付 run（失败/取消的演练 run 已备份至项目外并清理）。
+
+**回归测试（P4 修复后复跑）**
+
+```text
+python -X utf8 -m unittest discover -s tests
+  -> Ran 370 tests ... OK
+python -X utf8 -m pytest -q
+  -> 370 passed, 574 subtests passed
+```
+
 ## 3. 验证记录（按时间追加）
 
 | 日期 | 类型 | 验证内容 | 结果 | 证据/备注 |
@@ -216,11 +265,14 @@ node --check app/static/app.js
 | 2026-12-20 | P2 手工 push | Owner 执行 `git push`（常规快进；passphrase） | ✅ **成功**（Owner 回报“已push成功”）；`origin/main` @ `82889df` | §3.1 第 3 行 |
 | 2026-12-20 | P3 自动化测试 | `python -X utf8 -m unittest discover -s tests`；`python -X utf8 -m pytest -q`；`node --check app/static/app.js` | ✅ **370 tests OK** / **370 passed**（574 subtests）；JS 语法检查 OK（合成 fixture/`MockLLMClient`/`MockTransport`/`TestClient`；不调用真实 LLM、不写真实 `runs/`/`output/`/`data/recorded/`） | 见 §2.8 |
 | 2026-12-20 | P3 真实小样冒烟 | 项目外临时根目录副本 + 本地 `.env` 的真实 `LLMClient` 驱动 `run_pipeline`；另在临时副本验证导出/回放/审计 | ✅ **103.8s → `AWAITING_APPROVAL`**（round 2，clean review，10 次 LLM 调用，9 组门禁 pass，43 证据 / 82 figures / 6 表，目标价 `¥103.62`）；临时副本 approve → `DELIVERED`（`G-MAN-01` 0 findings）、快照/审计通过；**不是 P4 真交付** | 见 §2.8 |
-| 2026-12-20 | P3 本地提交 | AI 本地 commit P3 Agents/Web/脚本/测试/文档（不 push） | ✅ 已提交（hash 见 `git log --oneline`） | 待 Owner `git push` |
-| — | Live 交付（P4） | 真实 Live run 至 `DELIVERED` + 截图 + 签核 | ⏳ 待 P4（P3 仅临时目录小样，不构成 Live 交付证据） | `output/<run_id>/` |
-| — | 恢复演练 | 暂停/重启/恢复（E-09） | ⏳ 待 P4 | `docs/verification.md` 追加 |
-| — | 更新幂等 | 2026Q3 季报 linked update run + 重复触发（E-10） | ⏳ 待 P4 | 仅 1 个 linked run |
-| — | 静态回放 | GitHub Pages 发布 + 匿名验证（E-13） | ⏳ 待 P5 | `STATIC 回放，非实时` |
+| 2026-12-20 | P3 本地提交并手工 push | AI 本地 commit P3；Owner 执行 `git push` | ✅ 已提交并由 Owner push（`6e8f83a`） | `origin/main` @ `6e8f83a` |
+| 2026-12-20 | P4 真实 Live 交付（E-08） | 本地 uvicorn + 真实 `.env`；首次覆盖 `run-20261220-073111-4d80ea` 经 Owner 页面点击「批准交付」 | ✅ **DELIVERED**（round 2，clean review，10 次 LLM 调用，43 证据/82 figures/6 表，目标价 `¥103.62`；`G-MAN-01` 0 findings，14 个导出文件，manifest sha256 `7451d0e1…`） | `output/run-20261220-073111-4d80ea/`；§2.9 |
+| 2026-12-20 | P4 暂停/重启恢复（E-09） | run `…4d80ea` 在 orchestrator 调用中请求暂停 → 安全边界 `PAUSED`（active 8.046s）→ 停止 uvicorn → 重启 → 对账恢复（`resumed`，`active_seconds` 未计暂停）→ 继续至 `AWAITING_APPROVAL` | ✅ 通过（`error_recorded=0`；修复 checkpoint 暂停竞态 1 处并补单测） | `docs/screenshots/p4_02_paused_workbench.png`；§2.9 |
+| 2026-12-20 | P4 2026Q3 更新幂等（E-10） | linked update run `run-20261220-074031-050f5c`（parent `…4d80ea`，as_of 2026-10-29）；重复触发同事件（不同 `request_id`） | ✅ 首次 201 新 run；重复 200 `existing=true` 返回同一 `run_id`，linked run 仅 1 个；Owner 页面批准 → **DELIVERED**（round 1 clean，56 证据/97 figures/6 表，`G-UPD-01` pass，manifest sha256 `64c27023…`）。首次 update 演练因 Reviewer 缺少 run_type/as_of 误判 3 轮耗尽，已修复 `reviewer.py` 并重跑（失败 run 备份于项目外） | `output/run-20261220-074031-050f5c/`；§2.9 |
+| 2026-12-20 | P4 交付审计与截图 | `scripts/export_evidence.py` ×2；Edge 无头截图 10 张 | ✅ 两份审计 JSON（`G-MAN-01=pass`、findings 0）；10 张截图（首页/暂停/待批准/已交付/中英文 memo/更新页/中英文 update memo） | `docs/verification-evidence/`、`docs/screenshots/` |
+| 2026-12-20 | P4 回归测试 | `python -X utf8 -m unittest discover -s tests`；`python -X utf8 -m pytest -q`（含 P4 修复） | ✅ **370 tests OK** / **370 passed**（574 subtests） | §2.9 |
+| 2026-12-20 | P4 本地提交 | AI 本地 commit P4 代码修复/真实交付导出/截图/文档（不 push） | ✅ 已提交（hash 见 `git log --oneline`） | 待 Owner `git push` |
+| — | 静态回放 | RECORDED-REFERENCE 快照、GitHub Pages 发布 + 匿名验证（E-13） | ⏳ 待 P5 | `data/recorded/`、`STATIC 回放，非实时` |
 
 ### 3.1 提交记录（Git 历史）
 
@@ -230,9 +282,10 @@ node --check app/static/app.js
 | 1 | `b4c3c9d`（SHA-256） | P0/P1 基线（在远端 `Initial commit` 之上）：骨架、17+4 来源摘录、manifest、契约、提示词、测试、文档；`README.md`/`.gitignore` 以本项目版本覆盖远端占位/模板 | 已由 Owner push 至 `origin/main`（2026-12-20） |
 | 2 | `6d37799`（SHA-256） | 签核/迁移记录：回填 H1/H2 通过、E-07 冒烟 OK、SHA-256 迁移记录、更新签核测试 | 已由 Owner push 至 `origin/main`（2026-12-20） |
 | 3 | `82889df`（SHA-256） | P2 后端内核/工具/10 组门禁/API/测试/文档（280 tests OK；合成 fixture，无真实 LLM 调用）；`.gitignore` 增补 `data/experiences.json` | 已由 Owner push 至 `origin/main`（2026-12-20） |
-| 4 | P3 本地提交（`git log -1 --oneline`） | P3 Agents + LLM 客户端 + 中英文 Web 界面 + 回放/审计脚本 + 文档（370 tests OK；mock 干跑 + 真实小样，见 §2.8） | 本地已提交；**待 Owner `git push`** |
+| 4 | `6e8f83a`（SHA-256） | P3 Agents + LLM 客户端 + 中英文 Web 界面 + 回放/审计脚本 + 文档（370 tests OK；mock 干跑 + 真实小样，见 §2.8） | 已由 Owner push 至 `origin/main`（2026-12-20） |
+| 5 | P4 本地提交（`git log -1 --oneline`） | P4 真实 Live 交付导出（首次覆盖 + 2026Q3 更新）、暂停/重启恢复与更新幂等记录、截图与审计；暂停 checkpoint 竞态修复、Reviewer update 时点规则修复与测试（370 tests OK） | 本地已提交；**待 Owner `git push`** |
 
-> 全量 hash：`93f26e4ebd600a834e6fff79a57360639aea64729bea2cbcc9299e7fe04c251c`（Initial）、`b4c3c9db5a26f5a01717ea7a2720dbc1607364d4749ce1e1989549e2b1071a1c`（P0/P1 基线）；`6d37799` 的全 64 位 hash 可用 `git log --format=%H` 查得。旧 SHA-1 提交 `02258a7`/`0ac9ba0` 未推送、已废弃。
+> P3 已 push 记录：Owner 于 2026-12-20 回报“p3上传成功”，`origin/main` 指向 `6e8f83a`。全量 hash：`93f26e4ebd600a834e6fff79a57360639aea64729bea2cbcc9299e7fe04c251c`（Initial）、`b4c3c9db5a26f5a01717ea7a2720dbc1607364d4749ce1e1989549e2b1071a1c`（P0/P1 基线）；其余短 hash 的全 64 位值可用 `git log --format=%H` 查得。旧 SHA-1 提交 `02258a7`/`0ac9ba0` 未推送、已废弃。
 
 ## 4. 证据清单（P0–P5）
 
@@ -243,10 +296,10 @@ node --check app/static/app.js
 - [x] **P2 API/接口测试**（FastAPI TestClient）：健康检查、无 key 409、生命周期、artifacts 白名单/路径穿越、反馈只记录、并发批准（见 `tests/test_api.py`）
 - [x] **P2 本地提交并经 Owner 手工 push**（`82889df`，2026-12-20）
 - [x] **P3：Agents（Orchestrator/Researcher/Reviewer + LLM 客户端）+ 中英文 Web 页面 + mock LLM 干跑 + 真实小样冒烟**（370 tests OK / 370 passed；mock 初始+更新 `DELIVERED`；真实小样 103.8s → `AWAITING_APPROVAL`（round 2 clean），临时副本导出/回放/审计通过；见 §2.8）
-- [x] **P3 本地提交**（待 Owner `git push`）
-- [ ] 1 次真实 LIVE run：`output/<run_id>/`（中英文报告、证据、模型/目标价、评审、manifest）+ 截图
-- [ ] 暂停/恢复（含重启后端）真实演练记录（E-09）
-- [ ] 2026Q3 季报 linked update run + 重复触发幂等真实演练（E-10）
-- [ ] `RECORDED-REFERENCE` 快照（来自真实完成 run，标注 `run_id`）
-- [ ] GitHub Pages 静态回放部署（`STATIC 回放，非实时`）与匿名验证截图（E-13）
+- [x] **P3 本地提交并经 Owner 手工 push**（`6e8f83a`，2026-12-20）
+- [x] **1 次真实 LIVE 首次覆盖 run 至 `DELIVERED`**：`run-20261220-073111-4d80ea`，Owner 页面点击「批准交付」；`output/<run_id>/` 14 个文件 + `delivery-manifest.json`（`G-MAN-01` 0 findings）+ 审计 JSON + 截图（E-08；§2.9）
+- [x] **暂停/恢复（含重启后端）真实演练记录**（E-09）：`PAUSED`（active 8.046s）→ 停止 uvicorn → 重启 → 对账恢复 → 完成至 `AWAITING_APPROVAL`；截图与 trace 见 §2.9
+- [x] **2026Q3 季报 linked update run + 重复触发幂等真实演练**（E-10）：`run-20261220-074031-050f5c`（parent `…4d80ea`，as_of 2026-10-29）→ 重复触发返回同一 run（linked run 仅 1 个）→ Owner 页面批准 → `DELIVERED`；`output/<run_id>/` + 审计 JSON + 截图（§2.9）
+- [x] **P4 本地提交**（待 Owner `git push`）
+- [ ] P5：`RECORDED-REFERENCE` 快照（来自真实完成 run，标注 `run_id`）+ GitHub Pages 静态回放部署（`STATIC 回放，非实时`）与匿名验证截图（E-13）
 - [ ] H3/H4 签核、README 姓名/学号、最终 ZIP（E-14）

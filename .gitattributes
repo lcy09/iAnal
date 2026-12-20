@@ -16,3 +16,6 @@ data/companies/moore_threads/sources/*.md -text
 data/updates/moore_2026q3/sources/*.md -text
 data/companies/moore_threads/manifest.json -text
 data/updates/moore_2026q3/manifest.json -text
+
+# P4 delivered exports: byte-exact so delivery-manifest sha256 binding survives checkout
+output/** -text

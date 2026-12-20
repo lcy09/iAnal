@@ -1,0 +1,35 @@
+{
+  "schema_version": "1.0",
+  "candidate_id": "cand-c9a9ff62",
+  "candidate_hash": "sha256:c9a9ff62de27d8659538b41973f8ec3ff30112dd99b8aad1f9ba712314b32eda",
+  "hash_hex": "c9a9ff62de27d8659538b41973f8ec3ff30112dd99b8aad1f9ba712314b32eda",
+  "round": 1,
+  "created_at": "2026-12-20T07:41:34+00:00",
+  "files": [
+    {
+      "path": "evidence.json",
+      "sha256": "3a8ea4ba3152faac0bf7c595e02e023c64f435f31c9d03cf64e11ca1975a5290",
+      "size_bytes": 49236
+    },
+    {
+      "path": "assumptions.json",
+      "sha256": "bc4c582e84af3476255190097695c0a6d91a74c1305a579a96efab96e293c428",
+      "size_bytes": 52765
+    },
+    {
+      "path": "model/outputs.json",
+      "sha256": "e6095763d7f4216e32a7c0a0428b5ac91774f2416357dc177c0d90193392e353",
+      "size_bytes": 69417
+    },
+    {
+      "path": "draft.zh.md",
+      "sha256": "cf04485429b1c5e634147bb5e7f37ac0374ed6beb983643926bcf57692026fcc",
+      "size_bytes": 13168
+    },
+    {
+      "path": "draft.en.md",
+      "sha256": "1d9e7ce3db9e8d9dbcd371db6aeb627ac51ac64e40029da06c60628eb70e210a",
+      "size_bytes": 15485
+    }
+  ]
+}
