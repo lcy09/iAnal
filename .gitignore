@@ -12,6 +12,7 @@ credentials.json
 # ===== runtime state & scratch =====
 runs/
 logs/
+data/experiences.json
 *.log
 *.tmp
 *.bak

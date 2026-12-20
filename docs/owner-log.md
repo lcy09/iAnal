@@ -2,7 +2,7 @@
 
 > 项目：iAnal / evident-research｜维护：Owner（你）与 AI（授权执行时记录）
 > 说明：本文件是人工事项留痕；H1–H4 的签核均须 Owner 本人确认（H1/H2 已于 2026-12-20 确认通过；H3/H4 后续回填）。
-> 最近更新：2026-12-20（P0/P1 完成；H1/H2 通过；E-07 冒烟 OK；Git 已迁移为 SHA-256，待 Owner 首次 push）
+> 最近更新：2026-12-20（P0/P1 已 push 到 `origin/main`；**P2 后端内核/工具/API 与 280 项测试完成**，本地提交待 Owner `git push`；P3–P5 待执行）
 
 ## 1. 已确认决策（D-01–D-12，2026-12-19 / 2026-12-20）
 
@@ -25,7 +25,7 @@
 
 | ID | 日期 | 类型 | 记录 | 状态 |
 |---|---|---|---|---|
-| E-01 | 2026-12-20 | 执行确认 | 项目目录 `G:\G CodeWorkspace\iAnal\Evident Research`；Git 身份 `lcy09` / `61619408+lcy09@users.noreply.github.com`；**AI 负责本地配置 remote `git@github.com:lcy09/iAnal.git` + 写文件 + 本地 commit（不 push）**；**Owner 只负责手工 `git push` 并输入 passphrase**；不启用 `ssh-agent` | remote `origin` 已配置；本地 SHA-256 基线提交 `b4c3c9d`（以远端 `Initial commit` 为父；未 push）；首次手工 push 待 Owner |
+| E-01 | 2026-12-20 | 执行确认 | 项目目录 `G:\G CodeWorkspace\iAnal\Evident Research`；Git 身份 `lcy09` / `61619408+lcy09@users.noreply.github.com`；**AI 负责本地配置 remote `git@github.com:lcy09/iAnal.git` + 写文件 + 本地 commit（不 push）**；**Owner 只负责手工 `git push` 并输入 passphrase**；不启用 `ssh-agent` | remote `origin` 已配置；P1 已由 Owner 手工 push 成功（`origin/main` @ `6d37799`，2026-12-20）；P2 本地提交待 Owner `git push` |
 | E-02 | 2026-12-20 | 执行确认 | 本地项目目录同上；Windows PowerShell；Python **3.13.1**；浏览器 **Microsoft Edge**；不需要 Docker/公网托管 | ✅ 已确认 |
 | E-03 | 2026-12-20 | 执行确认 | D-01–D-12 与执行输入已确认；由 AI 起草 `docs/company-brief.md` 与公开资料摘录，交 Owner H1 审阅签核 | ✅ 已产出并完成（P1）；H1 于 2026-12-20 通过 |
 | E-04 | 2026-12-20 | 执行确认 | **由 AI 搜集并摘录摩尔线程公开资料**；只在仓库保存必要短摘录与来源链接/哈希；完整第三方 PDF 放 `data/raw/`（gitignored）不入库 | ✅ 已产出：初始 17 条来源 + 更新 4 条来源；4 份官方 PDF 仅存本地 `data/raw/`；H1 于 2026-12-20 通过 |
@@ -49,7 +49,7 @@
 - **2026Q3 更新事件（仅 linked update run）**：披露日 2026-10-28 晚/公告页 2026-10-29；前三季度营收 32.89 亿元（+319.15%）；归母净利润 0.3770 亿元；扣非归母 -1.3075 亿元；Q3 单季营收 15.52 亿元（+1773.92%）；Q3 单季扣非归母 0.2007 亿元（首次单季扣非转正）。初始 run 严禁使用该事件资料。
 - **免责声明**：D-10-v1 中英文文本已写入 `config.json` 与 `references/prohibited_wording.md`（含“无关联/未受委托/非投资建议/目标价演示性模型输出”）。
 
-## 4. P0/P1 执行记录（2026-12-20，AI 按授权执行；push 由 Owner 手工执行）
+## 4. P0–P2 执行记录（2026-12-20，AI 按授权本地执行；push 由 Owner 手工执行）
 
 | 事项 | 状态 | 记录 |
 |---|---|---|
@@ -58,17 +58,20 @@
 | 契约测试 | ✅ 通过 | `python -X utf8 -m unittest discover -s tests -v` → 21 tests OK（仅标准库；无真实 LLM 调用；签核回填后复跑仍 21 项通过） |
 | 本地完整 PDF | ✅ 仅本地 | `data/raw/` 4 份官方 PDF（gitignored，不进入 Git） |
 | **Git 对象格式迁移（SHA-1 → SHA-256）** | ✅ 已处理 | 首次 push 报 `fatal: the receiving end does not support this repository's hash algorithm`；查明远端 `lcy09/iAnal` 是 **SHA-256 仓库**（GitHub `Initial commit` `93f26e4e…`，64 位），本地原为 SHA-1（`02258a7`/`0ac9ba0`，40 位，未推送）。按 Owner 确认：旧 `.git` 备份至 `C:\Users\11810\AppData\Local\Temp\opencode\EvidentResearch-git-sha1-backup-20261220`；本地以 `git init --object-format=sha256 -b main` 重建，取回远端 `Initial commit` 为父；以本项目 `README.md`/`.gitignore` 覆盖远端占位/模板（Owner 选择“保留本地版本”）；**未 force push**。 |
-| 本地基线提交（SHA-256） | ✅ 已提交（未 push） | `b4c3c9d`（全 hash `b4c3c9db5a26f5a01717ea7a2720dbc1607364d4749ce1e1989549e2b1071a1c`；2026-12-20 13:25:28 +0800；55 files changed；父提交 = 远端 `Initial commit` `93f26e4ebd600a834e6fff79a57360639aea64729bea2cbcc9299e7fe04c251c`） |
-| 签核/迁移记录提交 | ✅ 已提交（未 push） | 回填 H1/H2 通过、E-07 冒烟 OK、SHA-256 迁移说明并更新签核测试；hash 见 `git log --oneline` |
+| 本地基线提交（SHA-256） | ✅ 已提交并经 Owner push | `b4c3c9d`（全 hash `b4c3c9db5a26f5a01717ea7a2720dbc1607364d4749ce1e1989549e2b1071a1c`；2026-12-20 13:25:28 +0800；55 files changed；父提交 = 远端 `Initial commit` `93f26e4ebd600a834e6fff79a57360639aea64729bea2cbcc9299e7fe04c251c`） |
+| 签核/迁移记录提交 | ✅ 已提交并经 Owner push | `6d37799`（回填 H1/H2 通过、E-07 冒烟 OK、SHA-256 迁移说明并更新签核测试）；`origin/main` 当前指向该提交 |
 | 填写 `.env` + 运行 `scripts/smoke_llm.py`（E-07） | ✅ 通过 | Owner 于 2026-12-20 本地填 `.env` 并运行，返回 `OK`（仅记录脱敏结果；未记录 key/`.env` 内容） |
 | H1 / H2 签核 | ✅ 通过（2026-12-20） | 见 §3；Owner 回复「H1和H2通过」 |
-| 首次手工 push（E-01） | ⏳ 待 Owner 执行 | SHA-256 修复后，在项目目录执行 `git push -u origin main`；提示 `Enter passphrase for key '.../id_rsa':` 时输入 passphrase；AI 不 push |
-| P2–P5 实现、真实 Live run、Pages 发布（E-13）、H3/H4 | ⏳ 待 push 成功后启动 | H1/H2 已通过、E-07 已通过；详见下方 §5 |
+| 首次手工 push（E-01） | ✅ 完成 | Owner 于 2026-12-20 执行 `git push` 成功（回报“push成功”）；P1 提交 `b4c3c9d`、`6d37799` 已到达 `origin/main`（`6d37799`）；AI 未 push |
+| **P2 后端内核与工具** | ✅ 已完成 | `app/core/`（`state/budget/store/artifacts/inputs/gates/manifest/recovery/updates/controller/errors`，10 组门禁 + 导出/manifest + 恢复/更新幂等）、`app/tools/`（`finance` 含 CLI、`evidence`、`pit`、`citations`、`wording`、`report`、`docparse`）、`app/api/routes.py`、`app/main.py`；`.gitignore` 新增忽略 `data/experiences.json` |
+| **P2 测试** | ✅ 通过 | `python -X utf8 -m unittest discover -s tests -v` → **280 tests OK**；`python -X utf8 -m pytest -q` → **280 passed**（P1 契约 21 + tools 169 + 后端/流程/API 90）；全部合成 fixture/临时目录，**不调用真实 LLM、不读取真实 `.env`、不写真实 `runs/`/`output/`** |
+| **P2 本地提交** | ✅ 已提交（待 Owner push） | 本地 commit（hash 见 `git log --oneline`）；`main` 领先 `origin/main`，由 Owner 执行 `git push`（输入 passphrase） |
+| P3–P5 实现、真实 Live run、Pages 发布（E-13）、H3/H4 | ⏳ 下一步 | H1/H2、E-07、P2 已完成；P3 起为 3 个 LLM Agents + 中英文 Web 界面 + 真实 Live 交付；详见 §5 |
 
 ## 5. 下一步操作顺序（Owner）
 
-1. **首次手工 push（现在只差这一步）**：`cd "G:\G CodeWorkspace\iAnal\Evident Research"` → `git push -u origin main` → 提示 `Enter passphrase for key '.../id_rsa':` 时输入 passphrase。成功后应显示 `main -> main` 且 `git status -sb` 为 `## main...origin/main`；若再报其他错误，把输出原文发 AI（**不要**使用 `--force`）。
-2. **push 成功后启动 P2–P5**：AI 按 `task.md` §11 构建顺序实现后端内核与工具、Agents 与 Web 界面、本地 Live run 与恢复/更新演练、GitHub Pages 静态回放（E-13）与最终交付；每一步 AI 仅本地 commit，你手工 push（后续直接 `git push` 即可）。
-3. **P4 Live 交付时的 Owner 操作**：在浏览器打开本地 `http://127.0.0.1:8000`，运行预设任务，在 `AWAITING_APPROVAL` 页面点击「批准交付」；配合完成暂停/恢复（含重启）与 2026Q3 更新幂等演示并留存截图。
-4. **P5 静态回放**：在首次真实 Live run 交付后，按 AI 指引在 GitHub 仓库 `Settings → Pages` 选择 `GitHub Actions` 并配合匿名验证（E-13）。
+1. **push P2 本地提交（现在只差这一步）**：`cd "G:\G CodeWorkspace\iAnal\Evident Research"` → `git push`（上游已设置；提示 `Enter passphrase for key '.../id_rsa':` 时输入 passphrase）。成功后 `git status -sb` 应为 `## main...origin/main`；若报错把原文发 AI，**不要**使用 `--force`。
+2. **P3（AI 开始）**：实现 3 个 LLM Agent（Orchestrator / Researcher / Reviewer）+ LLM client（`x-opencode-session` 头、90s 超时、脱敏、usage 记录）、中文/英文 Web 页面（首页/工作台/about/回放、引用弹窗、中英文切换、按钮）、mock LLM 干跑；AI 仅本地 commit，Owner 手工 `git push`。
+3. **P4 Live 交付时的 Owner 操作**：在浏览器打开本地 `http://127.0.0.1:8000`，运行预设任务，在 `AWAITING_APPROVAL` 页面点击「批准交付」；配合完成暂停/恢复（含重启）与 2026Q3 更新幂等演示并留存截图与 `output/<run_id>/`。
+4. **P5 静态回放**：在首次真实 Live run 交付后，按 AI 指引在 GitHub 仓库 `Settings → Pages` 选择 `GitHub Actions` 并配合匿名验证（E-13）；完善 `docs/` 与 `RECORDED-REFERENCE` 快照。
 5. **H3/H4 与课程收尾**：提供 README 所需姓名/学号（D-12），完成最终签核、ZIP（如需）与演示录屏/截图（D-11）。

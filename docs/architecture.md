@@ -1,6 +1,6 @@
-# 架构与设计说明（P1 草稿）
+# 架构与设计说明
 
-> 版本：v1.0-draft｜日期：2026-12-20｜状态：P1 草稿，具体实现见 P2–P5（`task.md`）
+> 版本：v1.0｜日期：2026-12-20｜状态：P2 后端内核/工具/门禁/API 已实现（280 项合成 fixture 测试通过）；P3–P5（LLM Agents、Web 界面、真实 Live、Pages 回放）见 `task.md` 与 `docs/verification.md`
 > 对应课程要求：Final Project Requirement §2 配套说明
 
 ## 1. 设计目标
