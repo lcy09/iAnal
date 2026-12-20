@@ -1,7 +1,7 @@
 # 验证与证据索引（Verification）
 
 > 本文件持续追加 P0–P5 的验证证据；明确区分 `LIVE`（真实调用）、`RECORDED-REFERENCE`（真实 run 快照）、`fixture/契约测试` 与 `pending`。
-> 最近更新：2026-12-20（P0–P4 均已由 Owner 手工 push 至 `origin/main`，P4 = `1c652b7`；**P5 本地实现完成**：`data/recorded/` 两个真实已交付 run 的 RECORDED-REFERENCE 快照、`scripts/build_pages.py` 静态站点（`STATIC 回放，非实时`）、`ci.yml`/`pages.yml`、本地匿名静态服务自测与 **377 项自动化测试通过**；待 Owner 启用 Pages 并 push 后完成 E-13 匿名部署验证与最终文档）。
+> 最近更新：2026-12-20（**P0–P5 全部完成，H3/H4 经 Owner 确认通过**：P0–P4 已 push（P4 = `1c652b7`）；**P5 RECORDED-REFERENCE 快照、GitHub Pages 静态回放（`https://lcy09.github.io/iAnal/`，`STATIC 回放，非实时`）、CI/Pages 工作流与 377 项测试完成**；Owner 启用 Pages 并 push，CI run `50633974679` 与 Pages run `50633974697` success、E-13 匿名访问验证通过并留存 4 张匿名截图；最终文档/截图/签核记录已本地提交，**待 Owner 最终 `git push`**；README 姓名/学号署名待填）。
 
 ## 1. 环境与输入确认（2026-12-20）
 
@@ -12,16 +12,16 @@
 | 浏览器 | Microsoft Edge | Owner 确认 |
 | Git | git 2.54.0.windows.1；分支 `main`；本地与远端均为 **SHA-256** 对象格式（`git rev-parse --show-object-format` → `sha256`） | 环境检查；迁移见 §2.5 |
 | Git 身份 | `lcy09` / `61619408+lcy09@users.noreply.github.com` | `git config --global` |
-| remote | `origin` → `git@github.com:lcy09/iAnal.git`（fetch/push，SSH）；远端 `main` 当前为 `1c652b7`（P4 提交，64 位 SHA-256）；**P5 本地提交待 Owner push** | `git remote -v` / `git ls-remote` / `git log` |
-| 提交状态 | P0–P4 提交（`b4c3c9d`、`6d37799`、`82889df`、`6e8f83a`、`1c652b7`）均已由 Owner 手工 push 成功（2026-12-20）；P5 提交为本地 commit，待 Owner `git push` | `docs/owner-log.md` §4 |
+| remote | `origin` → `git@github.com:lcy09/iAnal.git`（fetch/push，SSH）；远端 `main` 当前为 `e3e3c36`（P5 workflow SHA-256 修复提交，64 位 SHA-256）；**最终文档提交待 Owner push** | `git remote -v` / `git ls-remote` / `git log` |
+| 提交状态 | P0–P5 功能提交（`b4c3c9d`、`6d37799`、`82889df`、`6e8f83a`、`1c652b7`、`1bbf1e1`、`e3e3c36`）均已由 Owner 手工 push 成功（2026-12-20）；最终文档/截图/署名提交为本地 commit，待 Owner `git push` | `docs/owner-log.md` §4 |
 | SSH 状态 | RSA 4096 公钥 GitHub 已接受；`known_hosts` 已配；私钥带 passphrase；`ssh-agent` 停用（Owner 手工 push 时输入 passphrase 成功） | `.ssh` 检查；Owner 回报“push成功” |
 | LLM | Opencode Go 订阅；`deepseek-v4.1-flash`；`LLM_BASE_URL=https://opencode.ai/inference/go/openai/v1`；key 由 Owner 写入本地 `.env`（gitignored，不入库）；Region Global 已设 | D-06/E-07；**冒烟通过（OK）** |
 | Owner 签核 | **H1 通过、H2 通过（2026-12-20）**；E-07 冒烟 OK；H3/H4 待后续 | `docs/owner-log.md` §3 |
 | P2 后端 | ✅ `app/core/`、`app/tools/`、`app/api/`、`app/main.py` 已实现并经 Owner push（`82889df`）；**280 项测试 OK**（合成 fixture，无真实 LLM 调用） | 见 §2.6–§2.7、§3 |
 | P3 Agents + Web | ✅ `app/agents/`（3 个 LLM Agent + `LLMClient` + `pipeline` + `catalog` + `mock_llm`）、`app/templates/`、`app/static/`、`app/core/recorded.py`、`scripts/make_recorded.py`/`export_evidence.py`；**370 项自动化测试 OK**；mock 干跑 + 真实小样冒烟见 §2.8；已由 Owner push（`6e8f83a`） | 见 §2.8、§3 |
 | P4 真实 Live 交付 | ✅ 首次覆盖 `run-20261220-073111-4d80ea` 与 2026Q3 更新 `run-20261220-074031-050f5c` 均经 Owner 页面批准 `DELIVERED`；`output/` 导出、manifest/审计、暂停→停服→重启→恢复、更新幂等与 10 张截图见 §2.9；已由 Owner push（`1c652b7`） | 见 §2.9、§3 |
-| P5 静态回放（本地） | ✅ `data/recorded/` 2 个快照 + `scripts/build_pages.py` 构建 40 个静态文件 + 静态模板/JS/CSS + `.github/workflows/ci.yml`/`pages.yml`；新增 7 项测试（总 **377**）；待 Pages 部署匿名验证（E-13，见 §2.10） | 见 §2.10 |
-| GitHub Pages | 已确认启用（E-13，待首次真实 Live run 后发布） | Owner 确认 (D-07)；尚未发布 |
+| P5 静态回放（已部署） | ✅ 2 个 RECORDED-REFERENCE 快照 + `scripts/build_pages.py`（40 个静态文件）+ 静态模板/JS/CSS + `.github/workflows/ci.yml`/`pages.yml`；**377 项测试**；Owner 已启用 Pages，workflow 升级到 checkout@v7 等后 CI run `50633974679` success、Pages run `50633974697` success；`https://lcy09.github.io/iAnal/` 匿名访问、36 链接、字节级 memo、404、资源均验证通过并截图（E-13，§2.10） | 见 §2.10、§3 |
+| GitHub Pages | ✅ 已启用（Owner 于 `Settings → Pages → Source = GitHub Actions`）；`pages.yml` 部署成功（run `50633974697`）；**https://lcy09.github.io/iAnal/** 匿名验证通过（E-13，见 §2.10） | `docs/verification.md` §2.10、`p5_*_anonymous.png` |
 | 本地完整 PDF | `data/raw/`：2025 年报（230 页）、2026Q1（11 页）、2026H1（178 页）、2026Q3（12 页） | 已下载并提取文本核对；`data/raw/` 被 `.gitignore` 忽略，不入库 |
 
 ## 2. 数据、契约与后端验证
@@ -81,7 +81,7 @@ python -X utf8 -m unittest discover -s tests -v
 
 > 说明：本次测试全部为确定性契约/fixture 测试（使用仓库内冻结摘录与配置），**不包含任何真实 LLM 调用**；`pytest` 尚未安装，测试用标准库 `unittest` 运行，安装 `pytest` 后可直接 `pytest`。真实 LLM 冒烟（`scripts/smoke_llm.py`）由 Owner 在本地执行并回报 `OK`，结果见 §3（未记录 key）。
 
-### 2.5 Git 历史与 SHA-256 迁移（P0–P4 已 push；P5 本地提交待 push）
+### 2.5 Git 历史与 SHA-256 迁移（P0–P5 功能提交已 push；最终文档提交待 push）
 
 - **远端**：`origin` → `git@github.com:lcy09/iAnal.git`（SSH）。远端仓库为 **SHA-256** 仓库（GitHub 自动创建 `Initial commit` `93f26e4ebd600a834e6fff79a57360639aea64729bea2cbcc9299e7fe04c251c`）。
 - **迁移原因**：首次 push 报 `fatal: the receiving end does not support this repository's hash algorithm`（本地原为 SHA-1、远端为 SHA-256；非 SSH/key 问题）。按 Owner 确认：旧 `.git` 备份至 `C:\Users\11810\AppData\Local\Temp\opencode\EvidentResearch-git-sha1-backup-20261220`（项目外，不入库）；本地以 `git init --object-format=sha256 -b main` 重建，取回远端 `main` 并接到 `Initial commit` 之上；用本项目 `README.md`/`.gitignore` 覆盖远端占位/模板；**未 force push**。
@@ -94,7 +94,7 @@ python -X utf8 -m unittest discover -s tests -v
 - **P2 提交**：`82889df`（P2 后端/工具/10 组门禁/API/测试/文档）；Owner 于 2026-12-20 回报“已push成功”，`origin/main` 已指向该提交。
 - **P3 提交**：`6e8f83a`（P3 Agents/LLM 客户端/Web 界面/回放与审计脚本/测试/文档）；Owner 于 2026-12-20 回报“p3上传成功”，`origin/main` 已指向该提交。
 - **P4 提交**：`1c652b7`（P4 真实交付导出/截图/审计、修复与文档）；Owner 于 2026-12-20 手工 push 成功，`origin/main` 指向该提交。
-- **P5 提交**：P5 `data/recorded/` 快照（2 个真实已交付 run）、`scripts/build_pages.py`、静态模板/资源、`.github/workflows/`、`tests/test_pages_p5.py` 与文档已在本地 commit（hash 见 `git log --oneline`，待 Owner `git push`；部署验证后的 E-13 证据另行本地 commit）。
+- **P5 提交**：`1bbf1e1`（P5 快照/静态构建/模板/工作流/测试/文档）与 `e3e3c36`（workflow 升级以支持 SHA-256）已由 Owner 2026-12-20 手工 push；最终文档/截图/署名提交待 Owner `git push`。
 - **工作区**：`.env`、`data/raw/`、`runs/`、`data/experiences.json` 等均被 `.gitignore` 忽略，未进入任何提交。
 
 ### 2.6 P2 后端内核、确定性工具与 API 实现（2026-12-20）
@@ -260,7 +260,7 @@ python -X utf8 -m pytest -q
 | `scripts/build_pages.py` | 从 `data/recorded/` 构建静态站点（`--out _site`，CLI 输出 JSON 摘要；空快照/不安全输出目录报错退出 1）。生成 40 个文件：根 `index.html`、`about.html`、`404.html`、`recorded/index.html`、每个快照的 `recorded/<run_id>/index.html`、`memo/zh.html` / `memo/en.html`（交付 HTML 的字节级副本）、`manifest.json`、`manifest.sha256`、`evidence.json`、`model.json`、`review.json`、`recorded.json`、`candidate.json`、`tables/*.csv`、`assets/{style.css,static_pages.css,replay.js}` 与 `.nojekyll`；全部链接为相对路径（适配 `https://lcy09.github.io/iAnal/` 子路径） |
 | `app/templates/static_pages/`（`base.html`、`index.html`、`recorded_index.html`、`snapshot.html`、`about.html`、`404.html`） | 静态回放页面（Jinja2 预渲染）：每页醒目标注 `STATIC 回放，非实时`；首页列出 2 个快照、摘要、模式说明（LIVE / RECORDED-REFERENCE / STATIC）与免责声明；详情页显示 metadata、交付摘要（目标价 `¥103.62` 演示性、rating=null、证据/figures/表、评审 clean、10 checks pass、Owner 签核）、只读产物链接、iframe 报告回放与中英文切换、只读说明。无写控件、无表单、无 API 调用、无外部字体/脚本 |
 | `app/static/static_pages.css`、`app/static/replay.js` | 静态回放补充样式与最小原生 JS：只切换同目录/相对路径的 `memo/zh.html` 与 `memo/en.html` iframe `src`；不含 `fetch`/`XMLHttpRequest`/`innerHTML`/cookie/localStorage |
-| `.github/workflows/ci.yml`、`.github/workflows/pages.yml` | CI：Python 3.13 + `requirements.txt` + `unittest` + `pytest` + `node --check app/static/app.js`/`replay.js` + `build_pages.py --out _site`（不读 `.env`、无 secrets、不调用真实 LLM）。Pages：push `main`/手动触发 → 构建 `_site` → `actions/configure-pages@v5` → `actions/upload-pages-artifact@v3` → `actions/deploy-pages@v4`（`permissions: contents: read, pages: write, id-token: write`；需仓库 `Settings → Pages → Source = GitHub Actions`） |
+| `.github/workflows/ci.yml`、`.github/workflows/pages.yml` | CI：Python 3.13 + `requirements.txt` + `unittest` + `pytest` + `node --check app/static/app.js`/`replay.js` + `build_pages.py --out _site`（不读 `.env`、无 secrets、不调用真实 LLM）。Pages：push `main`/手动触发 → 构建 `_site` → `actions/configure-pages@v6` → `actions/upload-pages-artifact@v5` → `actions/deploy-pages@v5`（`permissions: contents: read, pages: write, id-token: write`；需仓库 `Settings → Pages → Source = GitHub Actions`；checkout/setup-python 使用 v7 以支持 SHA-256 仓库，首次 v4 失败见下文） |
 | `tests/test_pages_p5.py` | **7 项**：快照只读/完整/与 `output/` 字节一致；`build_pages` 产物与字节级复制；6 个壳页面均含 `STATIC 回放，非实时`、相对链接可解析、无 `/api/`/表单/fetch/写控件/绝对根路径/内联密钥；首页/详情/update 详情/列表/关于/404 契约；空快照与不安全输出目录被拒（含 CLI 退出码 1 与 JSON）；Python 标准库 `ThreadingHTTPServer` 匿名访问静态站点（无后端）读取 index/详情/memo/manifest/replay.js；工作流契约检查（无 `LLM_API_KEY`/无 `git push`/无 `secrets.`） |
 
 **本地构建与测试（2026-12-20）**
@@ -270,9 +270,22 @@ python -X utf8 -m pytest -q
 - `node --check app/static/app.js`、`node --check app/static/replay.js` → OK。
 - 测试：`python -X utf8 -m unittest discover -s tests` → **377 tests OK**；`python -X utf8 -m pytest -q` → **377 passed, 574 subtests passed**（P5 新增 7 项）。
 
-**E-13 GitHub Pages 部署与匿名验证**
+**E-13 GitHub Pages 部署与匿名验证（2026-12-20）**
 
-⏳ 待 Owner 在 GitHub 仓库 `Settings → Pages → Build and deployment → Source` 选择 `GitHub Actions` 并 push P5 本地提交后，触发 `pages.yml` 部署；部署完成后将匿名访问 URL、HTTP 检查、页面内容断言、无写控件/key 检查与截图回填于此。
+- **启用 Pages**：Owner 在 GitHub 仓库 `Settings → Pages → Build and deployment → Source` 选择 **GitHub Actions**（GitHub API `has_pages=true`）。
+- **首次部署失败与修复**：push `1bbf1e1` 后，`CI`（run `50633546697`）与 `Deploy static replay to GitHub Pages`（run `50633546493`）均在 `actions/checkout@v4` 步骤失败：`couldn't find remote ref 1bbf1e13…`（checkout v4 不支持本仓库的 **SHA-256** 对象格式）。修复提交 `e3e3c36`：升级到 `actions/checkout@v7`（v6.0.3 起修复 SHA-256 支持）、`actions/setup-python@v7`、`actions/configure-pages@v6`、`actions/upload-pages-artifact@v5`、`actions/deploy-pages@v5`（均为 Node 24 版本）。
+- **部署成功**：Owner push `e3e3c36` 后：
+  - `CI`：✅ success — https://github.com/lcy09/iAnal/actions/runs/50633974679
+  - `Deploy static replay to GitHub Pages`：✅ success（`build` + `deploy` 两个 job 均 success）— https://github.com/lcy09/iAnal/actions/runs/50633974697
+- **匿名访问验证（无登录、无 cookie、无 Authorization；新鲜 `httpx.Client` 与全新 Edge profile）**：
+  - `GET https://lcy09.github.io/iAnal/` → **200** `text/html; charset=utf-8`，`server: GitHub.com`，8,796 B；含 `STATIC 回放，非实时`、两个 run_id、回放列表/关于链接；不含 `/api/`、`<form`、`fetch(`；响应未设置任何 cookie（`cookies=[]`）。
+  - 页面状态：`recorded/index.html` 200（5,095 B）；`about.html` 200（6,373 B）；两个快照详情页 200（首次覆盖 11,125 B、2026Q3 更新 11,308 B）；未知路径 `definitely-missing-page.html` → **404** 且呈现自定义「未找到该静态回放页面」。
+  - **字节级冻结副本**：`recorded/<run_id>/memo/zh.html` 与 `memo/en.html` 下载字节与 `output/<run_id>/memo.*.html` 完全一致（首次覆盖 56,214 B / 58,729 B；2026Q3 更新 59,720 B / 62,130 B）；`manifest.json`、`model.json`、`recorded.json`、`review.json`、`tables/*.csv` 均可匿名获取。
+  - **静态数据校验**：两个快照的 manifest `workflow_outcome=DELIVERED`、10 项 checks 全 `pass`；model `target_price.display=¥103.62`、`is_illustrative=true`、`rating=null`；recorded `mode=RECORDED-REFERENCE`、`is_live=false`。
+  - **静态资源与链接**：`assets/style.css`（51,522 B）、`static_pages.css`（2,983 B）、`replay.js`（1,602 B）均 200 且与仓库文件字节一致；从首页/列表/关于/详情解析出的全部 **36 个本地相对链接**匿名请求均 200，无坏链。
+  - **匿名截图**（Edge 无头、全新 profile、未登录）：`docs/screenshots/p5_01_pages_home_anonymous.png`（GitHub Pages 首页）、`p5_02_pages_snapshot_init_anonymous.png`（首次覆盖静态回放详情 + 内嵌只读 memo）、`p5_03_pages_snapshot_update_anonymous.png`（2026Q3 更新详情）、`p5_04_pages_memo_en_anonymous.png`（部署站点英文 memo 静态副本）。
+- **结论**：E-13 通过——公网匿名可读、内容为真实已交付 run 的静态冻结副本、每页醒目标注「STATIC 回放，非实时」、无 Live 写操作/后端/API/key，静态资源与相对链接完整。`https://lcy09.github.io/iAnal/` 已可匿名访问。
+- **最终文档与 H3/H4**：Owner 于 2026-12-20 确认 **H3/H4 通过**（记录见 `docs/owner-log.md` §3）；最终文档/截图/签核记录已本地提交（待 Owner 最终 `git push`）。README 姓名/学号署名（D-12）暂未提供，保留待填；E-14 课程 ZIP 按需由 Owner 本地打包。
 
 ## 3. 验证记录（按时间追加）
 
@@ -299,8 +312,10 @@ python -X utf8 -m pytest -q
 | 2026-12-20 | P4 回归测试 | `python -X utf8 -m unittest discover -s tests`；`python -X utf8 -m pytest -q`（含 P4 修复） | ✅ **370 tests OK** / **370 passed**（574 subtests） | §2.9 |
 | 2026-12-20 | P4 本地提交并经 Owner push | AI 本地 commit P4 代码修复/真实交付导出/截图/文档（不 push）；Owner 手工 push | ✅ 已提交并由 Owner push（`1c652b7`） | `origin/main` @ `1c652b7` |
 | 2026-12-20 | P5 快照、静态构建与测试 | `scripts/make_recorded.py` ×2；`scripts/build_pages.py --out _site`；`unittest`；`pytest`；`node --check` | ✅ 2 个 RECORDED-REFERENCE 快照；静态站点 40 个文件（2 个快照/6 个壳页面/相对链接/`STATIC 回放，非实时`/无 Live 写表面）；**377 tests OK** / **377 passed**（574 subtests）；JS 语法 OK | 见 §2.10 |
-| 2026-12-20 | P5 本地提交 | AI 本地 commit P5 快照/静态构建/模板/工作流/测试/文档（不 push） | ✅ 已提交（hash 见 `git log --oneline`） | 待 Owner `git push` |
-| — | P5 GitHub Pages 部署 + E-13 匿名验证 | `pages.yml` 部署；匿名访问 `https://lcy09.github.io/iAnal/`；截图与检查回填 | ⏳ 待 Owner 启用 Pages 并 push | §2.10 |
+| 2026-12-20 | P5 本地提交并经 Owner push | AI 本地 commit P5 快照/静态构建/模板/工作流/测试/文档；Owner 启用 Pages 并手工 push | ✅ 已提交并由 Owner push（`1bbf1e1`） | `origin/main` @ `1bbf1e1` |
+| 2026-12-20 | P5 workflow SHA-256 修复 | 首次 CI（`50633546697`）与 Pages（`50633546493`）均在 `actions/checkout@v4` 失败（`couldn't find remote ref 1bbf1e13…`）；升级到 checkout@v7 / setup-python@v7 / configure-pages@v6 / upload-pages-artifact@v5 / deploy-pages@v5 | ✅ 修复提交 `e3e3c36` 经 Owner push；`CI` run `50633974679` success、Pages run `50633974697` success（build + deploy） | `.github/workflows/`；§2.10 |
+| 2026-12-20 | P5 GitHub Pages 部署 + E-13 匿名验证 | 匿名访问 `https://lcy09.github.io/iAnal/`（无登录/无 cookie/无 Authorization）；检查页面/数据/资源/404/链接；Edge 全新 profile 无头截图 | ✅ 首页 200（8,796 B，`STATIC 回放，非实时`）；列表/关于/2 个快照页 200；4 个 memo 与 `output/` 字节一致；manifest `DELIVERED`/10 checks pass、目标价 `¥103.62`/rating null；36 个相对链接全 200；未知路径 404 自定义页；`cookies=[]`；4 张匿名截图 `docs/screenshots/p5_*.png` | §2.10 |
+| 2026-12-20 | 最终文档/截图/签核提交 | AI 本地 commit E-13 匿名截图与记录、最终文档、H3/H4 通过记录（不 push） | ✅ 已提交（hash 见 `git log --oneline`）；H3/H4 Owner 于 2026-12-20 确认通过 | 待 Owner 最终 `git push`；README 姓名/学号待填 |
 
 ### 3.1 提交记录（Git 历史）
 
@@ -312,7 +327,9 @@ python -X utf8 -m pytest -q
 | 3 | `82889df`（SHA-256） | P2 后端内核/工具/10 组门禁/API/测试/文档（280 tests OK；合成 fixture，无真实 LLM 调用）；`.gitignore` 增补 `data/experiences.json` | 已由 Owner push 至 `origin/main`（2026-12-20） |
 | 4 | `6e8f83a`（SHA-256） | P3 Agents + LLM 客户端 + 中英文 Web 界面 + 回放/审计脚本 + 文档（370 tests OK；mock 干跑 + 真实小样，见 §2.8） | 已由 Owner push 至 `origin/main`（2026-12-20） |
 | 5 | `1c652b7`（SHA-256） | P4 真实 Live 交付导出（首次覆盖 + 2026Q3 更新）、暂停/重启恢复与更新幂等记录、截图与审计；暂停 checkpoint 竞态修复、Reviewer update 时点规则修复与测试（370 tests OK） | 已由 Owner push 至 `origin/main`（2026-12-20） |
-| 6 | P5 本地提交（`git log -1 --oneline`） | P5 RECORDED-REFERENCE 快照、`scripts/build_pages.py`、静态模板/JS/CSS、`ci.yml`/`pages.yml`、`tests/test_pages_p5.py` 与文档（377 tests OK） | 本地已提交；**待 Owner `git push`** |
+| 6 | `1bbf1e1`（SHA-256） | P5 RECORDED-REFERENCE 快照（2 个）、`scripts/build_pages.py`、静态模板/JS/CSS、`ci.yml`/`pages.yml`、`tests/test_pages_p5.py` 与文档（377 tests OK） | 已由 Owner push 至 `origin/main`（2026-12-20） |
+| 7 | `e3e3c36`（SHA-256） | P5 workflow 修复：升级 GitHub Actions（checkout@v7 等）以支持 SHA-256 仓库；CI 与 Pages 部署成功 | 已由 Owner push 至 `origin/main`（2026-12-20） |
+| 8 | 最终文档提交（`git log -1 --oneline`） | E-13 匿名验证记录、4 张部署站点匿名截图、最终文档与 H3/H4 通过记录 | 本地已提交；**待 Owner 最终 `git push`** |
 
 > P3 已 push 记录：Owner 于 2026-12-20 回报“p3上传成功”，`origin/main` 指向 `6e8f83a`。全量 hash：`93f26e4ebd600a834e6fff79a57360639aea64729bea2cbcc9299e7fe04c251c`（Initial）、`b4c3c9db5a26f5a01717ea7a2720dbc1607364d4749ce1e1989549e2b1071a1c`（P0/P1 基线）；其余短 hash 的全 64 位值可用 `git log --format=%H` 查得。旧 SHA-1 提交 `02258a7`/`0ac9ba0` 未推送、已废弃。
 
@@ -331,6 +348,8 @@ python -X utf8 -m pytest -q
 - [x] **2026Q3 季报 linked update run + 重复触发幂等真实演练**（E-10）：`run-20261220-074031-050f5c`（parent `…4d80ea`，as_of 2026-10-29）→ 重复触发返回同一 run（linked run 仅 1 个）→ Owner 页面批准 → `DELIVERED`；`output/<run_id>/` + 审计 JSON + 截图（§2.9）
 - [x] **P4 本地提交并经 Owner 手工 push**（`1c652b7`，2026-12-20）
 - [x] **P5 本地实现与测试**：`data/recorded/` 两个 RECORDED-REFERENCE 快照 + `scripts/build_pages.py` 静态站点（40 文件、相对链接、`STATIC 回放，非实时`、无 Live/写表面）+ `app/templates/static_pages/` + `app/static/{static_pages.css,replay.js}` + `.github/workflows/{ci,pages}.yml` + `tests/test_pages_p5.py`（377 tests OK / 377 passed）
-- [x] **P5 本地提交**（待 Owner `git push`，见 §2.10 / §3.1）
-- [ ] **P5 GitHub Pages 部署与匿名验证（E-13）**：Owner 选择 `Settings → Pages → Source = GitHub Actions` → push → `pages.yml` 部署成功 → 匿名访问与截图（待回填 §2.10）
-- [ ] **H3/H4 签核、README 姓名/学号、最终文档/提交与 ZIP（E-14，如需）**
+- [x] **P5 本地提交并经 Owner push**（`1bbf1e1` + workflow 修复 `e3e3c36`，2026-12-20）
+- [x] **P5 GitHub Pages 部署与匿名验证（E-13）**：Owner 启用 Pages（Source=GitHub Actions）；首次因 `checkout@v4` 不支持 SHA-256 失败 → 升级 workflow 后 `CI`/`Pages` runs 均 success；匿名访问 `https://lcy09.github.io/iAnal/` 通过（`STATIC 回放，非实时`、字节级 memo、36 链接全 200、无 cookie/无 key、404 自定义页），4 张匿名截图已存（§2.10）
+- [x] **H3/H4 签核**：Owner 于 2026-12-20 确认「H3/H4 通过」（见 `docs/owner-log.md` §3）
+- [x] **最终文档/截图/签核提交**（本地已提交，待 Owner 最终 `git push`）
+- [ ] **README 姓名/学号署名（D-12）与如课程需要的 ZIP（E-14）**：待 Owner 补充姓名/学号后回填；ZIP 按需由 Owner 本地打包
