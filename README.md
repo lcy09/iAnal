@@ -8,7 +8,9 @@
 
 ## 1. 项目简介
 
-iAnal 面向「人手有限、缺少独立研究复核」的投研场景，给出一份结构化、可验证的公司研究备忘录。系统不做黑箱问答，而是把研究过程拆成明确的工作流：
+**目标客户**：小型资产管理机构与家族办公室的投研负责人（buy-side generalist）——覆盖多行业、人手有限、缺少独立研究复核。
+
+iAnal 面向上述场景，给出一份结构化、可验证的公司研究备忘录。系统不做黑箱问答，而是把研究过程拆成明确的工作流：
 
 - **事实有出处**：每条结论句后绑定公开证据引用（显示为 `[EV-001]` 等），点击可查看来源、原文短摘录、定位与发布/可得到时点；
 - **数字可复算**：报告中的财务与估值数字只能通过 figure 占位符引用模型注册表；全部数字由确定性财务工具以显式假设计算，并独立重算校验；
@@ -136,3 +138,22 @@ Reviewer 独立评审（全新上下文）
 - **姓名**：刘承禹
 - **学号**：26210660033
 - **项目/公司**：iAnal（`evident-research`）
+
+## 9. 运行与文件说明
+
+- **GitHub 仓库**：https://github.com/lcy09/iAnal
+- **在线只读静态回放**：https://lcy09.github.io/iAnal/
+- **环境与依赖**：Python 3.13（本地验证版本 3.13.1）；依赖见 `requirements.txt`（FastAPI、Uvicorn、Jinja2、Pydantic、httpx、python-dotenv、pytest）。安装：`python -m pip install -r requirements.txt`。
+- **本地配置（仅 Live 模式需要）**：`Copy-Item .env.example .env`，在本地 `.env` 中填写自己的 `LLM_API_KEY`；`.env` 不入库、不随包分发。只读回放与静态回放无需密钥。
+- **启动**：`python -X utf8 -m uvicorn app.main:app --host 127.0.0.1 --port 8000`，浏览器打开 `http://127.0.0.1:8000/`。
+
+| 路径 | 说明 |
+|---|---|
+| `app/` | Web/API、Controller 与门禁、Agent、确定性财务/证据/渲染工具、模板与前端资源 |
+| `prompts/` | Orchestrator / Researcher / Reviewer 角色提示词与写作 rubric |
+| `scripts/` | 公开资料 manifest、真实运行快照、静态回放构建、证据导出等脚本 |
+| `data/` | 公开资料冻结摘录（`companies/`、`updates/`）与真实交付只读快照（`recorded/`） |
+| `output/` | 两次真实已交付运行的中英文备忘录、证据、模型、评审与交付清单 |
+| `docs/` | 公司/产品简报、团队与工作流图、架构、验证与恢复证据、决策日志、截图 |
+| `tests/` | 确定性测试套件 |
+| `requirements.txt` / `.env.example` / `task.md` | 依赖、环境变量模板、任务与验收契约 |
